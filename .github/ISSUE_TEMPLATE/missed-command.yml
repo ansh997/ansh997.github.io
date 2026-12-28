@@ -1,0 +1,29 @@
+name: Heimdall missed a command
+description: Heimdall allowed a harmful command. Tell us which one.
+title: "Missed: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This report is public.** Remove passwords, tokens, private names and private addresses first.
+        Do not run the command to test it.
+  - type: textarea
+    id: command
+    attributes:
+      label: The command
+      description: Paste the exact text that Heimdall allowed.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: harm
+    attributes:
+      label: What harm can it do?
+      placeholder: It deletes every file in the home folder.
+    validations:
+      required: true
+  - type: input
+    id: role
+    attributes:
+      label: Role in the demo
+      placeholder: worker
