@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Heimdall: one gate for your coding agents</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2c070b">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <meta name="description" content="Run agy, claude and opencode through the night on one git repository, behind one deterministic guard.">
@@ -33,10 +33,10 @@
   --ice:oklch(92% .07 205);--ice-0:oklch(92% .07 205 / 0);--moon-lo:oklch(77% .15 74);--halo:oklch(70% .16 60 / .5);--halo-0:oklch(70% .16 60 / 0);--clear:oklch(20% .06 18 / 0);
   --paper:light-dark(oklch(97% .012 88),oklch(17% .04 19));--text:light-dark(oklch(21% .03 20),oklch(93% .025 84));--soft:light-dark(oklch(43% .035 30),oklch(77% .04 70));--line:light-dark(oklch(86% .025 80),oklch(33% .05 24));--link:light-dark(oklch(43% .15 29),oklch(80% .13 72));
   --display:'Big Shoulders Display','Saira Condensed','Impact','Arial Narrow',sans-serif;--body:'Familjen Grotesk','Segoe UI',sans-serif;--mono:'Fira Code',ui-monospace,Menlo,Consolas,monospace;
-  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:40px;--s7:64px;--s8:96px;--s9:144px;--z-nav:10;--z-menu:100;--wrap:1240px;--nav:72px;--gut:max(5vw,16px);--fast:120ms;--mid:220ms;--slow:420ms;--art:560px;color-scheme:light dark}
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:40px;--s7:64px;--s8:96px;--s9:144px;--z-nav:10;--z-menu:100;--wrap:1240px;--nav:72px;--pin:var(--nav);--bar:0px;--safe:env(safe-area-inset-bottom,0px);--gut:max(5vw,16px,env(safe-area-inset-left,0px));--fast:120ms;--mid:220ms;--slow:420ms;--art:560px;color-scheme:light dark}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;font-variant-ligatures:none!important;font-synthesis:none}[hidden]{display:none!important}
-html,body{overflow-x:clip}html{scroll-padding-top:var(--nav);scrollbar-color:var(--moon-lo) var(--night-1)}::selection{background:var(--weld);color:var(--ink)}
+html,body{overflow-x:clip}html{scroll-padding-top:var(--pin);scrollbar-color:var(--moon-lo) var(--night-1)}::selection{background:var(--weld);color:var(--ink)}
 body{margin:0;background:var(--night-1);color:var(--bone);font:400 17px/1.55 var(--body);caret-color:var(--weld)}
 h1,h2,h3{font-family:var(--display);font-weight:800;margin:0;text-wrap:balance;overflow-wrap:break-word}h1{line-height:.96}h2{font-size:clamp(48px,6.8vw,100px);line-height:.98;max-width:19ch}h3{font-size:31px;line-height:1.12}
 p{margin:0;max-width:62ch;text-wrap:pretty}a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}code,pre{font-family:var(--mono);font-size:.88em}code{overflow-wrap:anywhere}pre{overflow-x:auto;margin:0}
@@ -45,7 +45,7 @@ p{margin:0;max-width:62ch;text-wrap:pretty}a{color:inherit;text-underline-offset
 .plait{display:block;width:100%;height:44px;background:var(--void);border-block:2px solid var(--moon-lo)}.alt{display:inline-flex;align-items:center;min-height:48px;font-weight:600;font-size:18px}
 button{font-family:inherit;color:inherit}:focus-visible{outline:3px solid var(--ring,var(--weld));outline-offset:3px}
 @media(max-width:800px){.sky{--s9:96px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){:root:not(.play) *,:root:not(.play) *::before,:root:not(.play) *::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -62,15 +62,17 @@ button{font-family:inherit;color:inherit}:focus-visible{outline:3px solid var(--
   <a class="logo" href="#top">Heimdall</a><button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main"><a href="#guard">Guard</a><a href="#cockpit">Cockpit</a><a href="#reviews">Reviews</a><a href="#results">Results</a><a href="#limits">Limits</a><a href="#setup">Set up</a><a href="#docs" id="nav-docs">Docs</a><a class="repo" href="#" hidden>GitHub</a></nav>
 </div></header>
+<nav class="bar" aria-label="Shortcuts"><a href="#guard">Guard</a><a href="#results">Results</a><a href="#setup">Set up</a><a href="#docs">Docs</a></nav>
 
 <main id="home">
 
 <style>
 #stage{position:relative;background:var(--night-1)}#fx{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}#home[hidden]~#fx{display:none}#glbox{position:absolute;inset:0;pointer-events:none}
-#gl{position:sticky;top:var(--nav);display:block;width:100%;height:calc(100svh - var(--nav));visibility:hidden;opacity:0;transition:opacity var(--slow)}.gl #gl{visibility:visible;opacity:1}
-.solo #glbox{bottom:auto}.solo #gl{position:absolute;inset:auto 0 0;height:100%}.gl .scene{visibility:hidden}.gl .hero,.gl #guard{background:none;position:relative;z-index:1}
-html.gl:not(.solo) #guard::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--night-1) 42%,var(--clear) 64%);-webkit-mask-image:linear-gradient(var(--clear),var(--void) 150px);mask-image:linear-gradient(var(--clear),var(--void) 150px)}html.gl:not(.solo) .stare{display:none}html.gl:not(.solo) #guard .wrap>*{max-width:min(620px,52%)}html.gl:not(.solo) #guard{--top:var(--s7)}html.gl:not(.solo) #guard h2{margin-top:0;font-size:clamp(46px,6vw,88px);max-width:none}html.gl:not(.solo) #guard form{margin-top:var(--s5)}
-@media(max-width:1000px) and (min-height:521px),(max-width:559px){.solo #gl{height:var(--art)}}
+#stage{-webkit-tap-highlight-color:transparent}#gl{position:sticky;top:var(--pin);display:block;width:100%;height:calc(100vh - var(--pin) - var(--bar));height:calc(100lvh - var(--pin) - var(--bar) - var(--safe));visibility:hidden;opacity:0;transition:opacity var(--slow)}.gl #gl{visibility:visible;opacity:1}
+.solo #glbox{bottom:auto}.solo #gl{position:absolute;inset:0;height:100%}.gl .scene{visibility:hidden}.gl .hero,.gl #guard{background:none;position:relative;z-index:1}
+html.gl:not(.solo) .stare{display:none}html.gl:not(.solo) #guard h2{margin-top:0}html.gl:not(.solo) #guard::before{content:"";position:absolute;inset:0;z-index:-1}
+@media (max-width:1000px) and (min-height:521px),(max-width:559px){html.gl:not(.solo) #guard{--top:var(--face)}html.gl:not(.solo) #guard::before{background:linear-gradient(var(--clear) calc(var(--face) - 120px),var(--night-1) calc(var(--face) + 6px))}}
+@media (min-width:1001px),(min-width:560px) and (max-height:520px){html.gl:not(.solo) #guard::before{background:linear-gradient(90deg,var(--night-1) 42%,var(--clear) 64%);-webkit-mask-image:linear-gradient(var(--clear),var(--void) 150px);mask-image:linear-gradient(var(--clear),var(--void) 150px)}html.gl:not(.solo) #guard .wrap>*{max-width:min(620px,52%)}html.gl:not(.solo) #guard{--top:var(--s7)}html.gl:not(.solo) #guard h2{font-size:clamp(38px,6vw,88px);max-width:none}html.gl:not(.solo) #guard form{margin-top:var(--s5)}}
 </style>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="stage"><div id="glbox"><canvas id="gl" role="img" aria-label="An armoured watchman with glowing eyes stands still before a gold moon, inside a huge ring of braided metal. Three bridges of light, one for each agent, stream from his shoulders and carry shell commands to him. Allowed commands pass. Denied commands burn to embers."></canvas></div>
@@ -82,7 +84,7 @@ html.gl:not(.solo) #guard::before{content:"";position:absolute;inset:0;z-index:-
 .moon,.ring{height:73%;aspect-ratio:1;right:max(-1%,calc(50% - 790px));top:12%}.ring{rotate:45deg;will-change:transform;animation:turn 180s linear infinite}@keyframes turn{to{transform:rotate(1turn)}}[data-calm] .ring{animation-play-state:paused}.city{height:44%;aspect-ratio:900/420;left:0;bottom:0}.him{height:101%;aspect-ratio:420/810;right:max(12.5%,calc(50% - 605px));bottom:-1%}.rock{width:100%;height:20%;bottom:0;left:0}
 .eyes{opacity:.75;transition:opacity var(--mid)}.flare{opacity:0;transition:opacity var(--mid)}[data-flare] .eyes,[data-flare] .flare{opacity:1}
 .ctl{position:absolute;z-index:1;right:var(--gut);bottom:var(--s4);display:flex;align-items:center;gap:var(--s4)}.ctl p{font:400 15px/1.4 var(--mono);text-align:right;background:var(--void);padding:var(--s1) var(--s2)}@media(min-width:1001px) and (max-width:1240px){.hero .say{max-width:34ch}}.ctl button{min-height:44px;padding:0 var(--s4);border:1px solid var(--bone-dim);background:var(--coal);font-size:16px;cursor:pointer;white-space:nowrap}.ctl button:hover{border-color:var(--weld)}
-@media(max-width:1000px) and (min-height:521px),(max-width:559px){.hero{height:auto;padding-bottom:calc(var(--art) - 40px)}.moon,.ring{height:auto;width:min(84vw,390px);right:-8vw;top:auto;bottom:64px}.city{height:300px}.him{height:490px;right:4vw;bottom:-14px}.rock{height:130px}.hero .say{max-width:36ch}}
+@media(max-width:1000px) and (min-height:521px),(max-width:559px){.hero{height:auto;min-height:calc(100svh - var(--nav) - var(--bar) - var(--safe));padding-bottom:calc(var(--art) - 40px)}.moon,.ring{height:auto;width:min(84vw,390px);right:-8vw;top:auto;bottom:64px}.city{height:300px}.him{height:calc(var(--art) * .94);right:4vw;bottom:-14px}.rock{height:130px}.hero .say{max-width:36ch}}
 @media(min-width:600px) and (max-width:1000px) and (min-height:521px){.moon,.ring{right:7vw}.him{right:calc(7vw + 72px)}}
 </style>
 <section class="hero" id="top">
@@ -122,7 +124,7 @@ html.gl:not(.solo) #guard::before{content:"";position:absolute;inset:0;z-index:-
     <p class="say">Three coding agents work on your repository through the night, and every shell command has to get past one guard.</p>
     <div class="acts"><a class="go" href="#setup">Set it up</a><a class="alt" href="#guard">Try to get past him</a></div>
   </div>
-  <div class="ctl"><p id="log" aria-hidden="true"></p><button type="button" id="calm">Pause</button></div>
+  <div class="ctl"><p id="log" aria-hidden="true"></p><button type="button" id="more" hidden>Load 3D, 0.2 MB</button><button type="button" id="calm">Pause</button></div>
 </section>
 
 <style>
@@ -152,7 +154,7 @@ html.gl:not(.solo) #guard::before{content:"";position:absolute;inset:0;z-index:-
     <path d="M60 22H210L230 34M1140 22H990L970 34M40 204H180M1160 204H1020" fill="none" stroke="var(--ice)" stroke-width="3"/>
   </svg>
   <h2>Try to get past him</h2>
-  <p class="intro">Write your own command and send it. This page reads the text and runs nothing.<span class="keys"> Press the up arrow to get a burnt command back.</span></p>
+  <p class="intro"><span class="roomy">Write your own command and send it. </span>This page reads the text and runs nothing.<span class="keys"> Press the up arrow to get a burnt command back.</span></p>
   <form id="f" autocomplete="off">
     <label for="cmd">Your command</label><div class="cmd"><span aria-hidden="true">$</span><input type="text" id="cmd" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="send" maxlength="4000" placeholder="Type anything"><button class="go" type="submit" id="send">Send it</button></div>
     <div id="ver"><div aria-live="polite"><span id="word">Your move</span></div><div><p id="why"></p><p class="aura"><b id="gain">+100 aura</b> <span id="sum">for each command that he stops</span></p></div>
@@ -278,7 +280,7 @@ html.gl:not(.solo) #guard::before{content:"";position:absolute;inset:0;z-index:-
   <h2>Post him at your gate</h2>
   <ol class="steps"><li><h3>Install</h3><p>Run <code>./install.sh</code> from the Heimdall source, once.</p></li><li><h3>Launch</h3><p>Start Heimdall on a git repository. It opens the tmux session <code>cp-&lt;repo&gt;</code>.</p></li><li><h3>Check</h3><p>Run <code>hctl doctor</code>. It exits with 1 if a check fails.</p></li><li><h3>Go to bed</h3><p>Give the orchestrator a goal. It splits the work and hands it out.</p></li></ol>
   <p style="margin-top:var(--s7)">You need Linux, tmux 3.0 or later, git, Bash 4 or later, Python 3.9 or later, Node.js, and the <code>agy</code>, <code>claude</code> and <code>opencode</code> CLIs. No Python packages. No cloud service.</p>
-  <div class="acts"><a class="go" href="#docs">Read the docs</a><a class="alt repo" href="#" hidden>Get the source on GitHub</a></div>
+  <div class="acts"><a class="go" href="#docs">Read the docs</a><button type="button" class="alt" id="far" hidden>Send this to your computer</button><a class="alt repo" href="#" hidden>Get the source on GitHub</a></div>
 </div></section>
 </main>
 
@@ -474,11 +476,24 @@ deny {"decision": "deny", "reason": "..."}</pre></div><p><code>.agents/hooks.jso
 /* Small screens. Checked at 320, 375, 390, 430, 768 and 1024 wide, and on a phone held sideways. */
 .tabs{display:none}
 @media(max-width:860px),(max-height:520px){:root{--nav:56px}.logo{font-size:29px;min-height:44px}#menu{min-height:44px}}
-@media(max-width:1000px){:root{--art:clamp(400px,64svh,620px)}}
+@media(max-width:1000px){:root{--art:clamp(340px,57svh,620px);--face:clamp(212px,39svh,460px)}}
+.bar{display:none}.face{display:contents}#far{background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}#more:not([hidden])~#calm{margin-left:0}.ctl:has(#more:not([hidden])) #log{display:none}
+/* The phone is the main case. The bar is where the thumb is, the header scrolls away, and the first button is one that works on a phone. */
+@media(max-width:700px) and (min-height:521px){
+  :root{--pin:0px;--bar:58px}.roomy{display:none}
+  .top{position:relative;z-index:calc(var(--z-nav) + 1)}.foot{padding-bottom:calc(var(--s7) + var(--bar) + var(--safe))}
+  .bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;inset:auto 0 0;z-index:var(--z-nav);height:calc(var(--bar) + var(--safe));padding-bottom:var(--safe);background:oklch(12% .03 18 / .99);color:var(--bone);border-top:1px solid var(--iron-hi)}
+  .bar a,#menu{display:grid;place-items:center;font:600 16px/1 var(--body);text-decoration:none;white-space:nowrap}.bar a{border-top:3px solid var(--clear);margin-top:-1px}.bar a[aria-current]{border-color:var(--weld);color:var(--weld)}
+  #menu{position:fixed;right:0;bottom:var(--safe);width:20%;height:calc(var(--bar) - 1px);padding:2px 0 0;border:0}#menu[aria-expanded=true]{color:var(--weld)}
+  .top nav{position:fixed;inset:auto 0 calc(var(--bar) + var(--safe));border:0;border-top:1px solid var(--iron-hi);padding-block:0;max-height:calc(100svh - var(--bar) - var(--safe));overflow-y:auto}.top nav a:first-child{border-top:0}
+  .hero .acts{gap:12px 22px}.hero .acts .alt{order:-1;min-height:54px;padding:0 var(--s5);text-decoration:none;color:var(--ink);background:linear-gradient(135deg,transparent 10px,var(--weld) 10.5px) left/51% 100% no-repeat,linear-gradient(-45deg,transparent 10px,var(--weld) 10.5px) right/51% 100% no-repeat}.hero .acts .go{background:none;color:var(--bone);padding:0;min-height:54px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+}
+@media(max-width:350px){.hero .acts{gap:0 16px}.hero .acts .alt{padding:0 16px}.bar a,#menu{font-size:15px}}
+@media(max-width:700px){.tmux>div{padding:0!important;border:0!important}.face{display:block;min-height:100%;padding:var(--s4) var(--s4) var(--s5);border:1px solid var(--iron-hi);background:var(--coal);backface-visibility:hidden}}
 @media(max-width:700px){
   :root{--s9:64px;--s8:56px;--s7:36px;--s6:28px}
-  .hero .wrap{padding-top:24px}.hero h1{font-size:min(14vw,68px)}.hero .say,.intro,.duel p,.sig dd,.score p{font-size:18px;line-height:1.5}.hero .say{margin-top:14px}.acts{margin-top:18px}
-  h2{font-size:clamp(42px,12.4vw,60px)}#guard h2{margin-top:32px}#guard form{margin-top:20px}#ver{margin-top:16px;min-height:0;gap:6px}#word{font-size:clamp(56px,17vw,76px)}
+  .hero .wrap{padding-top:12px}.hero h1{font-size:min(14vw,68px)}.hero .say,.intro,.duel p,.sig dd,.score p{font-size:18px;line-height:1.5}.hero .say{margin-top:14px}.acts{margin-top:18px}
+  h2{font-size:clamp(42px,12.4vw,60px)}#guard h2{margin-top:32px}#guard .intro{margin-top:12px}#guard form{margin-top:14px}#ver{margin-top:16px;min-height:0;gap:6px}#word{font-size:clamp(56px,17vw,76px)}
   .cmd input{height:64px}.cmd .go{padding:0 18px}
   .picks{flex-wrap:nowrap;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:8px calc(var(--gut)*-1) 0;padding:2px var(--gut)}.picks::-webkit-scrollbar{display:none}
   .picks button{flex:none;white-space:nowrap;scroll-snap-align:center;padding:0 14px;border:1px solid var(--iron-hi);background:var(--coal);text-decoration:none;color:var(--bone)}.picks button[aria-pressed=true]{border-color:var(--weld)}
@@ -492,9 +507,9 @@ deny {"decision": "deny", "reason": "..."}</pre></div><p><code>.agents/hooks.jso
   .grid td,.grid tbody th{padding-block:16px}.foot{padding-top:48px}
   .doc article{padding-top:52px}.doc article h2{font-size:36px}.stack td{padding:2px 0}.stack td:not(:first-child)::before{margin-top:6px}
 }
-@media(max-width:350px){.hero{padding-bottom:calc(var(--art) - 8px)}}
+
 @media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}.ctl{left:var(--gut);justify-content:space-between}.ctl p{text-align:left;font-size:14px}}
-@media(max-width:960px){#docs{padding-top:0}.doc{padding-top:0}.doc aside{position:sticky;top:var(--nav);z-index:4;background:var(--paper);padding-block:8px;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);border-bottom:1px solid var(--line)}.doc aside nav{max-height:62svh;overflow-y:auto;overscroll-behavior:contain}.doc article{scroll-margin-top:52px}.doc aside a{min-height:44px;display:flex;align-items:center;padding:0}}
+@media(max-width:960px){#docs{padding-top:0}.doc{padding-top:0}.doc aside{position:sticky;top:var(--pin);z-index:4;background:var(--paper);padding-block:8px;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);border-bottom:1px solid var(--line)}.doc aside nav{max-height:62svh;overflow-y:auto;overscroll-behavior:contain}.doc article{scroll-margin-top:52px}.doc aside a{min-height:44px;display:flex;align-items:center;padding:0}}
 @media(max-height:520px) and (min-width:560px){
   .hero{height:max(290px,calc(100svh - var(--nav)));padding-bottom:0}.hero .wrap{padding-top:20px}.hero h1{font-size:clamp(34px,5.6vw,58px)}.hero .say{font-size:16px;max-width:min(40ch,46vw);margin-top:8px;line-height:1.4}.acts{margin-top:10px}.go{min-height:44px;font-size:17px}.alt{min-height:44px;font-size:17px}.ctl p{display:none}
   .stare{height:84px}#guard .intro{display:none}#guard h2{margin-top:14px;font-size:38px}#guard form{margin-top:4px}#guard label[for=cmd]{position:absolute;clip-path:inset(50%)}.cmd input{height:56px}#ver{min-height:0;margin-top:10px}#word{font-size:52px}
@@ -510,6 +525,8 @@ const REPO_URL = '';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const still = matchMedia('(prefers-reduced-motion:reduce)');
+let asked = false; // the visitor pressed Play, and that beats the setting of the device
+const calm = () => still.matches && !asked;
 if (REPO_URL) $$('.repo').forEach(a => { a.href = REPO_URL; a.hidden = false; });
 
 /* ---- the gate: strict and default-deny. Harmful text is denied anywhere, even in quotes. Unknown commands stay outside. ---- */
@@ -591,7 +608,7 @@ const reply = (r, h) => r.v === 'idle' ? '' : r.v === 'allow' ? '{}' : JSON.stri
 
 /* ---- a small store. The page writes to it, and the drawn scene and the 3D scene listen. ---- */
 const ears = [], playEars = [], fireEars = [];
-const sight = {box: () => null}; // the 3D scene tells the beams where his eyes are on screen
+const sight = {box: () => null, hidden: () => false}; // the 3D scene tells the beams where his eyes are on screen
 const say = r => ears.forEach(f => f(r));
 
 /* ---- the guard box ---- */
@@ -622,8 +639,8 @@ const send = () => {
   if (sent && past.at(-1) !== sent) past.push(sent);
   if (matchMedia('(hover:none)').matches) $('#cmd').blur();
   if (r.v !== 'deny') return;
-  const y = $('#cmd').getBoundingClientRect(), eyes = $('.stare').getBoundingClientRect(), away = y.top < 90 || y.bottom > innerHeight - 40 || (eyes.height && eyes.bottom < 90);
-  if (away) $('#guard').scrollIntoView({behavior: still.matches ? 'auto' : 'smooth', block: 'start'});
+  const y = $('#cmd').getBoundingClientRect(), eyes = $('.stare').getBoundingClientRect(), away = y.top < 90 || y.bottom > innerHeight - 40 - $('.bar').offsetHeight || (eyes.height && eyes.bottom < 90) || sight.hidden();
+  if (away) $('#guard').scrollIntoView({behavior: calm() ? 'auto' : 'smooth', block: 'start'});
   clearTimeout(later); later = setTimeout(burnBox, away ? 480 : 60);
 };
 $('#cmd').addEventListener('input', fit);
@@ -639,9 +656,13 @@ $$('.stack').forEach(t => { const h = [...t.rows[0].cells].map(c => c.textConten
 $('#toc').innerHTML = $$('#docs article').map(a => `<a href="#${a.id}">${a.dataset.t}</a>`).join('');
 const paneNames = ['dashboard', 'agy', 'claude', 'opencode'], tmux = $('#tmux'), panes = [...tmux.children];
 $('#tabs').innerHTML = paneNames.map((n, i) => `<button type="button" aria-pressed="${!i}">${n}</button>`).join('');
-$$('#tabs button').forEach((b, i) => b.addEventListener('click', () => tmux.scrollTo({left: panes[i].offsetLeft - tmux.offsetLeft, behavior: still.matches ? 'auto' : 'smooth'})));
+$$('#tabs button').forEach((b, i) => b.addEventListener('click', () => tmux.scrollTo({left: panes[i].offsetLeft - tmux.offsetLeft, behavior: calm() ? 'auto' : 'smooth'})));
 const swipe = new ResizeObserver(() => { if (tmux.scrollWidth > tmux.clientWidth + 2) tmux.tabIndex = 0; else tmux.removeAttribute('tabindex'); }); swipe.observe(tmux);
-tmux.addEventListener('scroll', () => { const now = Math.round(tmux.scrollLeft / tmux.clientWidth); $$('#tabs button').forEach((b, i) => b.setAttribute('aria-pressed', i === now)); }, {passive: true});
+// each pane is one side of a block. The swipe turns the block.
+const faces = panes.map(p => { const f = document.createElement('div'); f.className = 'face'; f.append(...p.childNodes); p.append(f); return f; });
+const turnBlock = () => faces.forEach((f, i) => { const o = calm() || tmux.scrollWidth <= tmux.clientWidth + 2 ? 0 : Math.max(-1, Math.min(1, i - tmux.scrollLeft / tmux.clientWidth)); f.style.transform = o ? `perspective(820px) rotateY(${o * 68}deg)` : ''; f.style.transformOrigin = o > 0 ? '0 50%' : '100% 50%'; f.style.opacity = 1 - Math.abs(o) * .55; });
+new ResizeObserver(turnBlock).observe(tmux);
+tmux.addEventListener('scroll', () => { turnBlock(); const now = Math.round(tmux.scrollLeft / tmux.clientWidth); $$('#tabs button').forEach((b, i) => b.setAttribute('aria-pressed', i === now)); }, {passive: true});
 const fold = (button, box) => {
   const set = on => { button.setAttribute('aria-expanded', on); box.toggleAttribute('data-open', on); };
   button.addEventListener('click', () => set(!box.hasAttribute('data-open')));
@@ -655,6 +676,13 @@ $$('.cp').forEach(box => {
   const tell = t => { b.textContent = t; setTimeout(() => { b.textContent = 'Copy'; }, 1600); };
   b.addEventListener('click', () => navigator.clipboard?.writeText(box.querySelector('pre').textContent).then(() => tell('Copied'), () => tell('Blocked')));
 });
+
+/* ---- on a phone: the thumb bar shows where you are, and the set-up link goes to a computer ---- */
+const spots = $$('.bar a'), spot = new IntersectionObserver(list => list.forEach(e => { const a = spots.find(s => s.hash === '#' + e.target.id); if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }), {rootMargin: '-45% 0px -54% 0px'});
+spots.forEach(a => spot.observe($(a.hash)));
+const far = $('#far'), HOME = 'https://ansh997.github.io/heimdall/#setup';
+far.hidden = !matchMedia('(hover:none)').matches;
+far.addEventListener('click', () => { const tell = t => { far.textContent = t; setTimeout(() => { far.textContent = 'Send this to your computer'; }, 1800); }; if (navigator.share) navigator.share({title: 'Set up Heimdall', url: HOME}).then(() => {}, () => {}); else navigator.clipboard?.writeText(HOME).then(() => tell('Link copied'), () => tell('Copy is blocked')); });
 
 /* ---- the wind: three ribbons carry commands to him ---- */
 const cv = $('#wind'), cx = cv.getContext('2d'), him = $('#him'), dot = document.createElement('canvas').getContext('2d', {willReadFrequently: true});
@@ -733,8 +761,8 @@ const tick = t => {
 const wind = () => { cancelAnimationFrame(frame); $('#top').toggleAttribute('data-calm', !on); $('#calm').textContent = on ? 'Pause' : 'Play'; $('#calm').setAttribute('aria-label', on ? 'Pause animation' : 'Play animation'); last = performance.now(); if (solid) return; if (on && seenHero && W) frame = requestAnimationFrame(tick); else if (W) paint(); };
 const sized = new ResizeObserver(() => { measure(); wind(); });
 const watched = new IntersectionObserver(([e]) => { seenHero = e.isIntersecting; wind(); });
-$('#calm').addEventListener('click', () => { on = !on; wind(); playEars.forEach(f => f()); });
-still.addEventListener('change', () => { on = !still.matches; wind(); });
+$('#calm').addEventListener('click', () => { on = !on; asked = asked || on; document.documentElement.classList.toggle('play', asked); wind(); playEars.forEach(f => f()); });
+still.addEventListener('change', () => { on = !calm(); wind(); playEars.forEach(f => f()); });
 /* ---- his eyes: two beams on a layer above the page. They burn the text in the box, letter by letter. ---- */
 const fx = $('#fx'), fc = fx.getContext('2d'), box = $('#cmd');
 const LIGHT = ['--linen-hi', '--weld', '--madder-hi', '--madder', '--void', '--bone'].map(n => rgb(n)), tone = (c, a) => `rgb(${c.join(' ')} / ${a})`;
@@ -779,14 +807,14 @@ const fxStep = now => {
   dust = dust.filter(p => (p.age += dt) < p.life);
   dust.forEach(p => { const q = p.age / p.life; p.x += p.vx * dt; p.y += p.vy * dt; if (p.smoke) { fc.fillStyle = tone(TEXT, .07 * (1 - q)); fc.beginPath(); fc.arc(p.x, p.y, p.r * (1 + q * 1.8), 0, 7); fc.fill(); } else { p.vy += 420 * dt; fc.fillStyle = tone(heat(q, [[0, WHITE], [.3, GOLD], [.7, HOT], [1, RED]]), 1 - q); fc.fillRect(p.x, p.y, p.r, p.r * 2.4); } });
   if (job) burnStep(dt);
-  zaps = zaps.filter(z => (z.t += dt) < z.time); zaps.forEach(z => { const k = z.t / z.time; beam(z.eyes(), z.to(k), Math.min(1, k * 7, (1 - k) * 7) * .85, z.t); });
+  zaps = zaps.filter(z => (z.t += dt) < z.time); zaps.forEach(z => { const k = z.t / z.time, p = z.to(k); beam(z.eyes(), p, Math.min(1, k * 7, (1 - k) * 7) * .85, z.t); if (z.hot && Math.random() < dt * 45) spit(p.x, p.y, 3, .9); });
   if (job || zaps.length || dust.length) fxOn = requestAnimationFrame(fxStep); else { fxOn = 0; fc.clearRect(0, 0, innerWidth, innerHeight); }
 };
 const fxGo = () => { const d = Math.min(devicePixelRatio || 1, 2); if (fx.width !== Math.round(innerWidth * d) || fx.height !== Math.round(innerHeight * d)) { fx.width = Math.round(innerWidth * d); fx.height = Math.round(innerHeight * d); } fc.setTransform(d, 0, 0, d, 0, 0); if (!fxOn) { fxLast = performance.now(); fxOn = requestAnimationFrame(fxStep); } };
-const zap = z => { if (!still.matches) { zaps.push({t: 0, ...z}); fxGo(); } };
+const zap = z => { if (!calm()) { zaps.push({t: 0, ...z}); fxGo(); } };
 const unburn = () => { if (job && !job.done) { box.readOnly = false; box.classList.remove('burning'); } job = null; };
 const burnBox = () => {
-  if (still.matches || !box.value.trim()) return;
+  if (calm() || !box.value.trim()) return;
   box.scrollLeft = 0; box.setSelectionRange(0, 0);
   const cs = getComputedStyle(box), pad = parseFloat(cs.paddingLeft), font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; fc.font = font;
   const w = fc.measureText('m').width, room = box.clientWidth, chars = [...box.value].map((ch, i) => ({ch, x: pad + (i + .5) * w, w, lit: null, spin: (Math.random() - .5) * 1.4})).filter(c => c.x + w / 2 <= room);
@@ -795,8 +823,8 @@ const burnBox = () => {
   box.readOnly = true; box.classList.add('burning'); fireEars.forEach(f => f(charge, time)); fxGo();
 };
 
-note(BANDS[1].cmds[0], 'deny');
-window.heimdall = {lanes: BANDS.map(({cmds, calls}) => ({cmds, calls})), note, playing: () => on, on: f => ears.push(f), onFire: f => fireEars.push(f), sight, zap, onPlay: f => playEars.push(f), solid: v => { solid = v; wind(); }};
+if (matchMedia('(hover:none)').matches && !calm()) $('#log').textContent = 'Drag or tap him'; else note(BANDS[1].cmds[0], 'deny');
+window.heimdall = {lanes: BANDS.map(({cmds, calls}) => ({cmds, calls})), note, calm, playing: () => on, on: f => ears.push(f), onFire: f => fireEars.push(f), sight, zap, onPlay: f => playEars.push(f), solid: v => { solid = v; wind(); }};
 
 /* ---- overview and docs are two views of one page ---- */
 const route = () => {
@@ -822,7 +850,7 @@ window.heimdall.scene = () => {
    No property has two owners. The page text stays in the DOM, and the drawn version stays as the fallback. */
 const T = window.THREE, G = window.gsap, ST = window.ScrollTrigger, bus = window.heimdall;
 const one = s => document.querySelector(s), root = document.documentElement, cv = one('#gl');
-const wideQ = matchMedia('(min-width:1001px)'), stillQ = matchMedia('(prefers-reduced-motion:reduce)');
+const wideQ = matchMedia('(min-width:1001px)'), sideQ = matchMedia('(min-width:1001px),(min-width:560px) and (max-height:520px)'), touch = matchMedia('(hover:none)').matches, stillQ = matchMedia('(prefers-reduced-motion:reduce)');
 const ctx = T && G && ST && bus ? cv.getContext('webgl2', {alpha: true, antialias: true}) : null;
 
 const start = () => {
@@ -947,7 +975,7 @@ const start = () => {
   const a3 = V(0, 0, 0), a4 = V(0, 0, 0), a5 = V(0, 0, 0), LEN = 9.1;
   const lay = (mesh, i, u0, u1, h, lift) => { const p = mesh.geometry.attributes.position, nn = mesh.geometry.attributes.normal, seg = p.count / 2 - 1; for (let k = 0; k <= seg; k++) { const u = u0 + (u1 - u0) * k / seg, r = tilt(i, u), s = h || half(u), cy = Math.cos(r) * s, cz = Math.sin(r) * s; P(i, u, a3); p.setXYZ(k, a3.x, a3.y + cy, a3.z + cz + lift); p.setXYZ(k + seg + 1, a3.x, a3.y - cy, a3.z - cz + lift); if (!lift) { P(i, u + .01, a4).sub(a3); a5.set(0, cy, cz).cross(a4).normalize(); nn.setXYZ(k, a5.x, a5.y, a5.z); nn.setXYZ(k + seg + 1, a5.x, a5.y, a5.z); } } p.needsUpdate = nn.needsUpdate = true; };
   const face = getComputedStyle(root).getPropertyValue('--mono');
-  const textMap = (s, color) => { const c = document.createElement('canvas'), g = c.getContext('2d'), f = `600 72px ${face}`; g.font = f; c.width = Math.ceil(g.measureText(s).width) + 24; c.height = 104; g.font = f; g.fillStyle = color; g.textBaseline = 'middle'; g.fillText(s, 12, 54); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return {t, ratio: c.width / c.height}; };
+  const textMap = (s, color, plate) => { const c = document.createElement('canvas'), g = c.getContext('2d'), f = `600 72px ${face}`; g.font = f; c.width = Math.ceil(g.measureText(s).width) + 24; c.height = 104; g.font = f; if (plate) { g.fillStyle = plate; g.fillRect(0, 8, c.width, 88); } g.fillStyle = color; g.textBaseline = 'middle'; g.fillText(s, 12, 54); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return {t, ratio: c.width / c.height}; };
   const css = c => '#' + c.getHexString();
   const lanes = ['madder', 'woad', 'linen'].map((n, i) => ({mesh: strip(140, bandMat(n), 1), i, text: css(n === 'linen' ? C.ink : C['linen-hi']), ...bus.lanes[i], n: 0, u: (innerWidth < 700 ? [.2, .12, .3] : [.36, .2, .6])[i], hold: 0}));
   lanes.forEach(b => { b.word = strip(30, new T.MeshBasicMaterial({transparent: true, depthWrite: false, toneMapped: false, fog: false, side: T.DoubleSide}), 2); });
@@ -963,14 +991,23 @@ const start = () => {
   const beat = {flare: 0, spin: 1, lid: 1, aim: 0};
   const flare = big => { G.killTweensOf(beat, 'flare,spin'); G.timeline().to(beat, {flare: 1, spin: big ? 16 : 5, duration: .09, ease: 'power2.out'}).to(beat, {flare: 0, spin: 1, duration: 1, ease: 'power2.inOut'}); if (big) { G.fromTo(shock.scale, {x: .25, y: .25}, {x: 3, y: 3, duration: .8, ease: 'power3.out'}); G.fromTo(shock.material, {opacity: .95}, {opacity: 0, duration: .8, ease: 'power2.out'}); } };
   const shot = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({transparent: true, depthWrite: false, toneMapped: false, fog: false})); shot.visible = false; shot.renderOrder = 5; scene.add(shot);
+  // on a phone the command leaves from the type box, so find that point in the scene
+  const boxAt = out => { const b = one('#cmd').getBoundingClientRect(), c = cv.getBoundingClientRect(); out.set((b.left + b.width * .4 - c.left) / W * 2 - 1, 1 - (b.top - c.top) / H * 2, .5).unproject(camera).sub(camera.position).setLength(2.1).add(camera.position); };
   const pass = r => { // an allowed command flies past him into the gate
     if (solo || !r.cmd || !live()) return;
-    const m = textMap(r.cmd.length > 34 ? r.cmd.slice(0, 33) + '…' : r.cmd, css(C['linen-hi'])), h = .15, to = V(1.5, 4.7, -1.9); shot.material.map?.dispose(); shot.material.map = m.t; shot.material.needsUpdate = true;
-    G.killTweensOf([shot.position, shot.scale, shot.material]); shot.visible = true; shot.position.set(-1.5, -1, -3).applyMatrix4(camera.matrixWorld); shot.quaternion.copy(camera.quaternion); shot.scale.set(h * m.ratio, h, 1); shot.material.opacity = 1;
-    G.to(shot.position, {x: to.x, y: to.y, z: to.z, duration: 1.1, ease: 'power1.inOut', onComplete: () => { shot.visible = false; }}); G.to(shot.scale, {x: h * m.ratio * .4, y: h * .4, duration: 1.1}); G.to(shot.material, {opacity: 0, duration: .35, delay: .75});
+    const cut = tall ? 22 : 34, m = textMap(r.cmd.length > cut ? r.cmd.slice(0, cut - 1) + '…' : r.cmd, css(C['linen-hi']), tall && css(C.void)), wide = (h, most) => { const k = tall ? Math.min(h, most / m.ratio) : h; return {x: k * m.ratio, y: k}; };
+    shot.material.map?.dispose(); shot.material.map = m.t; shot.material.needsUpdate = true; G.killTweensOf([shot.position, shot.scale, shot.material]); shot.visible = true; shot.quaternion.copy(camera.quaternion); shot.material.opacity = 1; const done = () => { shot.visible = false; };
+    if (tall) { // there is little room, so it climbs past his shoulder and then goes in
+      boxAt(shot.position); Object.assign(shot.scale, wide(.15, 1.05));
+      G.timeline().to(shot.position, {x: .47, y: 3.8, z: .5, duration: .75, ease: 'power1.out'}).to(shot.position, {x: 1.25, y: 4.6, z: -1.95, duration: .75, ease: 'power1.in', onComplete: done});
+      G.timeline().to(shot.scale, {...wide(.13, .44), duration: .75}).to(shot.scale, {...wide(.1, .4), duration: .75}); G.to(shot.material, {opacity: 0, duration: .3, delay: 1.2}); return;
+    }
+    shot.position.set(-1.5, -1, -3).applyMatrix4(camera.matrixWorld); shot.scale.set(.15 * m.ratio, .15, 1);
+    G.to(shot.position, {x: 1.5, y: 4.7, z: -1.9, duration: 1.1, ease: 'power1.inOut', onComplete: done}); G.to(shot.scale, {x: .06 * m.ratio, y: .06, duration: 1.1}); G.to(shot.material, {opacity: 0, duration: .35, delay: .75});
   };
   const eyeAt = () => { const b = cv.getBoundingClientRect(); return [-1, 1].map(e => { a4.set(e * .1, -.1, .33); head.localToWorld(a4).project(camera); return {x: b.left + (a4.x + 1) / 2 * b.width, y: b.top + (1 - a4.y) / 2 * b.height}; }); };
   bus.sight.box = () => solo || !root.classList.contains('gl') ? null : eyeAt();
+  bus.sight.hidden = () => tall && !solo && one('#guard h2').getBoundingClientRect().top < eyeAt()[0].y + 40;
   bus.onFire((charge, time) => {
     if (!live()) return; G.killTweensOf(beat, 'flare,spin,aim');
     G.timeline().to(beat, {flare: 1, aim: 1, spin: 6, duration: charge, ease: 'power3.in'}).to(beat, {flare: .82, spin: 14, duration: time, ease: 'none'}).to(beat, {flare: 0, spin: 1, duration: .8, ease: 'power2.inOut'}).to(beat, {aim: 0, duration: .5}, '<');
@@ -978,45 +1015,88 @@ const start = () => {
   bus.on(r => { G.to(beat, {lid: r.v === 'allow' ? .32 : 1, duration: .25}); if (r.v === 'allow') pass(r); });
 
   /* ---- camera poses ---- */
-  let top = wideQ.matches ? 1.75 : 1.5, pace = 16, solo = true, W = 0, H = 0, seen = true, dirty = true, trigger = null;
-  const cam = {x: 0, y: 0, z: 0, tx: 0, ty: 0, tz: 0}, look = {x: 0, y: 0};
-  const live = () => bus.playing() && !stillQ.matches;
-  const poses = () => { const k = W / H, tall = k < 1.1, d = tall ? Math.max(10.4, 3.5 / (.63 * k)) : Math.max(10.1, 10.1 * 1.5 / k); return {
-    hero: tall ? {x: -.7, y: 1.9, z: d, tx: k < .9 ? -.62 : -1.1, ty: 2.95, tz: 0} : {x: -1.3, y: 1.55, z: d, tx: -Math.min(3, d * .315 * k - 2.6), ty: 3.02, tz: 0},
-    close: {x: -1.1, y: 3.55, z: 4.5, tx: -.15 - .25 * 4.5 * .63 * k, ty: 3.74, tz: 0} }; };
-  const route = () => { trigger?.scrollTrigger?.kill(); trigger?.kill(); trigger = null; const p = poses(); Object.assign(cam, p.hero); fade.value = 1;
-    if (!solo) { trigger = G.timeline({scrollTrigger: {trigger: '#guard', start: 'top bottom', end: 'top 72px', scrub: 1, onUpdate: () => { dirty = true; }}}); trigger.fromTo(cam, p.hero, {...p.close, ease: 'power1.inOut', duration: 1, immediateRender: false}).fromTo(fade, {value: 1}, {value: 0, duration: .5, immediateRender: false}, .15); } };
-  const size = () => { solo = !wideQ.matches || stillQ.matches; root.classList.toggle('solo', solo); one('#glbox').style.height = solo ? one('#top').offsetHeight + 'px' : ''; const r = cv.getBoundingClientRect(), w = Math.round(r.width), h = Math.round(r.height); if (!w || !h || (w === W && h === H)) return; W = w; H = h; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, top)); renderer.setSize(W, H, false); drop = W < 1001 && W / H > 2 ? .62 : 0; camera.aspect = W / H; camera.updateProjectionMatrix(); route(); dirty = true; };
+  let top = wideQ.matches ? 1.75 : 1.5, pace = 16, solo = true, tall = false, W = 0, H = 0, ratio = 1, over = 0, cover = 1e9, key = '', seen = true, dirty = true, trigger = null;
+  // by and bh are the part of the canvas, in px, that the camera frames. On a phone that part moves from under the text to the top.
+  const cam = {x: 0, y: 0, z: 0, tx: 0, ty: 0, tz: 0, by: 0, bh: 1}, look = {x: 0, y: 0};
+  const live = () => bus.playing() && !bus.calm();
+  const poses = () => {
+    const hero = one('#top'), box = hero.getBoundingClientRect(), by = tall ? Math.round(one('#top .acts').getBoundingClientRect().bottom - box.top - 40) : 0, bh = tall ? Math.round(box.height - by) : H;
+    const face = tall && !solo ? parseFloat(getComputedStyle(one('#guard')).paddingTop) : H, k = ratio = W / bh, thin = k < 1.1, d = thin ? Math.max(10.4, 3.5 / (.63 * k)) : tall ? 10.4 : Math.max(10.1, 10.1 * 1.5 / k);
+    const near = Math.max(2.75, 1.5 / (.63 * W / face));
+    return {
+      hero: {...(thin || tall ? {x: -.7, y: 1.9, z: d, tx: k < .9 ? -.62 : -1.1, ty: 2.95, tz: 0} : {x: -1.3, y: 1.55, z: d, tx: -Math.min(3, d * .315 * k - 2.6), ty: 3.02, tz: 0}), by, bh},
+      close: tall ? {x: -.42, y: 3.6, z: near, tx: -.03, ty: 3.79, tz: 0, by: 0, bh: face} : {x: -1.1, y: 3.55, z: 4.5, tx: -.15 - .25 * 4.5 * .63 * k, ty: 3.74, tz: 0, by: 0, bh: H}
+    };
+  };
+  const route = () => {
+    trigger?.scrollTrigger?.kill(); trigger?.kill(); trigger = null; const p = poses(); Object.assign(cam, p.hero); fade.value = 1;
+    const guard = one('#guard'), rise = scrollY + one('#top').getBoundingClientRect().top; over = tall && !solo ? Math.max(0, rise + one('#top').offsetHeight + parseFloat(getComputedStyle(root).getPropertyValue('--bar')) - innerHeight) : 0;
+    cover = tall && !solo ? scrollY + guard.getBoundingClientRect().top + p.close.bh : 1e9;
+    if (solo) return;
+    const {x, ...rest} = p.close, turn = {ease: 'power1.inOut', duration: 1, immediateRender: false};
+    trigger = G.timeline({scrollTrigger: {trigger: '#guard', start: 'clamp(top bottom)', end: 'top ' + parseFloat(getComputedStyle(cv).top) + 'px', scrub: tall ? .45 : 1, onUpdate: () => { dirty = true; }}});
+    const {x: x0, ...from} = p.hero; trigger.fromTo(cam, from, {...rest, ...turn}, 0).fromTo(fade, {value: 1}, {value: 0, duration: .5, immediateRender: false}, .15);
+    // a phone has no mouse, so the flight itself goes around him and shows the depth
+    if (tall) trigger.fromTo(cam, {x: x0}, {x: 2.3, ease: 'sine.inOut', duration: .5, immediateRender: false}, 0).to(cam, {x, ease: 'sine.inOut', duration: .5}, .5); else trigger.fromTo(cam, {x: x0}, {x, ...turn}, 0);
+  };
+  const size = () => {
+    solo = bus.calm(); tall = !sideQ.matches; root.classList.toggle('solo', solo); one('#glbox').style.height = solo ? one('#top').offsetHeight + 'px' : '';
+    const b = cv.getBoundingClientRect(), w = Math.round(b.width), h = Math.round(b.height), now = [w, h, solo, tall, one('#top').offsetHeight].join(); if (!w || !h || now === key) return;
+    const first = !key; key = now; W = w; H = h; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, top)); renderer.setSize(W, H, false); drop = W < 1001 && W / H > 2 ? .62 : 0; route(); if (!first) ST.refresh(); dirty = true;
+  };
 
   /* ---- the frame loop ---- */
   const mouse = {x: 0, y: 0};
-  addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = e.clientY / innerHeight * 2 - 1; }, {passive: true});
+  const follow = e => { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = e.clientY / innerHeight * 2 - 1; };
+  if (!touch) addEventListener('pointermove', follow, {passive: true});
+  // a thumb turns his head, also while it scrolls, and he looks ahead again after it lifts
+  const rest = () => G.to(mouse, {x: 0, y: 0, duration: 1.4, delay: .5, ease: 'power2.inOut', overwrite: true});
+  ['touchstart', 'touchmove'].forEach(n => addEventListener(n, e => { G.killTweensOf(mouse); G.to(mouse, {x: e.touches[0].clientX / innerWidth * 2 - 1, y: e.touches[0].clientY / innerHeight * 2 - 1, duration: .25}); }, {passive: true}));
+  ['touchend', 'touchcancel'].forEach(n => addEventListener(n, rest, {passive: true}));
+  // tilt works on phones that give it without a question. The resting angle follows the hand slowly.
+  const lean = {x: 0, y: 0, bx: null, by: 0};
+  if (touch && window.DeviceOrientationEvent && !DeviceOrientationEvent.requestPermission) addEventListener('deviceorientation', e => {
+    if (e.gamma === null || e.beta === null) return;
+    const flat = (screen.orientation?.angle || 0) % 180, gx = flat ? e.beta : e.gamma, gy = flat ? e.gamma : e.beta, cut = v => Math.max(-1, Math.min(1, v / 20));
+    if (lean.bx === null) { lean.bx = gx; lean.by = gy; } lean.bx += (gx - lean.bx) * .01; lean.by += (gy - lean.by) * .01; lean.x = cut(gx - lean.bx); lean.y = cut(gy - lean.by);
+  }, {passive: true});
+  // tap the sky or tap him, and he fires at that point
+  one('#stage').addEventListener('click', e => {
+    if (solo || !live() || !e.target.matches('#top,#top>.wrap,#guard,#guard>.wrap')) return;
+    const at = {x: e.clientX, y: e.clientY}; follow(e); if (touch) rest(); G.killTweensOf(beat, 'flare,aim'); G.timeline().to(beat, {flare: .95, duration: .1}).to(beat, {flare: 0, duration: .9, ease: 'power2.inOut'}, .45); bus.zap({time: .55, eyes: eyeAt, to: () => at, hot: true});
+  });
   const word = (b, dt) => {
     const deny = b.calls[b.n] === 'deny', stop = .1; b.tu = b.u + b.du;
-    if (dt) { if (deny && b.u <= stop) { if (!b.hold && fade.value > .6) { const u = b.u, du = b.du; G.killTweensOf(beat, 'flare'); G.to(beat, {flare: .9, duration: .1}); bus.zap({time: .5, eyes: eyeAt, to: k => { const q = cv.getBoundingClientRect(); P(b.i, u + du * k, a5).project(camera); return {x: q.left + (a5.x + 1) / 2 * q.width, y: q.top + (1 - a5.y) / 2 * q.height}; }}); } b.hold += dt; if (b.hold > .45) { for (let k = 0; k < 9; k++) { P(b.i, b.u + b.du * k / 8, a3); burst(a3, 11, V(.12, .1, .05), V(-.9, .8, .5)); } flare(false); bus.note(b.cmds[b.n], 'deny'); b.n = (b.n + 1) % b.cmds.length; load(b); b.u = (W / H > 1.9 ? 1.3 : W / H < 1.1 ? .5 : 1.05) + Math.random() * .12; b.hold = 0; } } else { const was = b.u; b.u -= dt * .085; if (!deny && was > .06 && b.u <= .06) bus.note(b.cmds[b.n], 'allow'); if (b.u + b.du < 0) { b.n = (b.n + 1) % b.cmds.length; load(b); b.u = (W / H > 1.9 ? 1.3 : W / H < 1.1 ? .5 : 1.05) + Math.random() * .12; } } }
+    if (dt) { if (deny && b.u <= stop) { if (!b.hold && fade.value > .6) { const u = b.u, du = b.du; G.killTweensOf(beat, 'flare'); G.to(beat, {flare: .9, duration: .1}); bus.zap({time: .5, eyes: eyeAt, to: k => { const q = cv.getBoundingClientRect(); P(b.i, u + du * k, a5).project(camera); return {x: q.left + (a5.x + 1) / 2 * q.width, y: q.top + (1 - a5.y) / 2 * q.height}; }}); } b.hold += dt; if (b.hold > .45) { for (let k = 0; k < 9; k++) { P(b.i, b.u + b.du * k / 8, a3); burst(a3, 11, V(.12, .1, .05), V(-.9, .8, .5)); } flare(false); bus.note(b.cmds[b.n], 'deny'); b.n = (b.n + 1) % b.cmds.length; load(b); b.u = (ratio > 1.9 ? 1.3 : ratio < 1.1 ? .5 : 1.05) + Math.random() * .12; b.hold = 0; } } else { const was = b.u; b.u -= dt * .085; if (!deny && was > .06 && b.u <= .06) bus.note(b.cmds[b.n], 'allow'); if (b.u + b.du < 0) { b.n = (b.n + 1) % b.cmds.length; load(b); b.u = (ratio > 1.9 ? 1.3 : ratio < 1.1 ? .5 : 1.05) + Math.random() * .12; } } }
     lay(b.word, b.i, b.u + b.du, b.u, .135, .02); b.word.material.opacity = fade.value * Math.min(1, Math.max(0, (b.u + b.du * .4) / .1)); b.word.visible = fade.value > .01; b.mesh.visible = fade.value > .01;
   };
+  const headH = one('.top').offsetHeight - (parseFloat(getComputedStyle(root).getPropertyValue('--pin')) || 0), floor = touch ? .75 : 1;
   const draw = dt => {
     time.value += dt; const t = time.value;
     lanes.forEach(b => { if (fade.value > .01) lay(b.mesh, b.i, 0, 1.45, 0, 0); word(b, dt); });
     const cp = cloak.attributes.position; for (let k = 0; k < sway.length; k++) { const s = sway[k]; if (s > .002) { cp.array[k * 3] = base[k * 3] - s * (.16 + .1 * Math.sin(t * 1.4 + base[k * 3 + 2] * 3)); cp.array[k * 3 + 2] = base[k * 3 + 2] - s * (.1 + .12 * Math.sin(t * 1.1 + base[k * 3] * 2.6)); } } cp.needsUpdate = true;
     gate.rotation.z += dt * .035 * beat.spin;
-    const near = 1 - fade.value, typing = document.activeElement?.id === 'cmd', gx = typing || beat.aim > .1 ? -1 : mouse.x, gy = typing || beat.aim > .1 ? .15 : mouse.y;
-    look.x += ((near > .5 ? gx * .42 - .12 : gx * .3 - .1) - look.x) * Math.min(1, dt * 4); look.y += (gy * .14 - look.y) * Math.min(1, dt * 4); head.rotation.set(look.y + Math.sin(t * .9) * .012, look.x, 0); man.position.y = Math.sin(t * .9) * .008;
+    const near = 1 - fade.value, typing = document.activeElement?.id === 'cmd', aims = typing || beat.aim > .1, mx = Math.max(-1, Math.min(1, mouse.x + lean.x)), my = Math.max(-1, Math.min(1, mouse.y + lean.y)), gx = aims ? (tall ? -.15 : -1) : mx, gy = aims ? (tall ? 1.9 : .15) : my, reach = touch ? 1.5 : 1;
+    look.x += ((near > .5 ? gx * .42 * reach - (tall ? .02 : .12) : gx * .3 * reach - .1) - look.x) * Math.min(1, dt * 4); look.y += (gy * .14 - look.y) * Math.min(1, dt * 4); head.rotation.set(look.y + Math.sin(t * .9) * .012, look.x, 0); man.position.y = Math.sin(t * .9) * .008;
     lids.forEach(l => { l.scale.y = beat.lid * (1 + beat.flare * .5); l.material.color.copy(C.weld).multiplyScalar(1.4 + beat.flare * 2.2); }); eyeGlow.forEach(g => { g.material.opacity = .42 * beat.lid + beat.flare * .58; g.scale.set(.7 + beat.flare * .7, .5 + beat.flare * .45, 1); }); streak.material.opacity = beat.flare; tip.material.opacity = .28 + .05 * Math.sin(t * 2) + beat.flare * .5; blade.material.emissiveIntensity = .75 + beat.flare * 1.6;
     bits.forEach((b, i) => { if (b.age < b.life) { b.age += dt; b.v.y -= dt * 1.1; b.v.x -= dt * .7; b.p.addScaledVector(b.v, dt); dummy.position.copy(b.p); dummy.rotation.set(b.spin + b.age * 7, b.age * 5, 0); const q = Math.max(0, 1 - b.age / b.life) * (.45 + b.spin * .07); dummy.scale.set(q * .55, q * 1.7, q * .55); } else dummy.scale.setScalar(0); dummy.updateMatrix(); shards.setMatrixAt(i, dummy.matrix); }); shards.instanceMatrix.needsUpdate = true;
     shock.quaternion.copy(camera.quaternion);
-    camera.position.set(cam.x + (solo ? 0 : mouse.x * .1), cam.y, cam.z); camera.lookAt(cam.tx, cam.ty, cam.tz); renderer.render(scene, camera);
+    const lag = Math.max(0, Math.min(scrollY, over) - headH), far = fade.value, swing = solo ? 0 : touch ? (mx * .5 + Math.sin(t * .4) * .22) * far + (mx * .12 + Math.sin(t * .4) * .04) * near : mx * .1;
+    camera.setViewOffset(W, cam.bh, 0, lag - cam.by, W, H); camera.position.set(cam.x + swing, cam.y - (touch && !solo ? my * .22 * far : 0), cam.z); camera.lookAt(cam.tx, cam.ty, cam.tz); renderer.render(scene, camera);
   };
   G.ticker.lagSmoothing(200, 33);
-  G.ticker.add((_, ms) => { if (!seen || one('#home').hidden) return; if (live()) { draw(Math.min(.05, ms / 1000)); pace += (Math.min(ms, 100) - pace) * .03; if (pace > 34 && top > 1) { top = Math.max(1, top - .25); pace = 16; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, top)); renderer.setSize(W, H, false); } } else if (dirty) draw(0); dirty = false; });
+  G.ticker.add((_, ms) => { if (!seen || one('#home').hidden || scrollY > cover) return; if (live()) { draw(Math.min(.05, ms / 1000)); pace += (Math.min(ms, 100) - pace) * .03; if (pace > 34 && top > floor) { top = Math.max(floor, top - .25); pace = 16; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, top)); renderer.setSize(W, H, false); } } else if (dirty) draw(0); dirty = false; });
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; dirty = true; }).observe(one('#stage'));
   new ResizeObserver(size).observe(one('#top')); new ResizeObserver(size).observe(cv);
-  bus.onPlay(() => { dirty = true; });
+  // his shield turns to face you when it comes into view. It reads the page on each scroll, because the verdict changes the page height.
+  const trophy = one('.trophy'), turnY = G.quickTo('.shield', 'rotationY', {duration: .45, ease: 'power2.out'}), turnX = G.quickTo('.shield', 'rotationX', {duration: .45, ease: 'power2.out'}); G.set('.shield', {transformPerspective: 760});
+  const turnShield = () => { const at = trophy.getBoundingClientRect().top / innerHeight, k = bus.calm() ? 0 : Math.max(0, Math.min(1, (at - .24) / .7)); if (at < 1.6 && at > -1) { turnY(-84 * k); turnX(18 * k); } };
+  addEventListener('scroll', turnShield, {passive: true});
+  bus.onPlay(() => { size(); turnShield(); dirty = true; });
   cv.addEventListener('webglcontextlost', () => { root.classList.remove('gl', 'solo'); bus.solid(false); });
 
   document.fonts.load(`600 72px ${face}`).then(() => {
-    lanes.forEach(load); root.classList.add('gl'); bus.solid(true); size(); draw(0); ST.refresh();
+    lanes.forEach(load); root.classList.add('gl'); bus.solid(true); size(); draw(0); turnShield(); ST.refresh();
     if (live()) G.fromTo(beat, {flare: 1}, {flare: 0, duration: 1.4, ease: 'power2.out'});
     window.heimdallScene = {info: () => renderer.info.render};
   });
@@ -1027,7 +1107,10 @@ if (ctx) start();
 const net = navigator.connection || {}, light = net.saveData || /2g$/.test(net.effectiveType || '') || (navigator.deviceMemory || 8) < 2;
 const add = path => new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/' + path; s.onload = ok; s.onerror = no; document.head.append(s); });
 const go = () => Promise.all([add('three@0.160.1/build/three.min.js'), add('gsap@3.12.5/dist/gsap.min.js')]).then(() => add('gsap@3.12.5/dist/ScrollTrigger.min.js')).then(() => window.heimdall.scene(), () => {});
-if (!light) { if (document.readyState === 'complete') go(); else addEventListener('load', go); }
+// Data saver, a 2G line or little memory: keep the drawing and let the visitor choose.
+const more = document.querySelector('#more');
+if (light) { more.hidden = false; more.addEventListener('click', () => { more.disabled = true; more.textContent = 'Loading'; go().then(() => { more.hidden = true; }); }); }
+else if (document.readyState === 'complete') go(); else addEventListener('load', go);
 }
 </script>
 </body>
