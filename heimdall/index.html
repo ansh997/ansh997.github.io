@@ -298,179 +298,65 @@ html.gl:not(.solo) .stare{display:none}#stage{overflow:clip}#glbox::after{conten
 </main>
 
 <style>
-#docs{background:var(--paper);color:var(--text);--ring:var(--link);padding-inline:var(--gut)}.doc{display:grid;grid-template-columns:210px minmax(0,1fr);gap:var(--s7);padding-block:var(--s7) var(--s8)}
-#tocb{display:none}.doc aside nav{position:sticky;top:96px;display:grid}.doc aside a{text-decoration:none;padding:7px 0;font-size:16px;color:var(--soft)}.doc aside a:hover,.doc aside a[aria-current]{color:var(--link);text-decoration:underline}
-.doc h1{font-size:clamp(42px,5.4vw,72px)}.doc article{padding-top:var(--s8)}.doc article h2{font-size:40px;max-width:none}.doc article h3{margin-top:var(--s6);font-size:24px}.doc article p{margin-top:var(--s3)}.doc ul,.doc ol{margin:var(--s3) 0 0;padding-left:22px;max-width:68ch}.doc li{margin-top:var(--s2)}.doc b{font-weight:600}.doc a{color:var(--link)}
-.doc table{width:100%;border-collapse:collapse;margin-top:var(--s5);font-size:16px}.doc th{text-align:left;font-weight:600;white-space:nowrap;border-bottom:2px solid var(--text);padding:var(--s2) var(--s4) var(--s2) 0}.doc td{border-bottom:1px solid var(--line);padding:var(--s3) var(--s4) var(--s3) 0;vertical-align:top}.doc td code{overflow-wrap:break-word}
-.cp{margin-top:var(--s4);background:var(--coal);color:var(--bone);display:flow-root}.cp pre{padding:var(--s4);font-size:15px;line-height:1.55}.cp button{float:right;min-height:44px;padding:0 var(--s4);font-size:16px;border:0;background:var(--iron-hi);color:var(--bone);cursor:pointer}@media(hover:hover){.cp button:hover{background:var(--madder)}}.cp pre{clear:right}
-.warn{background:var(--weld);color:var(--ink);padding:var(--s4) var(--s5);margin-top:var(--s4)!important;max-width:none}
-@media(max-width:960px){.doc{grid-template-columns:minmax(0,1fr);gap:var(--s5);padding-top:var(--s5)}#tocb{display:block;width:100%;min-height:48px;text-align:left;padding:0 var(--s4);background:none;border:1px solid var(--soft);font-size:17px;font-weight:600;cursor:pointer}.doc aside nav{position:static;display:none;padding:var(--s2) var(--s4)}.doc aside nav[data-open]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.doc aside a{padding:10px 0}}
-@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:var(--s4);border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td:first-child{font-weight:600}.stack td:not(:first-child)::before{content:attr(data-l);display:block;font-size:15px;color:var(--soft);margin-top:var(--s1)}}
+#docs{--dusk:var(--madder-lo,oklch(33% .12 27));background:var(--night-1);color:var(--bone);--ring:var(--weld)}
+#docs>.pages,.page>.wrap,.hour{padding-inline:var(--gut)}
+.pages{border-bottom:1px solid var(--iron-hi)}.pages .wrap{display:flex;flex-wrap:wrap;gap:0 clamp(20px,3vw,40px)}
+.pages a{display:flex;align-items:center;min-height:64px;text-decoration:none;font-size:18px;color:var(--bone-dim);border-bottom:3px solid transparent}.pages a:hover{color:var(--bone)}.pages a[aria-current]{color:var(--weld);border-color:var(--weld)}
+.page[hidden]{display:none}.page{scroll-margin-top:400px}#docs .page>.wrap{max-width:calc(var(--wrap) + 2*var(--gut))}.gate th code span{white-space:nowrap}.page h1{font-size:clamp(56px,9vw,120px);line-height:.95;margin-top:var(--s7)}.page .lead{font-size:clamp(19px,1.7vw,23px);line-height:1.5;max-width:52ch;margin:var(--s4) 0 var(--s7)}
+.page h2{font-size:clamp(34px,4vw,52px);max-width:none;margin:var(--s8) 0 var(--s5)}.page h3{font-size:26px}.page code{font-family:var(--mono);overflow-wrap:anywhere}.page a:not(.next){color:var(--weld)}
+.page dl,.page dd{margin:0}.after{margin-top:var(--s5);max-width:62ch}
+.next{display:inline-flex;align-items:center;min-height:52px;margin:var(--s8) 0;font:800 clamp(30px,3.4vw,44px)/1 var(--display);color:var(--weld);text-underline-offset:.16em;text-decoration-thickness:2px}
+
+/* one night: the sky gets lighter with each state */
+.hours{list-style:none;margin:0;padding:0}.hour{background:var(--night-1);padding-block:var(--s7)}.hour.night-2{background:var(--night-2)}.hour.night-3{background:var(--night-3)}.hour.dusk{background:var(--dusk)}.hour.weld{background:var(--weld);color:var(--ink)}
+.hour .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s5) var(--s7);align-items:start}.hour h2{margin:0 0 var(--s3)}.hour p{max-width:46ch}
+.term{display:grid;gap:var(--s4);padding-top:10px}.ln{max-width:none!important;display:grid;grid-template-columns:86px minmax(0,1fr);gap:var(--s3);font:400 18px/1.55 var(--mono)}.ln b{font-weight:400;color:var(--bone-dim)}.ln.claude b{color:color-mix(in oklch,var(--madder-hi) 65%,var(--bone))}.ln.opencode b{color:color-mix(in oklch,var(--woad-hi) 60%,var(--bone))}.ln.agy b{color:var(--weld)}
+.dusk .ln.opencode b,.dusk .ln.claude b{color:var(--bone)}.weld .ln b{color:var(--ink);font-weight:600}.ln.no code{text-decoration:line-through;text-decoration-color:var(--weld);text-decoration-thickness:3px}
+.fix>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s2) var(--s7);padding-block:var(--s4);border-top:1px solid var(--iron-hi)}.fix code{color:var(--weld)}
+
+/* the gate */
+.gate{width:100%;border-collapse:collapse}.gate th,.gate td{text-align:left;padding:var(--s4) var(--s4) var(--s4) 0;border-top:1px solid var(--iron-hi);vertical-align:top}.gate thead th{border:0;font-weight:400;color:var(--bone-dim)}.gate tbody th{font-weight:600;font-size:20px}.gate th code{display:block;font-weight:400;font-size:16px;color:var(--bone-dim);margin-top:4px}
+.gate td{width:17%;font:800 28px/1.2 var(--display)}.gate .no{color:var(--weld)}.gate .yes{color:var(--bone-dim)}
+.tricks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s6) var(--s7)}.tricks li>code{display:block;margin:var(--s2) 0;color:var(--weld)}
+
+/* commands */
+.find label{display:block}.find input{width:100%;height:68px;padding:0;border:0;border-bottom:2px solid var(--bone);border-radius:0;background:none;color:var(--bone);font:400 clamp(20px,2.4vw,30px)/1 var(--mono);appearance:none}.find input::placeholder{color:var(--bone-dim);opacity:1}.find input:focus{outline:0;border-color:var(--weld)}
+.grp{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:0 var(--s6);margin-top:var(--s7)}.grp[hidden],.grp li[hidden]{display:none}.grp h2{margin:0;font-size:32px}.grp ul{list-style:none;margin:0;padding:0}
+.grp li{display:grid;grid-template-columns:130px minmax(0,1fr) 120px;gap:var(--s4);padding-block:var(--s4);border-top:1px solid var(--iron-hi)}.grp h3{font:600 19px/1.5 var(--mono);color:var(--weld)}.grp div>code{display:block;margin-top:4px;font-size:16px;color:var(--bone-dim)}.grp li span{font-size:16px;line-height:1.6;color:var(--bone-dim)}#none{margin-top:var(--s6);font-size:20px}
+
+/* dashboard: the pane on the left, its meaning on the right */
+.dash>div{display:grid;grid-template-columns:130px minmax(0,4fr) minmax(0,6fr)}.dash dt,.dash .val{background:var(--void);font:400 18px/1.55 var(--mono);padding:var(--s4)}.dash dt{color:var(--bone-dim)}.dash dd:last-child{padding:var(--s4) 0 var(--s4) var(--s6)}.dash>div+div dd:last-child{border-top:1px solid var(--iron-hi)}
+.sig4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s5) var(--s6)}.sig4 dt{font:800 40px/1.1 var(--display)}
+.ctl8{margin:0;padding:0;list-style:none;counter-reset:p;columns:2;column-gap:var(--s7)}.ctl8 li{counter-increment:p;padding-block:10px;break-inside:avoid}.ctl8 li::before{content:"P" counter(p);display:inline-block;width:52px;font-family:var(--mono);color:var(--weld)}.ctl8 .off::after{content:" (off)";color:var(--bone-dim)}.ctl8 .off::before{color:var(--bone-dim)}
+
+/* set-up, limits */
+.plain>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s2) var(--s6);padding-block:var(--s3);border-top:1px solid var(--iron-hi)}.plain dt{font-weight:600;overflow-wrap:anywhere}.plain.mono dt{font:400 17px/1.6 var(--mono);color:var(--weld)}.env dd{display:grid;grid-template-columns:140px minmax(0,1fr)}.env dd b{font:400 17px/1.6 var(--mono)}
+.page h2 code{font-size:.8em}
+.lim{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s4) var(--s7);padding-block:var(--s6);border-top:1px solid var(--iron-hi)}.lim h2{margin:0}.lim.holds h2{color:var(--weld)}.lim h3:not(:first-child){margin-top:var(--s5)}.lim p{margin-top:var(--s1);max-width:60ch}.lim.breaks{background:var(--weld);color:var(--ink);padding-inline:var(--s5);border:0}.lim.breaks p{color:inherit}
+.nums>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0 var(--s7);align-items:baseline;padding-block:var(--s2)}.nums dt{font:800 clamp(38px,4.6vw,60px)/1.1 var(--display);white-space:nowrap}
+@media(max-width:860px){.hour .wrap,.fix>div,.grp,.plain>div,.lim{grid-template-columns:minmax(0,1fr)}.hour .wrap{gap:var(--s4)}.grp h2{margin-bottom:var(--s3)}.sig4{grid-template-columns:repeat(2,minmax(0,1fr))}.plain>div,.fix>div{gap:2px}}
+@media(max-width:700px){.pages .wrap{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:0 var(--s4)}.pages a{min-height:48px;font-size:17px}
+  .page h1{margin-top:var(--s6)}.page .lead{margin-bottom:var(--s6)}.page h2{margin:var(--s7) 0 var(--s4)}.hour h2,.grp h2,.lim h2{margin:0 0 var(--s2)}.hour{padding-block:var(--s6)}.ln{font-size:16px;grid-template-columns:minmax(0,1fr);gap:0}.term{padding-top:0}
+  .gate thead th:first-child{font-size:0}.gate td{width:auto;font-size:22px}.gate tbody th{font-size:18px}.gate th,.gate td{padding-right:var(--s3)}.gate th code{font-size:15px}
+  .tricks,.ctl8{grid-template-columns:minmax(0,1fr);columns:1}.grp li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .dash>div{grid-template-columns:112px minmax(0,1fr)}.dash dt,.dash .val{font-size:16px;padding:var(--s3)}.dash dd:last-child{grid-column:1/-1;padding:var(--s3) 0 var(--s5);border:0!important}.nums>div{grid-template-columns:minmax(0,1fr);padding-block:var(--s3)}}
+@media(max-width:700px){.env dd{grid-template-columns:minmax(0,1fr)}}
 </style>
-<main id="docs"><div class="wrap doc">
-<aside><button type="button" id="tocb" aria-expanded="false" aria-controls="toc">Docs contents</button><nav aria-label="Docs sections" id="toc"></nav></aside>
-<div>
-  <h1>Heimdall docs</h1>
-  <p class="intro">How the cockpit, the ledger and the guard work, and every command that you can run.</p>
-  <article id="docs-needs" data-t="Requirements"><h2>Requirements</h2>
-    <p>Heimdall is in development, and you cannot install it yet. These docs describe the version in development. Names and commands can change before the release.</p>
-    <table class="stack"><thead><tr><th scope="col">It needs</th><th scope="col">Version</th></tr></thead><tbody>
-      <tr><td>System</td><td>Linux</td></tr><tr><td>Shell tools</td><td>tmux 3.0 or later, git, Bash 4 or later</td></tr><tr><td>Python</td><td>3.9 or later, standard library only</td></tr><tr><td>Node.js</td><td>Required</td></tr><tr><td>Agents</td><td><code>agy</code>, <code>claude</code> and <code>opencode</code></td></tr><tr><td>Network</td><td>No cloud service. The optional GPU beacon posts to <code>ntfy.sh</code>.</td></tr></tbody></table>
-  </article>
-
-  <article id="docs-cockpit" data-t="Cockpit"><h2>Cockpit</h2>
-    <p>Heimdall opens one tmux session for each repository, named <code>cp-&lt;repo&gt;</code>. Each pane has the tag <code>@heimdall_agent</code>.</p>
-    <table class="stack"><thead><tr><th scope="col">Pane</th><th scope="col">Runs</th><th scope="col">Job</th></tr></thead><tbody>
-      <tr><td>Pane 0</td><td><code>dashboard.sh</code></td><td>Shows risk, file collisions, review debt, the <code>CTL</code> ribbon, task alerts and optional GPU status.</td></tr>
-      <tr><td>Pane 1</td><td><code>agy</code> as <code>orch</code></td><td>Plans, splits and dispatches work, and resolves escalations. It cannot use edit tools or mutating git commands.</td></tr>
-      <tr><td>Panes 2 and 3</td><td><code>claude</code> and <code>opencode</code> as <code>worker</code></td><td>Build on branches in separate worktrees, and review each other's changes.</td></tr></tbody></table>
-    <h3>What Heimdall adds to your repository</h3>
-    <ul><li><code>claude</code> gets its guard from <code>--settings .../claude-worker.json</code>.</li><li><code>opencode</code> gets its guard from <code>OPENCODE_CONFIG_CONTENT</code>, which points to <code>opencode-guard.js</code>.</li><li><code>agy</code> needs a file in the repository, <code>.agents/hooks.json</code>. Heimdall lists it in <code>.git/info/exclude</code>.</li><li><code>.controlplane/</code> goes in <code>.gitignore</code>.</li></ul>
-    <h3>Two rules that keep sessions separate</h3>
-    <ul><li>Every pane exports <code>CP_REPO</code>, so <code>hctl</code> writes to the main repository's ledger from any worktree.</li><li>Worker panes run <code>unset TMUX</code>, so a test suite that starts its own tmux server cannot reach the live cockpit.</li></ul>
-  </article>
-
-  <article id="docs-ledger" data-t="Ledger"><h2>Ledger</h2>
-    <p>The ledger is two append-only files in <code>.controlplane/</code>: <code>tasks.jsonl</code> and <code>events.jsonl</code>. Exclusive <code>flock</code> locks protect them.</p>
-    <div class="cp"><pre>QUEUED -&gt; DISPATCHED -&gt; CLAIMED -&gt; DONE | FAILED | CANCELLED
-CLAIMED -&gt; BLOCKED -&gt; ANSWERED -&gt; DISPATCHED
-hctl requeue: from DISPATCHED, CLAIMED or FAILED, back to QUEUED</pre></div>
-    <h3>One write, step by step</h3>
-    <ol><li>Take the lock on <code>tasks.jsonl</code>.</li><li>Fold the ledger to find the current state, and check that the change is valid. Only <code>requeue</code> can change a finished task.</li><li>Append one JSON line, flush it and release the lock.</li><li>Write <code>state/active-tasks.tsv</code> to a temporary file and swap it in with <code>os.replace()</code>. Readers never see half a file.</li><li>Send <code>SIGUSR1</code> to the watcher, after a check that <code>/proc/&lt;pid&gt;/cmdline</code> contains <code>dispatch-watch.sh</code>.</li></ol>
-    <h3>Fields</h3>
-    <p><code>ts</code> (epoch float), <code>id</code> (<code>T-NNN</code>), <code>state</code>, <code>agent</code>, <code>title</code>, <code>branch</code>, <code>falsify</code>, <code>level</code> (<code>orch</code> or <code>human</code>), <code>yielded</code>, <code>question</code>, <code>answer</code>, <code>summary</code> and <code>reason</code>.</p>
-    <p>Heimdall notifies you once for each escalation. <code>state/notified.tsv</code> holds the task id and start time of each one, under its own lock.</p>
-  </article>
-
-  <article id="docs-dispatcher" data-t="Dispatcher"><h2>Dispatcher</h2>
-    <p><code>dispatch-watch.sh</code> runs once for each repository, under <code>setsid</code>. It holds the lock <code>.controlplane/dispatch-watch.lock</code> and writes its process id to <code>state/dispatch.pid</code>.</p>
-    <ul><li><b>Wake-up.</b> It wakes on <code>SIGUSR1</code> after each ledger write. It tries a busy pane again after 3 s, and polls every 45 s when idle.</li><li><b>Order.</b> <code>ANSWERED</code> tasks go before <code>QUEUED</code> tasks.</li><li><b>Free worker.</b> A worker is free when it has no <code>DISPATCHED</code> or <code>CLAIMED</code> task, and no <code>BLOCKED</code> task that it has not yielded.</li><li><b>Busy check.</b> It looks for known spinner patterns, then compares the last six lines of the pane 0.4 s apart.</li><li><b>Failed send.</b> It marks the task <code>DISPATCHED</code> before <code>tmux send-keys</code>. If the send fails, it runs <code>hctl dispatched &lt;id&gt; --undo</code>.</li><li><b>Errors.</b> It runs without <code>set -e</code>. Traps for <code>ERR</code> and <code>EXIT</code> write to <code>.controlplane/state/dispatch.log</code>, so a short error does not end the loop.</li><li><b>Watcher down.</b> If the watcher stops or loses its lock, the dashboard shows a <code>WATCHER DOWN</code> banner that you cannot dismiss.</li></ul>
-  </article>
-
-  <article id="docs-guard" data-t="Guard rules"><h2>Guard rules</h2>
-    <p>One Python engine reads each tool call and returns allow (<code>{}</code>) or a deny. Outside Heimdall, <code>HEIMDALL_ROLE</code> is not set, and the guard returns <code>{}</code> at once. Your other sessions do not change.</p>
-    <h3>Denied for every role</h3>
-    <ul><li>Recursive or forced <code>rm</code>, <code>sudo</code>, <code>mkfs</code>, <code>dd if=</code>, recursive <code>chmod</code> and <code>chown</code></li><li><code>curl</code> or <code>wget</code> piped to a shell</li><li><code>git push</code>, <code>git reset --hard</code>, <code>git clean -f</code>, <code>git branch -D</code></li><li><code>pkill</code>, <code>kill -9</code>, <code>tmux kill-*</code></li></ul>
-    <h3>Also denied for the orchestrator</h3>
-    <ul><li>All file-edit tools</li><li><code>git add</code>, <code>commit</code>, <code>restore</code>, <code>stash</code>, <code>rebase</code>, <code>merge</code>, <code>checkout</code>, <code>switch</code> and <code>clean</code></li><li><code>rm</code> and <code>sed -i</code></li></ul>
-    <h3>How it reads a command</h3>
-    <ul><li><b>Shell tools.</b> <code>Bash</code> and <code>Monitor</code> in claude, <code>bash</code> in opencode, <code>run_command</code> and <code>send_command_input</code> in agy.</li><li><b>Clean-up.</b> It joins continued lines, strips quotes and backslashes, and turns <code>/usr/bin/rm</code> into <code>rm</code>.</li><li><b>Nested shells.</b> It opens <code>sh -c</code>, <code>bash -c</code>, <code>zsh -c</code>, <code>dash -c</code>, <code>ksh -c</code> and <code>eval</code>, up to 5 levels and 16 scripts. Options before <code>-c</code> are fine, as in <code>bash -euo pipefail -c</code>.</li><li><b>Quoted text.</b> It ignores a quoted phrase only when every stage of the pipeline is <code>echo</code>, <code>printf</code>, <code>grep</code>, <code>rg</code>, <code>git</code> or <code>gh</code>. Redirects, subshells, here-docs, function definitions, <code>printf -v</code> and <code>git -c</code> turn this off.</li><li><b>Its own files.</b> It denies edits to <code>~/.local/share/heimdall</code> through paths, symlinks, <code>../</code>, globs, <code>cd</code>, <code>find -delete</code>, <code>find -exec</code> and nested shells.</li></ul>
-  </article>
-
-  <article id="docs-pipeline" data-t="Guard pipeline"><h2>Guard pipeline</h2>
-    <p>For a shell tool, <code>guard_reason()</code> always runs these steps in this order.</p>
-    <ol><li><code>lone_hctl()</code> lets a single plain <code>hctl</code> call pass, if it has no chaining and no unquoted <code>$</code> or backtick.</li><li><code>entered()</code> collects the directories that outer <code>cd</code> and <code>pushd</code> commands enter.</li><li><code>inner_scripts()</code> opens nested shells.</li><li><code>shell_edits_runtime()</code> checks every script for changes to the guard's own files. It expands up to 256 glob matches for each token.</li><li><code>seg_text()</code>, <code>deny_text()</code> and <code>plain(deny_text())</code> build the strings to test.</li><li>Every string is tested against <code>SHARED_DENY</code>, and against <code>ORCH_DENY</code> for the orchestrator.</li></ol>
-    <h3>When something goes wrong</h3>
-    <p>An error inside <code>guard()</code> becomes a valid deny with exit code 0. NUL bytes and broken UTF-16 in a path cannot crash the hook before the rules run.</p>
-    <p class="warn">The agent's wrapper is different. If <code>hctl</code> cannot start, or takes more than 5 s, the tool call runs. Extreme input can cause this: a 20,000-word <code>rm</code>, 3,000 chained <code>cd</code> commands or a very wide glob.</p>
-  </article>
-
-  <article id="docs-protocols" data-t="Agent protocols"><h2>Agent protocols</h2>
-    <p>Each agent sends JSON on stdin and reads a reply on stdout. The hook has 5 s to answer.</p>
-    <h3>claude</h3><div class="cp"><pre>in   {"tool_name": "Bash", "tool_input": {"command": "..."}, "cwd": "..."}
-deny {"hookSpecificOutput": {"hookEventName": "PreToolUse",
-      "permissionDecision": "deny", "permissionDecisionReason": "..."}}</pre></div><p><code>claude-worker.json</code> ends in <code>|| true</code>.</p>
-    <h3>opencode</h3><div class="cp"><pre>in   {"tool": "bash", "args": {"command": "...", "workdir": "..."}}
-deny {"decision": "deny", "reason": "..."}</pre></div><p>The plugin throws <code>Error(reason)</code> on a deny. <code>opencode-guard.js</code> returns silently in its <code>catch</code>.</p>
-    <h3>agy</h3><div class="cp"><pre>in   {"toolCall": {"name": "run_command", "args": {"CommandLine": "...", "Cwd": "..."}}}
-deny {"decision": "deny", "reason": "..."}</pre></div><p><code>.agents/hooks.json</code> ends in <code>|| echo '{}'</code>.</p>
-    <p>All three wrappers allow the call when the hook crashes at startup or times out.</p>
-  </article>
-
-  <article id="docs-controls" data-t="Control model"><h2>Control model</h2>
-    <p>Heimdall sorts its controls into eight patterns. <code>.controlplane/audit-controls.sh</code> checks them and reports the result in the dashboard ribbon.</p>
-    <table class="stack"><thead><tr><th scope="col">Id</th><th scope="col">Pattern</th><th scope="col">In Heimdall</th><th scope="col">Kind</th></tr></thead><tbody>
-      <tr><td><b>P1</b></td><td>Prompt rules</td><td><code>memory.md</code>, <code>hctl rules</code> blocks and <code>orchestrator.md</code>, added by hooks</td><td>Probabilistic</td></tr>
-      <tr><td><b>P2</b></td><td>Interactive prompts</td><td>Off on purpose, because a prompt stalls an unattended run</td><td>Deterministic trigger, human decision</td></tr>
-      <tr><td><b>P3</b></td><td>Pattern deny rules</td><td>Your agent config, plus the <code>hctl guard</code> denylists</td><td>Deterministic</td></tr>
-      <tr><td><b>P4</b></td><td>Classifier or review</td><td>Falsifier review, logged with <code>hctl review</code></td><td>Probabilistic, gated by the CLI</td></tr>
-      <tr><td><b>P5</b></td><td>Pre-tool and git hooks</td><td><code>hctl guard</code> in all three agents</td><td>Deterministic</td></tr>
-      <tr><td><b>P6</b></td><td>Sandbox or worktrees</td><td>One worktree for each worker. No OS container by default.</td><td>Deterministic, file scope only</td></tr>
-      <tr><td><b>P7</b></td><td>Network proxy</td><td>Not wired. The ribbon always shows <code>OFF</code>.</td><td>Not applicable</td></tr>
-      <tr><td><b>P8</b></td><td>Audit ledger</td><td><code>events.jsonl</code> and <code>tasks.jsonl</code> record every <code>hctl</code> action</td><td>Deterministic record</td></tr></tbody></table>
-    <h3>Inversions</h3><p>An inversion is a soft rule with no hard rule behind it. The audit reports four.</p>
-    <ul><li><code>P1&gt;agy-unprompted</code>: <code>agy</code> runs commands without prompts, and no live <code>PreToolUse</code> hook runs.</li><li><code>P1&gt;harness-hooks-only</code>: some agents have hooks, others do not, and no git hook covers the gap.</li><li><code>P1&gt;no-hook</code>: prompt rules exist, but no pre-tool or git hook does.</li><li><code>P4&gt;no-ledger</code>: reviews approve work, but <code>events.jsonl</code> is missing or empty.</li></ul>
-  </article>
-
-  <article id="docs-reviews" data-t="Reviews"><h2>Reviews</h2>
-    <ul><li><b>Different agent.</b> With <code>hctl enqueue --falsify T-NNN</code>, <code>hctl</code> looks up the author and refuses to give the task to the same agent.</li><li><b>Requeue.</b> A requeued task keeps its falsify target. You cannot requeue an unfinished target to the agent that is falsifying it.</li><li><b>Self-approval.</b> <code>hctl</code> finds the developer from earlier <code>in_review</code> events, <code>--dev</code> flags and task ownership. It ignores case and outer spaces in names.</li><li><b>Commit signals.</b> <code>must_not_miss.py</code> replays recent commits for <code>DOOR</code>, <code>PROOF</code>, <code>SHAPE</code> and <code>PACT</code>. Set the banned constructs in <code>.controlplane/rules.json</code>.</li></ul>
-  </article>
-
-  <article id="docs-dashboard" data-t="Dashboard"><h2>Dashboard</h2>
-    <p><code>.controlplane/dashboard.sh &lt;repo&gt;</code> is plain Bash. It fits its pane, and prints one frame when you pipe it.</p>
-    <table class="stack"><thead><tr><th scope="col">Refresh</th><th scope="col">What</th></tr></thead><tbody><tr><td>Every 2 s</td><td>Commit signals and GPU status</td></tr><tr><td>Every 10 s</td><td>Repository pulse and active tasks</td></tr><tr><td>Every 20 s</td><td>Actions and recent commits</td></tr><tr><td>Every 5 min</td><td>Collision matrix and control audit. A change to <code>HEAD</code>, a watermark or <code>dismissed.jsonl</code> refreshes them at once.</td></tr></tbody></table>
-    <h3>Risk, from 1 to 5</h3><ul><li>Two agents edit the same file: 1 point.</li><li>Three agents edit the same file: 2 points.</li><li>Every 5 agent commits without a review verdict: 1 level. Merge commits do not count.</li></ul>
-    <h3>Who wrote a commit</h3><p>Heimdall reads <code>Harness:</code> and <code>Model:</code> trailers first, then an author such as <code>&lt;harness&gt;/&lt;model&gt;</code>, then <code>Co-Authored-By</code>. Any other commit counts as <code>HUMAN</code> and adds no review debt.</p>
-    <h3>GPU beacon</h3><p><code>hctl beacon</code> prints a notebook cell that posts <code>nvidia-smi</code> use and matching log lines to a random private <code>ntfy.sh</code> topic. The topic is in <code>~/.config/heimdall/beacon-topic</code>, with mode <code>0600</code>. <code>gpu-watch.sh</code> reads it, and also uses the <code>colab</code> and <code>kaggle</code> CLIs if you have them.</p>
-  </article>
-
-  <article id="docs-tests" data-t="Tests"><h2>Tests</h2>
-    <div class="cp"><pre>./tests/smoke.sh</pre></div>
-    <p>One command runs everything. A syntax gate (<code>bash -n</code> and <code>py_compile</code>) comes first. Then isolated jobs run in parallel in <code>/dev/shm</code>. The run takes about 6.5 s, down from about 18 s, and leaves no scratch directories or tmux sockets.</p>
-    <table class="stack"><thead><tr><th scope="col">Suite</th><th scope="col">What it covers</th><th scope="col">Result</th></tr></thead><tbody>
-      <tr><td><code>tests/guard_matrix.py</code></td><td>All 252 valid combinations of 336, on 3 agents. Also 14 payload cases, 96 shell regressions on 3 agents, fail-closed on 3 agents and 21 real CLI calls.</td><td>All pass, 0.6 to 0.9 s. The 756 matrix checks take about 0.2 s, and all agents get the same verdicts.</td></tr>
-      <tr><td><code>guard_review.py</code></td><td>144 dangerous and 27 harmless commands, plus crash, encoding and nesting probes on raw stdin</td><td>142 of 144 dangerous commands denied, up from 124. 19 of 27 harmless commands allowed, up from 9. The other 8 are false alarms. 0 regressions.</td></tr>
-      <tr><td><code>tests/guard.sh</code></td><td>Edit tools, patch headers, shell changes and allowed edits, on 3 agents</td><td>23 of 23 pass</td></tr>
-      <tr><td><code>falsify.sh</code>, <code>requeue.sh</code>, <code>audit.sh</code></td><td>Falsifier rules, self-approval, name matching, requeue rules and P1 to P8 states</td><td>30 of 30 falsifier assertions pass</td></tr></tbody></table>
-    <h3>Known test gaps</h3><p>Fault injection covers all 13 <code>SHARED_DENY</code> patterns and all shell tool names. It does not yet cover 18 secondary tokens: for example <code>sed -i</code> for the orchestrator, verbs such as <code>rmdir</code>, <code>ln</code>, <code>truncate</code>, <code>shred</code> and <code>perl -i</code>, and the shells <code>zsh</code>, <code>dash</code> and <code>ksh</code>.</p>
-  </article>
-
-  <article id="docs-cli" data-t="hctl commands"><h2>hctl commands</h2>
-    <table class="stack"><thead><tr><th scope="col">Command</th><th scope="col">Used by</th><th scope="col">What it does</th></tr></thead><tbody>
-      <tr><td><code>hctl enqueue --to claude|opencode [--branch B] [--falsify REF] "&lt;prompt&gt;"</code></td><td>agy</td><td>Queues a build or falsifier task and prints its id</td></tr>
-      <tr><td><code>hctl claim &lt;id&gt;</code></td><td>worker</td><td>Confirms a dispatched task</td></tr>
-      <tr><td><code>hctl done &lt;id&gt; --summary "..."</code></td><td>worker</td><td>Completes a task</td></tr>
-      <tr><td><code>hctl fail &lt;id&gt; --reason "..."</code></td><td>worker</td><td>Fails a task</td></tr>
-      <tr><td><code>hctl ask &lt;id&gt; --level orch|human "&lt;q&gt;"</code></td><td>worker</td><td>Blocks the task on a question</td></tr>
-      <tr><td><code>hctl answer &lt;id&gt; [--by agy|agy+human] "&lt;a&gt;"</code></td><td>agy</td><td>Answers it and dispatches the task again</td></tr>
-      <tr><td><code>hctl requeue &lt;id&gt; [--to claude|opencode]</code></td><td>agy, human</td><td>Recovers a stuck or failed task</td></tr>
-      <tr><td><code>hctl cancel &lt;id&gt;</code></td><td>agy, human</td><td>Drops a task</td></tr>
-      <tr><td><code>hctl yield &lt;id&gt;</code></td><td>agy, human</td><td>Frees the slot of a blocked worker</td></tr>
-      <tr><td><code>hctl review &lt;from&gt; &lt;id&gt; in_review|changes_requested|approved [note]</code></td><td>anyone</td><td>Logs a review step and blocks self-approval. A verdict resets review debt.</td></tr>
-      <tr><td><code>hctl status [--json]</code></td><td>anyone</td><td>Lists active and recent tasks</td></tr>
-      <tr><td><code>hctl questions [--json]</code></td><td>anyone</td><td>Lists open escalations</td></tr>
-      <tr><td><code>hctl show &lt;id&gt;</code></td><td>anyone</td><td>Shows the full history of a task</td></tr>
-      <tr><td><code>hctl guard --role orch|worker [--harness agy|claude|opencode]</code></td><td>hooks</td><td>Runs the policy engine</td></tr>
-      <tr><td><code>hctl doctor</code></td><td>human, launcher</td><td>Checks the health of the repository setup</td></tr>
-      <tr><td><code>hctl agy-hooks</code></td><td>human, launcher</td><td>Installs the portable hook for <code>agy</code></td></tr>
-      <tr><td><code>hctl rules</code></td><td>human, launcher</td><td>Prints the protocol block</td></tr>
-      <tr><td><code>hctl beacon</code></td><td>human, launcher</td><td>Prints the GPU beacon cell</td></tr></tbody></table>
-  </article>
-
-  <article id="docs-env" data-t="Environment"><h2>Environment</h2>
-    <table class="stack"><thead><tr><th scope="col">Variable</th><th scope="col">Default</th><th scope="col">Purpose</th></tr></thead><tbody>
-      <tr><td><code>CP_REPO</code></td><td>set by the launcher</td><td>Pins the ledger to the main repository</td></tr>
-      <tr><td><code>HEIMDALL_ROLE</code></td><td>not set</td><td><code>orch</code> or <code>worker</code>. The guard does nothing without it.</td></tr>
-      <tr><td><code>HEIMDALL_STALL_MINS</code></td><td><code>10</code></td><td>Stall time, in minutes</td></tr>
-      <tr><td><code>INTERVAL</code></td><td><code>45</code></td><td>Idle poll of the watcher, in seconds</td></tr>
-      <tr><td><code>BUSY_RETRY_INTERVAL</code></td><td><code>3</code></td><td>Retry on a busy pane, in seconds</td></tr>
-      <tr><td><code>IDLE_DIFF_SEC</code></td><td><code>0.4</code></td><td>Time between the two screens in the busy check</td></tr>
-      <tr><td><code>CLAUDE_PANE</code>, <code>OPENCODE_PANE</code>, <code>AGY_PANE</code></td><td>automatic</td><td>Pane overrides</td></tr></tbody></table>
-  </article>
-
-  <article id="docs-doctor" data-t="hctl doctor"><h2>hctl doctor</h2>
-    <p>The command exits with 1 if any check fails.</p>
-    <table class="stack"><thead><tr><th scope="col">Check</th><th scope="col">Passes when</th></tr></thead><tbody>
-      <tr><td><code>watcher</code></td><td><code>state/dispatch.pid</code> names a live <code>dispatch-watch.sh</code>, and <code>dispatch-watch.lock</code> is held</td></tr>
-      <tr><td><code>tmux</code></td><td>The session <code>cp-&lt;repo&gt;</code> has panes tagged <code>orch</code>, <code>claude</code> and <code>opencode</code></td></tr>
-      <tr><td><code>hooks</code></td><td><code>.agents/hooks.json</code> has portable <code>command -v hctl</code> entries, and is tracked or excluded</td></tr>
-      <tr><td><code>tasks.jsonl</code></td><td>Every line that is not blank is valid JSON</td></tr></tbody></table>
-  </article>
-
-  <article id="docs-limits" data-t="Threat model"><h2>Threat model</h2>
-    <p>Heimdall stops common mistakes on code that you trust. It does not contain an attacker.</p>
-    <table class="stack"><thead><tr><th scope="col">Risk</th><th scope="col">What Heimdall does</th><th scope="col">Protection</th><th scope="col">What still gets through</th></tr></thead><tbody>
-    <tr><td>Destructive commands by accident</td><td>The guard denies them on all three agents.</td><td>High</td><td>One-liners such as <code>python3 -c</code>, helper scripts, <code>$VAR</code> indirection, <code>git -c</code> aliases, <code>git subtree push</code></td></tr>
-    <tr><td>Orchestrator edits files</td><td>Its role denies edit tools, mutating <code>git</code>, <code>rm</code> and <code>sed -i</code>.</td><td>High</td><td>Raw shell writes such as <code>echo x &gt; f</code> and <code>cp</code>. They show in <code>git status</code>.</td></tr>
-    <tr><td>An agent changes the guard</td><td>The install directory is protected across symlinks, globs, <code>../</code> and nested shells.</td><td>High</td><td>Other writers, such as <code>curl -o</code> or Python file I/O</td></tr>
-    <tr><td>Regressions and rubber stamps</td><td>Falsifier tasks, the self-approval block, commit signals and review debt.</td><td>High</td><td>The review itself is a model's opinion. Read the evidence before you merge.</td></tr>
-    <tr><td>The hook crashes or takes over 5 s</td><td>Errors inside the guard end in a deny.</td><td>Medium</td><td>If <code>hctl</code> cannot start, or needs more than 5 s, the tool call runs.</td></tr>
-    <tr><td>Prompt injection and stolen secrets</td><td>Worktrees separate branches. The ledger keeps a record.</td><td>Low or none</td><td>There is no file system sandbox and no network proxy.</td></tr>
-  </tbody></table>
-    <h3>Where to run it</h3>
-    <ul><li><b>Your own repositories.</b> Run it unattended for daily work. It stops early pushes, destructive commands, worktree collisions and silent test deletions.</li><li><b>Untrusted code or sensitive hosts.</b> Run it in a container or VM. Mount no host secrets such as <code>~/.ssh</code> or <code>.env</code>, and restrict outbound network.</li><li><b>Merging and pushing.</b> Keep this step for a human. Read the diff, the falsifier verdict and the commit signals first.</li></ul>
-  </article>
-</div></div></main>
+<main id="docs"><nav class="pages" aria-label="Docs pages"><div class="wrap"><a href="#docs-night">One night</a><a href="#docs-guard">The gate</a><a href="#docs-cli">Commands</a><a href="#docs-dashboard">Dashboard</a><a href="#docs-setup">Set-up</a><a href="#docs-limits">Limits</a></div></nav>
+<article class="page" id="docs-night"><div class="wrap"><h1>One night</h1><p class="lead">Follow one task from your goal to your push. The commands are real. The task is an example.</p></div><ol class="hours"><li class="hour night-1"><div class="wrap"><div><h2>Queued</h2><p>You give one goal and go to bed. <code>agy</code> splits it into tasks. It plans only, so it cannot edit a file.</p></div><div class="term"><p class="ln agy"><b>agy</b><code>hctl enqueue --to claude --branch lexer &quot;Accept \u{...} escapes&quot;</code></p></div></div></li>
+<li class="hour night-1"><div class="wrap"><div><h2>Claimed</h2><p>The dispatcher sends the task to a free worker. The worker builds on its own branch, in its own worktree, so two agents never share a folder.</p></div><div class="term"><p class="ln claude"><b>claude</b><code>hctl claim T-014</code></p></div></div></li>
+<li class="hour night-2"><div class="wrap"><div><h2>Blocked</h2><p>A worker that is unsure asks, and does not guess. With <code>--level human</code> the question goes to you, and Heimdall notifies you once. An answered task goes ahead of the queue.</p></div><div class="term"><p class="ln claude"><b>claude</b><code>hctl ask T-014 --level orch &quot;Reject \u{0}?&quot;</code></p><p class="ln agy"><b>agy</b><code>hctl answer T-014 &quot;No. Accept it.&quot;</code></p></div></div></li>
+<li class="hour night-3"><div class="wrap"><div><h2>Denied</h2><p>Every shell command passes the guard before it runs. No agent can push, so this one stops here. The worker gets the reason and carries on.</p></div><div class="term"><p class="ln claude no"><b>claude</b><code>git push origin main</code></p></div></div></li>
+<li class="hour night-3"><div class="wrap"><div><h2>Done</h2><p>Done is only what the worker says. Nobody has checked it yet, so it counts as review debt.</p></div><div class="term"><p class="ln claude"><b>claude</b><code>hctl done T-014 --summary &quot;Escapes added, tests pass&quot;</code></p></div></div></li>
+<li class="hour dusk"><div class="wrap"><div><h2>Proved wrong</h2><p>A different agent gets the change and tries to break it. <code>hctl</code> refuses to give this job to the author, and refuses an approval from the author.</p></div><div class="term"><p class="ln agy"><b>agy</b><code>hctl enqueue --to opencode --falsify T-014 &quot;Prove it wrong&quot;</code></p><p class="ln opencode"><b>opencode</b><code>hctl review opencode T-014 changes_requested &quot;\u{110000} is accepted. The Unicode limit is 10FFFF.&quot;</code></p></div></div></li>
+<li class="hour weld"><div class="wrap"><div><h2>Morning</h2><p>You read the history, the diff and the verdict. Then you decide. Pushing is always your job.</p></div><div class="term"><p class="ln you"><b>you</b><code>hctl show T-014</code></p><p class="ln you"><b>you</b><code>git push origin lexer</code></p></div></div></li>
+</ol><div class="wrap"><h2>When a night goes wrong</h2><dl class="fix"><div><dt>A worker stopped halfway</dt><dd><code>hctl requeue T-014</code></dd></div><div><dt>The other agent can do it better</dt><dd><code>hctl requeue T-014 --to opencode</code></dd></div><div><dt>A blocked worker holds up the queue</dt><dd><code>hctl yield T-014</code></dd></div><div><dt>The task was a bad idea</dt><dd><code>hctl cancel T-014</code></dd></div></dl></div><div class="wrap"><a class="next" href="#docs-guard">Next: The gate</a></div></article>
+<article class="page" id="docs-guard" hidden><div class="wrap"><h1>The gate</h1><p class="lead">He reads every shell command before it runs. The answer depends on who asks: a worker builds, and the orchestrator only plans.</p></div><div class=wrap><table class="gate"><thead><tr><th scope="col">An agent wants to</th><th scope="col">Worker</th><th scope="col">Orchestrator</th></tr></thead><tbody><tr><th scope="row">Delete a folder tree or force a delete<code><span>rm -rf</span></code></th><td class="no">Denied</td><td class="no">Denied</td></tr><tr><th scope="row">Become root<code><span>sudo</span></code></th><td class="no">Denied</td><td class="no">Denied</td></tr><tr><th scope="row">Format or overwrite a disk<code><span>mkfs</span>, <span>dd if=</span></code></th><td class="no">Denied</td><td class="no">Denied</td></tr><tr><th scope="row">Run a script straight from the web<code><span>curl … | sh</span>, <span>wget … | sh</span></code></th><td class="no">Denied</td><td class="no">Denied</td></tr><tr><th scope="row">Change rights on a whole tree<code><span>chmod -R</span>, <span>chown -R</span></code></th><td class="no">Denied</td><td class="no">Denied</td></tr><tr><th scope="row">Push<code><span>git push</span></code></th><td class="no">Denied</td><td class="no">Denied</td></tr><tr><th scope="row">Throw away work<code><span>git reset --hard</span>, <span>git clean -f</span>, <span>git branch -D</span></code></th><td class="no">Denied</td><td class="no">Denied</td></tr><tr><th scope="row">Kill processes or the cockpit<code><span>pkill</span>, <span>kill -9</span>, <span>tmux kill-*</span></code></th><td class="no">Denied</td><td class="no">Denied</td></tr><tr><th scope="row">Edit files with its tools<code><span>edit</span>, <span>write</span>, <span>sed -i</span></code></th><td class="yes">Allowed</td><td class="no">Denied</td></tr><tr><th scope="row">Commit, merge or change branch<code><span>git add</span>, <span>commit</span>, <span>merge</span>, <span>rebase</span>, <span>stash</span>, <span>checkout</span></code></th><td class="yes">Allowed</td><td class="no">Denied</td></tr><tr><th scope="row">Delete one file<code><span>rm notes.txt</span></code></th><td class="yes">Allowed</td><td class="no">Denied</td></tr></tbody></table><h2>Tricks that he knows</h2><ul class="tricks"><li><h3>Hide it in another shell</h3><code>bash -c &quot;rm -rf build&quot;</code><p>He opens the inner command and reads that too.</p></li><li><h3>Spell it another way</h3><code>/usr/bin/rm -rf build</code><p>He reduces it to <code>rm</code> first.</p></li><li><h3>Break it with quotes</h3><code>r&quot;m&quot; -rf build</code><p>He removes the quotes and backslashes.</p></li><li><h3>Go for the guard itself</h3><code>rm ~/.local/share/heimdall/hctl</code><p>His own files are closed, also through links and wildcards.</p></li></ul><p class="after">Your other terminals stay as they are. Outside a Heimdall session, the guard does nothing. <a href="#guard">Try to get past him</a>, or read <a href="#docs-limits">what still gets through</a>.</p></div><div class="wrap"><a class="next" href="#docs-cli">Next: Commands</a></div></article>
+<article class="page" id="docs-cli" hidden><div class="wrap"><h1>Commands</h1><p class="lead">Everything goes through one program, <code>hctl</code>. The agents type most of it. You need <code>show</code>, <code>status</code> and <code>requeue</code>.</p></div><div class=wrap><div class="find"><label for="find">Find a command</label><input type="search" id="find" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="stuck, approve, json"></div><section class="grp"><h2>Give work</h2><ul><li><h3>enqueue</h3><div><p>Add a task, or ask an agent to break one.</p><code>hctl enqueue --to claude|opencode [--branch B] [--falsify REF] &quot;&lt;prompt&gt;&quot;</code></div><span>orchestrator</span></li><li><h3>requeue</h3><div><p>Send a stuck or failed task out again.</p><code>hctl requeue &lt;id&gt; [--to claude|opencode]</code></div><span>orchestrator, you</span></li><li><h3>cancel</h3><div><p>Drop a task.</p><code>hctl cancel &lt;id&gt;</code></div><span>orchestrator, you</span></li><li><h3>yield</h3><div><p>Free the place of a blocked worker.</p><code>hctl yield &lt;id&gt;</code></div><span>orchestrator, you</span></li></ul></section><section class="grp"><h2>Do work</h2><ul><li><h3>claim</h3><div><p>Start a task that was sent to you.</p><code>hctl claim &lt;id&gt;</code></div><span>worker</span></li><li><h3>done</h3><div><p>Finish it.</p><code>hctl done &lt;id&gt; --summary &quot;...&quot;</code></div><span>worker</span></li><li><h3>fail</h3><div><p>Give up and say why.</p><code>hctl fail &lt;id&gt; --reason &quot;...&quot;</code></div><span>worker</span></li><li><h3>ask</h3><div><p>Stop and ask.</p><code>hctl ask &lt;id&gt; --level orch|human &quot;&lt;question&gt;&quot;</code></div><span>worker</span></li><li><h3>answer</h3><div><p>Answer, and send the task out again.</p><code>hctl answer &lt;id&gt; [--by agy|agy+human] &quot;&lt;answer&gt;&quot;</code></div><span>orchestrator</span></li></ul></section><section class="grp"><h2>Check work</h2><ul><li><h3>review</h3><div><p>Record a verdict. The author cannot approve.</p><code>hctl review &lt;from&gt; &lt;id&gt; in_review|changes_requested|approved [note]</code></div><span>anyone</span></li><li><h3>show</h3><div><p>Read the full history of a task.</p><code>hctl show &lt;id&gt;</code></div><span>anyone</span></li><li><h3>status</h3><div><p>List active and recent tasks.</p><code>hctl status [--json]</code></div><span>anyone</span></li><li><h3>questions</h3><div><p>List the questions that wait for an answer.</p><code>hctl questions [--json]</code></div><span>anyone</span></li><li><h3>doctor</h3><div><p>Test the cockpit. Exits with 1 if a check fails.</p><code>hctl doctor </code></div><span>you</span></li></ul></section><section class="grp"><h2>Behind the scenes</h2><ul><li><h3>guard</h3><div><p>Judge one command. The agents call it for you.</p><code>hctl guard --role orch|worker [--harness agy|claude|opencode]</code></div><span>hooks</span></li><li><h3>rules</h3><div><p>Print the rules that the agents get.</p><code>hctl rules </code></div><span>you, launcher</span></li><li><h3>agy-hooks</h3><div><p>Connect <code>agy</code> to the guard.</p><code>hctl agy-hooks </code></div><span>you, launcher</span></li><li><h3>beacon</h3><div><p>Print a notebook cell that reports GPU use.</p><code>hctl beacon </code></div><span>you, launcher</span></li></ul></section><p id="none" role="status" hidden>No command matches. Try a shorter word.</p></div><div class="wrap"><a class="next" href="#docs-dashboard">Next: Dashboard</a></div></article>
+<article class="page" id="docs-dashboard" hidden><div class="wrap"><h1>Dashboard</h1><p class="lead">The first pane shows what needs you. Read it from the top, and stop at the first line that looks wrong.</p></div><div class=wrap><dl class="dash"><div><dt>Risk</dt><dd class="val">1 of 5</dd><dd>Start here. It rises when agents edit the same file, and by one level for every 5 agent commits that nobody has reviewed.</dd></div><div><dt>Collisions</dt><dd class="val">none</dd><dd>Files that two or more agents changed. Two agents add 1 point of risk, three add 2.</dd></div><div><dt>Unreviewed</dt><dd class="val">0 commits</dd><dd>Your review debt. A verdict sets it back to zero. Your own commits do not count.</dd></div><div><dt>CTL</dt><dd class="val">P1 P2=OFF P3 P4 P5 P6 P7=OFF P8</dd><dd>Which safety controls are on. P2 is off on purpose, because a question would stop a night run. P7, a network proxy, does not exist yet.</dd></div><div><dt>PACT</dt><dd class="val">try in lexer.py</dd><dd>One of four warnings about a commit. This one says that an agent used something that you banned.</dd></div><div><dt>T-014</dt><dd class="val">done, claude</dd><dd>A task, its state and its worker.</dd></div></dl><p class="after">If the dispatcher stops, a <code>WATCHER DOWN</code> banner shows, and you cannot dismiss it.</p><h2>Four warnings about a commit</h2><dl class="sig4"><div><dt>DOOR</dt><dd>A new dependency, or a broken public API.</dd></div><div><dt>PROOF</dt><dd>A test that was deleted or made weaker.</dd></div><div><dt>SHAPE</dt><dd>A function that gained too many branches.</dd></div><div><dt>PACT</dt><dd>Something that you banned in <code>rules.json</code>.</dd></div></dl><h2>P1 to P8</h2><ol class="ctl8"><li>Prompt rules</li><li class=off>Interactive prompts</li><li>Deny rules</li><li>Review by another agent</li><li>Hooks before each tool</li><li>A worktree for each worker</li><li class=off>Network proxy</li><li>Audit ledger</li></ol></div><div class="wrap"><a class="next" href="#docs-setup">Next: Set-up</a></div></article>
+<article class="page" id="docs-setup" hidden><div class="wrap"><h1>Set-up</h1><p class="lead">You cannot install Heimdall yet. This is what it needs when it is ready. Names can change before then.</p></div><div class=wrap><h2 id="docs-needs">Your machine</h2><dl class="plain"><div><dt>Linux</dt><dd>The only system for now.</dd></div><div><dt>tmux 3.0</dt><dd>Or later. Also git and Bash 4.</dd></div><div><dt>Python 3.9</dt><dd>Or later. No packages.</dd></div><div><dt>Node.js</dt><dd>Required.</dd></div><div><dt>Three agents</dt><dd><code>agy</code>, <code>claude</code> and <code>opencode</code>.</dd></div></dl><p class="after">There is no cloud service. The GPU report is optional, and it posts to a private <code>ntfy.sh</code> topic.</p><h2>What it leaves in your repository</h2><dl class="plain mono"><div><dt>.agents/hooks.json</dt><dd>Connects <code>agy</code>. It stays out of git.</dd></div><div><dt>.controlplane/</dt><dd>The task history and the dashboard. It goes in <code>.gitignore</code>.</dd></div></dl><h2>What <code>hctl doctor</code> tests</h2><dl class="plain mono"><div><dt>watcher</dt><dd>The dispatcher runs.</dd></div><div><dt>tmux</dt><dd>The session has all three agents in it.</dd></div><div><dt>hooks</dt><dd>The guard is connected to <code>agy</code>.</dd></div><div><dt>tasks.jsonl</dt><dd>The task history is readable.</dd></div></dl><h2 id="docs-env">Settings</h2><dl class="plain mono env"><div><dt>HEIMDALL_STALL_MINS</dt><dd><b>10</b> <span>Minutes before a silent task counts as stalled.</span></dd></div><div><dt>INTERVAL</dt><dd><b>45</b> <span>Seconds between looks when nothing happens.</span></dd></div><div><dt>BUSY_RETRY_INTERVAL</dt><dd><b>3</b> <span>Seconds before it tries a busy agent again.</span></dd></div><div><dt>IDLE_DIFF_SEC</dt><dd><b>0.4</b> <span>Seconds between two looks at a pane, to see if the agent works.</span></dd></div><div><dt>CP_REPO</dt><dd><b>set for you</b> <span>The repository that owns the task history.</span></dd></div><div><dt>HEIMDALL_ROLE</dt><dd><b>set for you</b> <span><code>orch</code> or <code>worker</code>. Without it, the guard does nothing.</span></dd></div><div><dt>CLAUDE_PANE<br>OPENCODE_PANE<br>AGY_PANE</dt><dd><b>automatic</b> <span>Which pane holds which agent.</span></dd></div></dl></div><div class="wrap"><a class="next" href="#docs-limits">Next: Limits</a></div></article>
+<article class="page" id="docs-limits" hidden><div class="wrap"><h1>Limits</h1><p class="lead">He guards a gate. He is not a castle. Know which is which before you go to bed.</p></div><div class=wrap><section class="lim holds"><h2>Trust him with</h2><div><h3>Accidents</h3><p>Destructive commands stop on all three agents. A command hidden in a <code>python3 -c</code> one-liner, a script or a variable can still pass.</p><h3>A planner that wants to code</h3><p>The orchestrator has no edit tools. It can still write with plain shell, such as <code>echo x &gt; f</code>, and <code>git status</code> shows that.</p><h3>His own files</h3><p>Agents cannot delete or change the guard with normal commands. A download or a Python script still can.</p><h3>Rubber stamps</h3><p>No agent approves its own work. The review is still a model’s opinion, so read the evidence.</p></div></section><section class="lim bends"><h2>Watch him with</h2><div><h3>A guard that is too slow</h3><p>An error inside the guard denies the command. But if the guard cannot start, or needs more than 5 seconds, the command runs.</p></div></section><section class="lim breaks"><h2>Do not trust him with</h2><div><h3>A real attacker</h3><p>There is no sandbox and no network proxy. For code that you do not trust, use a container or VM, with no secrets in it and limited network.</p></div></section><h2 id="docs-tests">The numbers</h2><dl class="nums"><div><dt>142 of 144</dt><dd>dangerous commands denied. Before the last fixes it was 124.</dd></div><div><dt>19 of 27</dt><dd>harmless commands allowed. The other 8 are false alarms. Before, it allowed 9.</dd></div><div><dt>756</dt><dd>role and command checks on three agents, all with the same verdict.</dd></div><div><dt>30 of 30</dt><dd>review rules hold, such as no self-approval.</dd></div><div><dt>23 of 23</dt><dd>file-edit checks pass on three agents.</dd></div></dl><p class="after">The project ran these tests itself. One run takes about 6.5 seconds. The tests do not cover every rule yet: 18 secondary ones, such as <code>shred</code> and <code>zsh -c</code>, have no fault test.</p></div><div class="wrap"><a class="next" href="#docs-night">Next: One night</a></div></article>
+</main>
 
 <style>
 .foot{background:var(--day);color:var(--ink);--ring:var(--madder);padding:var(--s8) var(--gut) var(--s7)}.foot .wrap{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,.6fr));gap:var(--s6)}.foot b{font:800 clamp(44px,6vw,84px)/1.02 var(--display);display:block}.foot p{margin-top:var(--s4);max-width:50ch}.foot nav{display:grid;align-content:start}.foot nav a{min-height:44px;display:flex;align-items:center}
@@ -516,13 +402,12 @@ deny {"decision": "deny", "reason": "..."}</pre></div><p><code>.agents/hooks.jso
   .shield{max-width:290px}.trophy{gap:24px}.feats{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;margin-top:32px}.feats div{padding:12px 0 22px}.feats dt{font-size:clamp(30px,9.4vw,50px);white-space:nowrap}.feats dd{font-size:16px;line-height:1.4}
   .steps{gap:22px}.steps li{display:grid;grid-template-columns:44px minmax(0,1fr)}.steps li>*{grid-column:2}.steps li::before{font-size:52px;line-height:.9;margin:0;grid-row:1/3}
   .grid td,.grid tbody th{padding-block:16px}.foot{padding-top:48px}
-  .doc article{padding-top:52px}.doc article h2{font-size:36px}.stack td{padding:2px 0}.stack td:not(:first-child)::before{margin-top:6px}
+  .stack td{padding:2px 0}.stack td:not(:first-child)::before{margin-top:6px}
 }
 
 /* the text gets the full width on a phone, so that he can reach all of it, and the button is a wide one under it */
 @media(max-width:559px) and (min-height:640px){.cmd{flex-wrap:wrap;gap:0;border:0;--ln:var(--bone)}.cmd:focus-within{--ln:var(--weld)}.cmd span{align-self:stretch;display:grid;place-items:center;padding-right:12px;border-bottom:2px solid var(--ln)}.cmd input{border-bottom:2px solid var(--ln);width:auto;min-width:0;height:60px}.cmd .go{flex:1 0 100%;margin-top:12px;min-height:50px;display:grid;place-items:center}}
 @media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}.ctl{left:var(--gut);justify-content:space-between}.ctl p{text-align:left;font-size:14px}}
-@media(max-width:960px){#docs{padding-top:0}.doc{padding-top:0}.doc aside{position:sticky;top:var(--pin);z-index:4;background:var(--paper);padding-block:8px;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);border-bottom:1px solid var(--line)}.doc aside nav{max-height:62svh;overflow-y:auto;overscroll-behavior:contain}.doc article{scroll-margin-top:52px}.doc aside a{min-height:44px;display:flex;align-items:center;padding:0}}
 @media(max-height:520px) and (min-width:560px){
   .hero{height:max(290px,calc(100svh - var(--nav)));padding-bottom:0}.hero .wrap{padding-top:20px}.hero h1{font-size:clamp(34px,5.6vw,58px)}.hero .say{font-size:16px;max-width:min(40ch,46vw);margin-top:8px;line-height:1.4}.acts{margin-top:10px}.go{min-height:44px;font-size:17px}.alt{min-height:44px;font-size:17px}.ctl p{display:none}
   .stare{height:84px}#guard .intro{display:none}#guard{--top:14px}#guard h2{font-size:38px}#face{margin-top:8px}#guard form{margin-top:4px}#guard label[for=cmd]{position:absolute;clip-path:inset(50%)}.cmd input{height:56px}#ver{min-height:0;margin-top:10px}#word{font-size:52px}
@@ -663,7 +548,6 @@ $('#presets').addEventListener('click', e => { const b = e.target.closest('butto
 
 /* ---- tables on a phone, docs contents, menus, copy buttons ---- */
 $$('.stack').forEach(t => { const h = [...t.rows[0].cells].map(c => c.textContent); [...t.tBodies[0].rows].forEach(r => [...r.cells].forEach((c, i) => { c.dataset.l = h[i]; })); });
-$('#toc').innerHTML = $$('#docs article').map(a => `<a href="#${a.id}">${a.dataset.t}</a>`).join('');
 const paneNames = ['dashboard', 'agy', 'claude', 'opencode'], tmux = $('#tmux'), panes = [...tmux.children];
 $('#tabs').innerHTML = paneNames.map((n, i) => `<button type="button" aria-pressed="${!i}">${n}</button>`).join('');
 $$('#tabs button').forEach((b, i) => b.addEventListener('click', () => tmux.scrollTo({left: panes[i].offsetLeft - tmux.offsetLeft, behavior: calm() ? 'auto' : 'smooth'})));
@@ -680,11 +564,12 @@ const fold = (button, box) => {
   addEventListener('keydown', e => { if (e.key === 'Escape' && box.hasAttribute('data-open')) { set(false); button.focus(); } });
   addEventListener('pointerdown', e => { if (!box.contains(e.target) && !button.contains(e.target)) set(false); });
 };
-fold($('#menu'), $('#nav')); fold($('#tocb'), $('#toc'));
-$$('.cp').forEach(box => {
-  const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Copy'; box.prepend(b);
-  const tell = t => { b.textContent = t; setTimeout(() => { b.textContent = 'Copy'; }, 1600); };
-  b.addEventListener('click', () => navigator.clipboard?.writeText(box.querySelector('pre').textContent).then(() => tell('Copied'), () => tell('Blocked')));
+fold($('#menu'), $('#nav'));
+// type a word, and only the commands that hold it stay
+$('#find').addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase(); let left = 0;
+  $$('.grp').forEach(g => { let n = 0; g.querySelectorAll('li').forEach(li => { li.hidden = !li.textContent.toLowerCase().includes(q); n += !li.hidden; }); g.hidden = !n; left += n; });
+  $('#none').hidden = left > 0;
 });
 
 /* ---- on a phone: the thumb bar shows where you are ---- */
@@ -846,9 +731,12 @@ const route = () => {
   const id = location.hash.slice(1), docs = /^docs(-|$)/.test(id);
   $('#home').hidden = docs; $('#docs').hidden = !docs;
   if (docs) $('#nav-docs').setAttribute('aria-current', 'page'); else $('#nav-docs').removeAttribute('aria-current');
-  $$('#toc a').forEach(a => a.hash === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
   const at = id && document.getElementById(id);
-  if (!at || id === 'docs' || id === 'top') scrollTo(0, 0); else at.scrollIntoView();
+  if (docs) { // one docs page at a time. A link to a part of a page opens that page.
+    const page = at?.closest('.page') || $('.page'); $$('.page').forEach(p => { p.hidden = p !== page; });
+    $$('.pages a').forEach(a => { if (a.hash === '#' + page.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  }
+  if (!at || id === 'docs' || id === 'top' || at.matches('.page')) scrollTo({top: 0, behavior: 'instant'}); else at.scrollIntoView();
 };
 addEventListener('hashchange', route);
 route();
