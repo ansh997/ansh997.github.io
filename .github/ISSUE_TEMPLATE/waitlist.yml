@@ -1,0 +1,24 @@
+name: Join the Heimdall waitlist
+description: Heimdall is in development. We reply here when you can try it.
+title: "Waitlist"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This entry is public.** Leave out your email address and other private details.
+        GitHub notifies you when we reply here.
+  - type: checkboxes
+    id: agents
+    attributes:
+      label: Which coding agents do you use?
+      options:
+        - label: agy
+        - label: claude
+        - label: opencode
+        - label: Another agent
+  - type: textarea
+    id: gate
+    attributes:
+      label: What do you want him to stop?
+      description: You can leave this empty.
+      placeholder: An agent that force-pushes to main at 3 a.m.

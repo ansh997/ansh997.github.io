@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://ansh997.github.io/heimdall/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="You sleep. Heimdall doesn’t.">
-<meta property="og:description" content="Run agy, claude and opencode through the night on one git repository, behind one deterministic guard.">
+<meta property="og:description" content="Run agy, claude and opencode through the night on one git repository, behind one deterministic guard. In development.">
 <meta property="og:url" content="https://ansh997.github.io/heimdall/">
 <meta property="og:image" content="https://ansh997.github.io/heimdall/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -53,16 +53,16 @@ button{font-family:inherit;color:inherit}:focus-visible{outline:3px solid var(--
 <style>
 .top{position:sticky;top:0;z-index:var(--z-nav);background:var(--night-1);color:var(--bone);padding-inline:var(--gut)}.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:var(--nav);gap:var(--s5)}
 .logo{font:800 34px/1 var(--display);text-decoration:none;display:flex;align-items:center;min-height:48px}
-.top nav{display:flex;gap:clamp(16px,2.2vw,32px)}.top nav a{display:flex;align-items:center;min-height:48px;text-decoration:none;white-space:nowrap}.top nav a:hover,.top nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--weld);text-decoration-thickness:2px;text-underline-offset:.45em}
+.soon{display:flex;align-items:center;min-height:44px;margin-right:auto;color:var(--weld);font-size:16px;text-decoration:none;white-space:nowrap}.soon:hover{text-decoration:underline;text-underline-offset:.45em}.top nav{display:flex;gap:clamp(16px,2.2vw,32px)}.top nav a{display:flex;align-items:center;min-height:48px;text-decoration:none;white-space:nowrap}.top nav a:hover,.top nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--weld);text-decoration-thickness:2px;text-underline-offset:.45em}
 #menu{display:none;min-height:48px;padding:0 var(--s4);background:none;border:1px solid var(--bone-dim);font-size:17px;font-weight:600;cursor:pointer}
 @media(max-width:860px){#menu{display:block}.top nav{display:none;position:absolute;inset:var(--nav) 0 auto;z-index:var(--z-menu);background:var(--night-1);flex-direction:column;gap:0;padding:var(--s2) var(--gut) var(--s5);border-bottom:1px solid var(--iron-hi)}.top nav[data-open]{display:flex}.top nav a{font-size:20px;border-top:1px solid var(--iron-hi);min-height:52px}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="trim"><g fill="none"><path d="M33.3 0.0L40.8 0.0L61.2 12.0L68.7 12.0M67.3 12.0L74.8 12.0L95.2 12.0L102.7 12.0M135.3 0.0L142.8 0.0L163.2 -12.0L170.7 -12.0M169.3 -12.0L176.8 -12.0L197.2 -12.0L204.7 -12.0M237.3 0.0L244.8 0.0L265.2 12.0L272.7 12.0M271.3 12.0L278.8 12.0L299.2 12.0L306.7 12.0M339.3 0.0L346.8 0.0L367.2 -12.0L374.7 -12.0M373.3 -12.0L380.8 -12.0L401.2 -12.0L408.7 -12.0" stroke="var(--madder-hi)" stroke-width="5.5"/><path d="M-0.7 0.0L6.8 0.0L27.2 -12.0L34.7 -12.0M33.3 -12.0L40.8 -12.0L61.2 -12.0L68.7 -12.0M101.3 0.0L108.8 0.0L129.2 12.0L136.7 12.0M135.3 12.0L142.8 12.0L163.2 12.0L170.7 12.0M203.3 0.0L210.8 0.0L231.2 -12.0L238.7 -12.0M237.3 -12.0L244.8 -12.0L265.2 -12.0L272.7 -12.0M305.3 0.0L312.8 0.0L333.2 12.0L340.7 12.0M339.3 12.0L346.8 12.0L367.2 12.0L374.7 12.0" stroke="var(--woad-hi)" stroke-width="5.5"/><path d="M-0.7 12.0L6.8 12.0L27.2 12.0L34.7 12.0M67.3 0.0L74.8 0.0L95.2 -12.0L102.7 -12.0M101.3 -12.0L108.8 -12.0L129.2 -12.0L136.7 -12.0M169.3 0.0L176.8 0.0L197.2 12.0L204.7 12.0M203.3 12.0L210.8 12.0L231.2 12.0L238.7 12.0M271.3 0.0L278.8 0.0L299.2 -12.0L306.7 -12.0M305.3 -12.0L312.8 -12.0L333.2 -12.0L340.7 -12.0M373.3 0.0L380.8 0.0L401.2 12.0L408.7 12.0" stroke="var(--linen)" stroke-width="5.5"/><path d="M4.8 -12.0L6.8 -12.0L17.0 -6.0L27.2 0.0L29.2 0.0M38.8 12.0L40.8 12.0L51.0 6.0L61.2 0.0L63.2 0.0M72.8 -12.0L74.8 -12.0L85.0 -6.0L95.2 0.0L97.2 0.0M106.8 12.0L108.8 12.0L119.0 6.0L129.2 0.0L131.2 0.0M140.8 -12.0L142.8 -12.0L153.0 -6.0L163.2 0.0L165.2 0.0M174.8 12.0L176.8 12.0L187.0 6.0L197.2 0.0L199.2 0.0M208.8 -12.0L210.8 -12.0L221.0 -6.0L231.2 0.0L233.2 0.0M242.8 12.0L244.8 12.0L255.0 6.0L265.2 0.0L267.2 0.0M276.8 -12.0L278.8 -12.0L289.0 -6.0L299.2 0.0L301.2 0.0M310.8 12.0L312.8 12.0L323.0 6.0L333.2 0.0L335.2 0.0M344.8 -12.0L346.8 -12.0L357.0 -6.0L367.2 0.0L369.2 0.0M378.8 12.0L380.8 12.0L391.0 6.0L401.2 0.0L403.2 0.0" stroke="var(--void)" stroke-width="10"/><path d="M-0.7 -12.0L6.8 -12.0L27.2 0.0L34.7 0.0M101.3 12.0L108.8 12.0L129.2 0.0L136.7 0.0M203.3 -12.0L210.8 -12.0L231.2 0.0L238.7 0.0M305.3 12.0L312.8 12.0L333.2 0.0L340.7 0.0" stroke="var(--madder-hi)" stroke-width="5.5"/><path d="M67.3 -12.0L74.8 -12.0L95.2 0.0L102.7 0.0M169.3 12.0L176.8 12.0L197.2 0.0L204.7 0.0M271.3 -12.0L278.8 -12.0L299.2 0.0L306.7 0.0M373.3 12.0L380.8 12.0L401.2 0.0L408.7 0.0" stroke="var(--woad-hi)" stroke-width="5.5"/><path d="M33.3 12.0L40.8 12.0L61.2 0.0L68.7 0.0M135.3 -12.0L142.8 -12.0L163.2 0.0L170.7 0.0M237.3 12.0L244.8 12.0L265.2 0.0L272.7 0.0M339.3 -12.0L346.8 -12.0L367.2 0.0L374.7 0.0" stroke="var(--linen)" stroke-width="5.5"/></g></g><pattern id="pl" width="204" height="44" patternUnits="userSpaceOnUse"><g fill="none"><path d="M33.3 22.0L40.8 22.0L61.2 34.0L68.7 34.0M67.3 34.0L74.8 34.0L95.2 34.0L102.7 34.0M135.3 22.0L142.8 22.0L163.2 10.0L170.7 10.0M169.3 10.0L176.8 10.0L197.2 10.0L204.7 10.0" stroke="var(--madder-hi)" stroke-width="5.5"/><path d="M-0.7 22.0L6.8 22.0L27.2 10.0L34.7 10.0M33.3 10.0L40.8 10.0L61.2 10.0L68.7 10.0M101.3 22.0L108.8 22.0L129.2 34.0L136.7 34.0M135.3 34.0L142.8 34.0L163.2 34.0L170.7 34.0" stroke="var(--woad-hi)" stroke-width="5.5"/><path d="M-0.7 34.0L6.8 34.0L27.2 34.0L34.7 34.0M67.3 22.0L74.8 22.0L95.2 10.0L102.7 10.0M101.3 10.0L108.8 10.0L129.2 10.0L136.7 10.0M169.3 22.0L176.8 22.0L197.2 34.0L204.7 34.0" stroke="var(--linen)" stroke-width="5.5"/><path d="M4.8 10.0L6.8 10.0L17.0 16.0L27.2 22.0L29.2 22.0M38.8 34.0L40.8 34.0L51.0 28.0L61.2 22.0L63.2 22.0M72.8 10.0L74.8 10.0L85.0 16.0L95.2 22.0L97.2 22.0M106.8 34.0L108.8 34.0L119.0 28.0L129.2 22.0L131.2 22.0M140.8 10.0L142.8 10.0L153.0 16.0L163.2 22.0L165.2 22.0M174.8 34.0L176.8 34.0L187.0 28.0L197.2 22.0L199.2 22.0" stroke="var(--void)" stroke-width="10"/><path d="M-0.7 10.0L6.8 10.0L27.2 22.0L34.7 22.0M101.3 34.0L108.8 34.0L129.2 22.0L136.7 22.0" stroke="var(--madder-hi)" stroke-width="5.5"/><path d="M67.3 10.0L74.8 10.0L95.2 22.0L102.7 22.0M169.3 34.0L176.8 34.0L197.2 22.0L204.7 22.0" stroke="var(--woad-hi)" stroke-width="5.5"/><path d="M33.3 34.0L40.8 34.0L61.2 22.0L68.7 22.0M135.3 10.0L142.8 10.0L163.2 22.0L170.7 22.0" stroke="var(--linen)" stroke-width="5.5"/></g></pattern></defs></svg>
 <header class="top"><div class="wrap">
-  <a class="logo" href="#top">Heimdall</a><button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav" aria-label="Main"><a href="#guard">Guard</a><a href="#cockpit">Cockpit</a><a href="#reviews">Reviews</a><a href="#results">Results</a><a href="#limits">Limits</a><a href="#setup">Set up</a><a href="#docs" id="nav-docs">Docs</a><a class="repo" href="#" hidden>GitHub</a></nav>
+  <a class="logo" href="#top">Heimdall</a><a class="soon" href="#waitlist">In development</a><button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="#guard">Guard</a><a href="#cockpit">Cockpit</a><a href="#reviews">Reviews</a><a href="#results">Results</a><a href="#limits">Limits</a><a href="#waitlist">Waitlist</a><a href="#docs" id="nav-docs">Docs</a></nav>
 </div></header>
-<nav class="bar" aria-label="Shortcuts"><a href="#guard">Guard</a><a href="#results">Results</a><a href="#setup">Set up</a><a href="#docs">Docs</a></nav>
+<nav class="bar" aria-label="Shortcuts"><a href="#guard">Guard</a><a href="#results">Results</a><a href="#waitlist">Waitlist</a><a href="#docs">Docs</a></nav>
 
 <main id="home">
 
@@ -84,7 +84,7 @@ html.gl:not(.solo) .stare{display:none}html.gl:not(.solo) #guard h2{margin-top:0
 .moon,.ring{height:73%;aspect-ratio:1;right:max(-1%,calc(50% - 790px));top:12%}.ring{rotate:45deg;will-change:transform;animation:turn 180s linear infinite}@keyframes turn{to{transform:rotate(1turn)}}[data-calm] .ring{animation-play-state:paused}.city{height:44%;aspect-ratio:900/420;left:0;bottom:0}.him{height:101%;aspect-ratio:420/810;right:max(12.5%,calc(50% - 605px));bottom:-1%}.rock{width:100%;height:20%;bottom:0;left:0}
 .eyes{opacity:.75;transition:opacity var(--mid)}.flare{opacity:0;transition:opacity var(--mid)}[data-flare] .eyes,[data-flare] .flare{opacity:1}
 .ctl{position:absolute;z-index:1;right:var(--gut);bottom:var(--s4);display:flex;align-items:center;gap:var(--s4)}.ctl p{font:400 15px/1.4 var(--mono);text-align:right;background:var(--void);padding:var(--s1) var(--s2)}@media(min-width:1001px) and (max-width:1240px){.hero .say{max-width:34ch}}.ctl button{min-height:44px;padding:0 var(--s4);border:1px solid var(--bone-dim);background:var(--coal);font-size:16px;cursor:pointer;white-space:nowrap}.ctl button:hover{border-color:var(--weld)}
-@media(max-width:1000px) and (min-height:521px),(max-width:559px){.hero{height:auto;min-height:calc(100svh - var(--nav) - var(--bar) - var(--safe));padding-bottom:calc(var(--art) - 40px)}.moon,.ring{height:auto;width:min(84vw,390px);right:-8vw;top:auto;bottom:64px}.city{height:300px}.him{height:calc(var(--art) * .94);right:4vw;bottom:-14px}.rock{height:130px}.hero .say{max-width:36ch}}
+@media(max-width:1000px) and (min-height:521px),(max-width:559px){.hero{height:auto;min-height:calc(100svh - var(--nav) - var(--bar) - var(--safe));padding-bottom:calc(var(--art) - 40px)}.moon,.ring{height:auto;width:min(84vw,390px);right:-8vw;top:auto;bottom:64px}.city{height:300px}.him{height:calc(var(--art) * .98);right:4vw;bottom:-14px}.rock{height:130px}.hero .say{max-width:36ch}}
 @media(min-width:600px) and (max-width:1000px) and (min-height:521px){.moon,.ring{right:7vw}.him{right:calc(7vw + 72px)}}
 </style>
 <section class="hero" id="top">
@@ -122,7 +122,7 @@ html.gl:not(.solo) .stare{display:none}html.gl:not(.solo) #guard h2{margin-top:0
   <div class="wrap">
     <h1>You sleep.<br>Heimdall doesn’t.</h1>
     <p class="say">Three coding agents work on your repository through the night, and every shell command has to get past one guard.</p>
-    <div class="acts"><a class="go" href="#setup">Set it up</a><a class="alt" href="#guard">Try to get past him</a></div>
+    <div class="acts"><a class="go" href="#waitlist">Join the waitlist</a><a class="alt" href="#guard">Try to get past him</a></div>
   </div>
   <div class="ctl"><p id="log" aria-hidden="true"></p><button type="button" id="more" hidden>Load 3D, 0.2 MB</button><button type="button" id="calm">Pause</button></div>
 </section>
@@ -272,15 +272,18 @@ html.gl:not(.solo) .stare{display:none}html.gl:not(.solo) #guard h2{margin-top:0
 </div></section>
 
 <style>
-#setup{--g:var(--weld);--t:var(--ink);--ring:var(--ink);--f:var(--ink);--ft:var(--bone)}
-.steps{margin:var(--s7) 0 0;padding:0;list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s6)}.steps li{counter-increment:s}.steps li::before{content:counter(s);font:800 64px/1 var(--display);display:block;margin-bottom:var(--s3)}.steps p{margin-top:var(--s2)}
+#waitlist{--g:var(--weld);--t:var(--ink);--ring:var(--ink);--f:var(--ink);--ft:var(--bone)}
+#waitlist .fine{margin-top:var(--s4);font-size:16px}.later{margin-top:var(--s8);font-size:clamp(28px,3.4vw,40px)}.later+.steps{margin-top:var(--s5)}.steps{margin:var(--s7) 0 0;padding:0;list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s6)}.steps li{counter-increment:s}.steps li::before{content:counter(s);font:800 64px/1 var(--display);display:block;margin-bottom:var(--s3)}.steps p{margin-top:var(--s2)}
 @media(max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="sky" id="setup"><div class="wrap">
-  <h2>Post him at your gate</h2>
-  <ol class="steps"><li><h3>Install</h3><p>Run <code>./install.sh</code> from the Heimdall source, once.</p></li><li><h3>Launch</h3><p>Start Heimdall on a git repository. It opens the tmux session <code>cp-&lt;repo&gt;</code>.</p></li><li><h3>Check</h3><p>Run <code>hctl doctor</code>. It exits with 1 if a check fails.</p></li><li><h3>Go to bed</h3><p>Give the orchestrator a goal. It splits the work and hands it out.</p></li></ol>
-  <p style="margin-top:var(--s7)">You need Linux, tmux 3.0 or later, git, Bash 4 or later, Python 3.9 or later, Node.js, and the <code>agy</code>, <code>claude</code> and <code>opencode</code> CLIs. No Python packages. No cloud service.</p>
-  <div class="acts"><a class="go" href="#docs">Read the docs</a><button type="button" class="alt" id="far" hidden>Send this to your computer</button><a class="alt repo" href="#" hidden>Get the source on GitHub</a></div>
+<section class="sky" id="waitlist"><div class="wrap">
+  <h2>He is still in the forge</h2>
+  <p class="intro">Heimdall is in development, and you cannot install him yet. Join the waitlist, and we reply to you there when he is ready.</p>
+  <div class="acts"><a class="go" href="https://github.com/ansh997/ansh997.github.io/issues/new?template=waitlist.yml" target="_blank" rel="noopener">Join the waitlist</a><a class="alt" href="#docs">Read the docs</a></div>
+  <p class="fine">The waitlist is on GitHub, and you need an account. Your entry is public, so leave out your email address.</p>
+  <h3 class="later">Your first night with him</h3>
+  <ol class="steps"><li><h3>Launch</h3><p>Start Heimdall on a git repository. It opens the tmux session <code>cp-&lt;repo&gt;</code>.</p></li><li><h3>Check</h3><p>Run <code>hctl doctor</code>. It exits with 1 if a check fails.</p></li><li><h3>Go to bed</h3><p>Give the orchestrator a goal. It splits the work and hands it out.</p></li><li><h3>Wake up</h3><p>Read the diff, the falsifier verdict and the four signals. Then you push.</p></li></ol>
+  <p style="margin-top:var(--s7)">He will need Linux, tmux 3.0 or later, git, Bash 4 or later, Python 3.9 or later, Node.js, and the <code>agy</code>, <code>claude</code> and <code>opencode</code> CLIs. No Python packages. No cloud service.</p>
 </div></section>
 </main>
 
@@ -299,11 +302,10 @@ html.gl:not(.solo) .stare{display:none}html.gl:not(.solo) #guard h2{margin-top:0
 <div>
   <h1>Heimdall docs</h1>
   <p class="intro">How the cockpit, the ledger and the guard work, and every command that you can run.</p>
-  <article id="docs-setup" data-t="Set up"><h2>Set up</h2>
-    <p><code>./install.sh</code> installs Heimdall to <code>~/.local/share/heimdall</code> and links <code>heimdall</code> and <code>hctl</code> in <code>~/.local/bin</code>. Install it once, and use it on any git repository.</p>
-    <table class="stack"><thead><tr><th scope="col">You need</th><th scope="col">Version</th></tr></thead><tbody>
+  <article id="docs-needs" data-t="Requirements"><h2>Requirements</h2>
+    <p>Heimdall is in development, and you cannot install it yet. These docs describe the version in development. Names and commands can change before the release.</p>
+    <table class="stack"><thead><tr><th scope="col">It needs</th><th scope="col">Version</th></tr></thead><tbody>
       <tr><td>System</td><td>Linux</td></tr><tr><td>Shell tools</td><td>tmux 3.0 or later, git, Bash 4 or later</td></tr><tr><td>Python</td><td>3.9 or later, standard library only</td></tr><tr><td>Node.js</td><td>Required</td></tr><tr><td>Agents</td><td><code>agy</code>, <code>claude</code> and <code>opencode</code></td></tr><tr><td>Network</td><td>No cloud service. The optional GPU beacon posts to <code>ntfy.sh</code>.</td></tr></tbody></table>
-    <h3>Remove it</h3><p>Delete <code>~/.local/share/heimdall</code> and the two links in <code>~/.local/bin</code>. Your repositories keep their history unchanged.</p>
   </article>
 
   <article id="docs-cockpit" data-t="Cockpit"><h2>Cockpit</h2>
@@ -429,8 +431,6 @@ deny {"decision": "deny", "reason": "..."}</pre></div><p><code>.agents/hooks.jso
     <table class="stack"><thead><tr><th scope="col">Variable</th><th scope="col">Default</th><th scope="col">Purpose</th></tr></thead><tbody>
       <tr><td><code>CP_REPO</code></td><td>set by the launcher</td><td>Pins the ledger to the main repository</td></tr>
       <tr><td><code>HEIMDALL_ROLE</code></td><td>not set</td><td><code>orch</code> or <code>worker</code>. The guard does nothing without it.</td></tr>
-      <tr><td><code>HEIMDALL_INSTALL_DIR</code></td><td><code>~/.local/share/heimdall</code></td><td>Install directory</td></tr>
-      <tr><td><code>HEIMDALL_BIN_DIR</code></td><td><code>~/.local/bin</code></td><td>Directory for the two links</td></tr>
       <tr><td><code>HEIMDALL_STALL_MINS</code></td><td><code>10</code></td><td>Stall time, in minutes</td></tr>
       <tr><td><code>INTERVAL</code></td><td><code>45</code></td><td>Idle poll of the watcher, in seconds</td></tr>
       <tr><td><code>BUSY_RETRY_INTERVAL</code></td><td><code>3</code></td><td>Retry on a busy pane, in seconds</td></tr>
@@ -467,17 +467,17 @@ deny {"decision": "deny", "reason": "..."}</pre></div><p><code>.agents/hooks.jso
 @media(max-width:800px){.foot .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.foot .wrap>div{grid-column:1/-1}}
 </style>
 <footer class="foot"><div class="wrap">
-  <div><b>Good morning.</b><p>Heimdall is the watchman of the Norse gods. He guards Bifröst, the bridge that the Prose Edda says has three colours.</p><p>MIT licence.</p></div>
-  <nav aria-label="Overview"><a href="#guard">Try the guard</a><a href="#results">Test results</a><a href="#limits">Limits</a><a href="#setup">Set up</a></nav>
-  <nav aria-label="Reference"><a href="#docs-guard">Guard rules</a><a href="#docs-cli">hctl commands</a><a href="#docs-env">Environment</a><a class="repo" href="#" hidden>GitHub</a></nav>
+  <div><b>Good morning.</b><p>Heimdall is the watchman of the Norse gods. He guards Bifröst, the bridge that the Prose Edda says has three colours.</p><p>In development.</p></div>
+  <nav aria-label="Overview"><a href="#guard">Try the guard</a><a href="#results">Test results</a><a href="#limits">Limits</a><a href="#waitlist">Waitlist</a></nav>
+  <nav aria-label="Reference"><a href="#docs-guard">Guard rules</a><a href="#docs-cli">hctl commands</a><a href="#docs-env">Environment</a></nav>
 </div></footer>
 
 <style>
 /* Small screens. Checked at 320, 375, 390, 430, 768 and 1024 wide, and on a phone held sideways. */
 .tabs{display:none}
 @media(max-width:860px),(max-height:520px){:root{--nav:56px}.logo{font-size:29px;min-height:44px}#menu{min-height:44px}}
-@media(max-width:1000px){:root{--art:clamp(340px,57svh,620px);--face:clamp(212px,39svh,460px)}}
-.bar{display:none}.face{display:contents}#far{background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}#more:not([hidden])~#calm{margin-left:0}.ctl:has(#more:not([hidden])) #log{display:none}
+@media(max-width:1000px){:root{--art:clamp(330px,52svh,620px);--face:clamp(212px,39svh,460px)}}
+.bar{display:none}.face{display:contents}#more:not([hidden])~#calm{margin-left:0}.ctl:has(#more:not([hidden])) #log{display:none}
 /* The phone is the main case. The bar is where the thumb is, the header scrolls away, and the first button is one that works on a phone. */
 @media(max-width:700px) and (min-height:521px){
   :root{--pin:0px;--bar:58px}.roomy{display:none}
@@ -488,7 +488,8 @@ deny {"decision": "deny", "reason": "..."}</pre></div><p><code>.agents/hooks.jso
   .top nav{position:fixed;inset:auto 0 calc(var(--bar) + var(--safe));border:0;border-top:1px solid var(--iron-hi);padding-block:0;max-height:calc(100svh - var(--bar) - var(--safe));overflow-y:auto}.top nav a:first-child{border-top:0}
   .hero .acts{gap:12px 22px}.hero .acts .alt{order:-1;min-height:54px;padding:0 var(--s5);text-decoration:none;color:var(--ink);background:linear-gradient(135deg,transparent 10px,var(--weld) 10.5px) left/51% 100% no-repeat,linear-gradient(-45deg,transparent 10px,var(--weld) 10.5px) right/51% 100% no-repeat}.hero .acts .go{background:none;color:var(--bone);padding:0;min-height:54px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
 }
-@media(max-width:350px){.hero .acts{gap:0 16px}.hero .acts .alt{padding:0 16px}.bar a,#menu{font-size:15px}}
+@media(max-width:389px){.hero .acts{gap:0 14px}.hero .acts .alt{padding:0 14px}}
+@media(max-width:350px){.bar a,#menu{font-size:15px}}
 @media(max-width:700px){.tmux>div{padding:0!important;border:0!important}.face{display:block;min-height:100%;padding:var(--s4) var(--s4) var(--s5);border:1px solid var(--iron-hi);background:var(--coal);backface-visibility:hidden}}
 @media(max-width:700px){
   :root{--s9:64px;--s8:56px;--s7:36px;--s6:28px}
@@ -519,15 +520,12 @@ deny {"decision": "deny", "reason": "..."}</pre></div><p><code>.agents/hooks.jso
 
 <script>
 {
-// Put the repository address here. The GitHub links then appear.
-const REPO_URL = '';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const still = matchMedia('(prefers-reduced-motion:reduce)');
 let asked = false; // the visitor pressed Play, and that beats the setting of the device
 const calm = () => still.matches && !asked;
-if (REPO_URL) $$('.repo').forEach(a => { a.href = REPO_URL; a.hidden = false; });
 
 /* ---- the gate: strict and default-deny. Harmful text is denied anywhere, even in quotes. Unknown commands stay outside. ---- */
 const B = '(?:^|[^\\w.-])', SHELL = '(?:ba|z|da|k|c|tc|fi|a)?sh', CODE = '(?:python[\\d.]*|perl|ruby|node|php|lua|deno|bun|osascript|pwsh|powershell)';
@@ -677,12 +675,9 @@ $$('.cp').forEach(box => {
   b.addEventListener('click', () => navigator.clipboard?.writeText(box.querySelector('pre').textContent).then(() => tell('Copied'), () => tell('Blocked')));
 });
 
-/* ---- on a phone: the thumb bar shows where you are, and the set-up link goes to a computer ---- */
+/* ---- on a phone: the thumb bar shows where you are ---- */
 const spots = $$('.bar a'), spot = new IntersectionObserver(list => list.forEach(e => { const a = spots.find(s => s.hash === '#' + e.target.id); if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }), {rootMargin: '-45% 0px -54% 0px'});
 spots.forEach(a => spot.observe($(a.hash)));
-const far = $('#far'), HOME = 'https://ansh997.github.io/heimdall/#setup';
-far.hidden = !matchMedia('(hover:none)').matches;
-far.addEventListener('click', () => { const tell = t => { far.textContent = t; setTimeout(() => { far.textContent = 'Send this to your computer'; }, 1800); }; if (navigator.share) navigator.share({title: 'Set up Heimdall', url: HOME}).then(() => {}, () => {}); else navigator.clipboard?.writeText(HOME).then(() => tell('Link copied'), () => tell('Copy is blocked')); });
 
 /* ---- the wind: three ribbons carry commands to him ---- */
 const cv = $('#wind'), cx = cv.getContext('2d'), him = $('#him'), dot = document.createElement('canvas').getContext('2d', {willReadFrequently: true});
@@ -1020,7 +1015,7 @@ const start = () => {
   const cam = {x: 0, y: 0, z: 0, tx: 0, ty: 0, tz: 0, by: 0, bh: 1}, look = {x: 0, y: 0};
   const live = () => bus.playing() && !bus.calm();
   const poses = () => {
-    const hero = one('#top'), box = hero.getBoundingClientRect(), by = tall ? Math.round(one('#top .acts').getBoundingClientRect().bottom - box.top - 40) : 0, bh = tall ? Math.round(box.height - by) : H;
+    const hero = one('#top'), box = hero.getBoundingClientRect(), by = tall ? Math.round(one('#top .acts').getBoundingClientRect().bottom - box.top - 6) : 0, bh = tall ? Math.round(box.height - by) : H;
     const face = tall && !solo ? parseFloat(getComputedStyle(one('#guard')).paddingTop) : H, k = ratio = W / bh, thin = k < 1.1, d = thin ? Math.max(10.4, 3.5 / (.63 * k)) : tall ? 10.4 : Math.max(10.1, 10.1 * 1.5 / k);
     const near = Math.max(2.75, 1.5 / (.63 * W / face));
     return {
