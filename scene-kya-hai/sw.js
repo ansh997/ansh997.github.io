@@ -1,12 +1,12 @@
 /* Scene Kya Hai: the newest page when there is a network, the saved page when there is none. */
-const STORE = 'scene-kya-hai-1';
-const FILES = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const STORE = 'scene-kya-hai-2';
+const FILES = ['./', './qr.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const keep = (request, response) => {
   const copy = response.clone();
   return caches.open(STORE).then(store => store.put(request, copy)).then(() => response);
 };
 self.addEventListener('install', event => event.waitUntil(caches.open(STORE).then(store => store.addAll(FILES)).then(() => self.skipWaiting())));
-self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
+self.addEventListener('activate', event => event.waitUntil(caches.keys().then(names => Promise.all(names.filter(name => name !== STORE && name.startsWith('scene-kya-hai')).map(name => caches.delete(name)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', event => {
   const { request } = event;
   const url = new URL(request.url);
