@@ -65,6 +65,7 @@ h1:focus-visible,.pager:focus-visible{outline:0}
 #hud{position:absolute;z-index:4;inset:var(--t) .875rem auto var(--x);display:flex;align-items:center;gap:.75rem;height:1.25rem;pointer-events:none;color:var(--white)}
 #hud.dark{color:var(--ink)}
 .seg{flex:1;display:flex;gap:.3125rem}.seg i{flex:1;height:.25rem;border-radius:.125rem;background:currentColor;opacity:.35}.seg i.on{opacity:1}
+.note{font-size:1.1875rem;font-weight:800;white-space:nowrap}
 #dots{pointer-events:auto;position:relative;width:2.75rem;height:2.75rem;border-radius:50%;display:grid;place-items:center;margin-inline-start:auto;margin-block:-12px}
 #dots svg{width:1.5rem}
 
@@ -230,7 +231,7 @@ const rid=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>b.toString
 
 /* R is the room. One phone, the host, changes it and sends it to all phones. L is only this phone. */
 let R=null;
-const L={me:rid(),name:'',code:'',screen:'home',read:0,sent:'',mute:false,show:'sits',simP:4,simG:5,...JSON.parse((self.origin!=='null'&&navigator.cookieEnabled?sessionStorage.getItem('scene'):null)||'{}')};
+const L={me:rid(),name:'',code:'',screen:'home',read:0,sent:'',mute:false,show:'sits',...JSON.parse((self.origin!=='null'&&navigator.cookieEnabled?sessionStorage.getItem('scene'):null)||'{}')};
 const keep=()=>{if(self.origin!=='null'&&navigator.cookieEnabled)sessionStorage.setItem('scene',JSON.stringify({me:L.me,name:L.name,code:L.code,read:L.read,mute:L.mute,R:R&&R.host===L.me?R:null}))};
 const host=()=>R&&R.host===L.me;
 const mine=()=>R&&R.P.find(p=>p.id===L.me);
@@ -238,37 +239,40 @@ const byId=id=>R.P.find(p=>p.id===id);
 const sit=()=>typeof R.s==='number'?S[R.s]:{q:R.s,t:[]};
 
 /* rules: only the host runs these */
-/* The shuffle. It knows only what this room saw, and it forgets when the room ends.
-   R.sits: a bag of scenes. R.seen: scene and line pairs. R.last: the scene count when a line was last on the table. */
-const LEAVES=3;
-const memory=()=>{R.seen??=[];R.last??={};R.heat??={};R.clock??=0;R.P.forEach(p=>{p.age??={}});R.deck.push(...R.pile);R.pile=[]};
+/* The cards. One game uses each line one time: R.deck is not dealt yet, R.burnt is used and never comes back.
+   The memory of the room (R.seen, R.last, R.heat, R.sits) stays for the next game and ends with the room. */
+const memory=()=>{R.seen??=[];R.last??={};R.heat??={};R.clock??=0;R.burnt??=[]};
 const sceneNo=q=>typeof q==='number'?q:S.length+R.extra.indexOf(q);
-const known=d=>R.seen.includes(sceneNo(R.s)*52+d);
+const saw=(q,d)=>R.seen.includes(sceneNo(q)*52+d);
+const known=d=>saw(R.s,d);
 const pick=(from,weight)=>{const w=from.map(weight);let x=Math.random()*w.reduce((a,b)=>a+b,0);const i=w.findIndex(v=>(x-=v)<0);return from[i<0?from.length-1:i]};
-const rested=d=>Math.min(8,Math.max(1,R.clock-(R.last[d]??-8)))**2;
-const toDeck=(p,test)=>{const out=p.hand.filter(test);p.hand=p.hand.filter(d=>!out.includes(d));out.forEach(d=>{delete p.age[d];R.last[d]=R.clock-1});R.deck.push(...out)};
+const rested=d=>Math.min(30,Math.max(1,R.clock-(R.last[d]??-30)));
 const drawCard=p=>{
  const fresh=R.deck.filter(d=>!known(d)),from=fresh.length?fresh:R.deck,fits=p.hand.some(d=>fit(sit(),d)>0&&!known(d))?[]:from.filter(d=>fit(sit(),d)>0);
- const d=pick(fits.length?fits:from,rested);R.deck.splice(R.deck.indexOf(d),1);p.age[d]=0;p.hand.unshift(d)};
-const deal=p=>{memory();while(p.hand.length<5&&R.deck.length)drawCard(p)};
+ const d=pick(fits.length?fits:from,rested);R.deck.splice(R.deck.indexOf(d),1);p.hand.unshift(d)};
 const put=(p,d)=>{p.hand=p.hand.filter(x=>x!==d);R.plays.push({id:p.id,d,v:0})};
+const active=()=>R.P.filter(p=>!p.away);
+/* everybody gets the same number of cards. When the deck is too small for all, nobody draws. */
+const dealAll=()=>{for(let k=0;k<5;k++){const need=shuffle(active().filter(p=>p.hand.length<5));if(!need.length||R.deck.length<need.length)return;need.forEach(drawCard)}};
+/* a late friend gets as many cards as the others hold */
+const dealLate=p=>{const n=Math.min(5,...active().filter(x=>x!==p).map(x=>x.hand.length));while(p.hand.length<n&&R.deck.length)drawCard(p)};
+const cardsLeft=()=>{const a=active();return a.filter(p=>p.hand.length).length>1||(a.length>1&&R.deck.length>=a.length)};
 /* scenes that split the votes have a better chance to come early in the next bag */
 const fillBag=()=>{const w=shuffle([...S.keys(),...(R.clock>20?R.extra:[])]).filter(q=>q!==R.s),order=[];while(w.length){const q=pick(w,x=>.3+(R.heat[sceneNo(x)]??.5));order.push(q);w.splice(w.indexOf(q),1)}R.sits=[...order.reverse(),...R.sits]};
-const newGame=()=>{
- memory();R.deck=shuffle(D.keys());R.plays=[];R.round=0;R.P.forEach(p=>{p.hits=0;p.hand=[];p.age={};p.swap=false});newRound()};
+/* the next scene is the first one in the bag that makes no old joke with the cards in the hands */
+const nextScene=()=>{if(!R.sits.length)fillBag();const held=R.P.flatMap(p=>p.hand),old=R.sits.map(q=>held.filter(d=>saw(q,d)).length);return R.sits.splice(old.lastIndexOf(Math.min(...old)),1)[0]};
+const newGame=()=>{memory();R.deck=shuffle(D.keys());R.burnt=[];R.plays=[];R.round=0;R.P.forEach(p=>{p.hits=0;p.hand=[];p.swap=false});newRound()};
 const newRound=()=>{
- R.pile.push(...R.plays.map(x=>x.d));R.plays=[];R.votes={};R.win=[];memory();
- if(R.round>=25){R.phase='end';return}
- if(!R.sits.length)fillBag();
- R.s=R.sits.pop();R.round++;R.clock++;R.phase='pick';
- R.P.forEach(p=>{p.hand.forEach(d=>{p.age[d]=(p.age[d]||0)+1});toDeck(p,d=>known(d)||p.age[d]>=LEAVES)});
- for(let k=0;k<5;k++)shuffle(R.P).forEach(p=>{if(p.hand.length<5&&R.deck.length)drawCard(p)});
- R.P.filter(p=>p.bot).forEach(p=>put(p,best(p.hand,sit(),4)));
+ memory();R.burnt.push(...R.plays.map(x=>x.d));R.plays=[];R.votes={};R.win=[];
+ if(!cardsLeft()){R.phase='end';return}
+ R.s=nextScene();R.round++;R.clock++;R.phase='pick';dealAll();
+ R.total=R.round-1+Math.max(...active().map(p=>p.hand.length))+Math.floor(R.deck.length/active().length);
+ R.P.filter(p=>p.bot&&p.hand.length).forEach(p=>put(p,best(p.hand,sit(),4)));
 };
 const split=()=>{const n=Object.values(R.votes).length,most=Math.log2(Math.min(n,R.plays.length));return most>0?R.plays.reduce((a,x)=>a-(x.v?x.v/n*Math.log2(x.v/n):0),0)/most:.5};
-const waiting=()=>R.P.filter(p=>!p.bot&&!p.away&&(R.phase==='pick'?!R.plays.some(x=>x.id===p.id):R.votes[p.id]===undefined&&R.plays.some(x=>x.id!==p.id)));
+const waiting=()=>R.P.filter(p=>!p.bot&&!p.away&&(R.phase==='pick'?p.hand.length&&!R.plays.some(x=>x.id===p.id):R.votes[p.id]===undefined&&R.plays.some(x=>x.id!==p.id)));
 const check=force=>{
- if(R.phase==='pick'&&(force?R.plays.length:R.plays.length>1&&!waiting().length)){
+ if(R.phase==='pick'&&R.plays.length&&(force||!waiting().length)){
   R.plays=shuffle(R.plays);const m=moods(R.plays.map(x=>x.d));R.plays.forEach((x,i)=>{x.m=m[i]});memory();R.plays.forEach(x=>{R.last[x.d]=R.clock;if(!known(x.d))R.seen.push(sceneNo(R.s)*52+x.d)});R.phase='show';
   R.P.filter(p=>p.bot).forEach(p=>{R.votes[p.id]=any(R.plays.map((x,i)=>i).filter(i=>R.plays[i].id!==p.id))});
  }
@@ -279,15 +283,15 @@ const check=force=>{
  }};
 const seen={};
 const DO={
-join(m,p){if(p){p.n=m.n||p.n;p.away=false;return}if(R.P.length>9)return;const q={id:m.from,n:m.n||ROLE.find(r=>!R.P.some(x=>x.n===r)),hits:0,hand:[],swap:false,away:false,bot:false};R.P.push(q);if(R.phase!=='lobby')deal(q)},
+join(m,p){if(p){p.n=m.n||p.n;p.away=false;return}if(R.P.length>9)return;const q={id:m.from,n:m.n||ROLE.find(r=>!R.P.some(x=>x.n===r)),hits:0,hand:[],swap:false,away:false,bot:false};R.P.push(q);if(R.phase!=='lobby'&&R.phase!=='end')dealLate(q)},
 play(m,p){if(p&&R.phase==='pick'&&m.r===R.round&&p.hand.includes(m.d)&&!R.plays.some(x=>x.id===p.id))put(p,m.d)},
 vote(m,p){if(p&&R.phase==='show'&&m.r===R.round&&R.plays[m.i]&&R.plays[m.i].id!==p.id)R.votes[p.id]=m.i},
-swap(m,p){if(p&&!p.swap&&R.phase==='pick'&&R.deck.length+R.pile.length>4){memory();const old=p.hand;p.hand=[];p.age={};while(p.hand.length<5)drawCard(p);old.forEach(d=>{R.last[d]=R.clock-1});R.deck.push(...old);p.swap=true}},
-next(m){if(R.phase==='won'&&m.r===R.round&&Date.now()-R.at>1500){if(R.P.some(p=>p.hits>=R.goal))R.phase='end';else newRound()}},
+swap(m,p){if(p&&!p.swap&&R.phase==='pick'&&p.hand.length&&R.deck.length>=p.hand.length&&!R.plays.some(x=>x.id===p.id)){const n=p.hand.length;R.burnt.push(...p.hand);p.hand=[];for(let k=0;k<n;k++)drawCard(p);p.swap=true}},
+next(m){if(R.phase==='won'&&m.r===R.round&&Date.now()-R.at>1500)newRound()},
 again(){if(R.phase==='end')newGame()},
 skip(m){if(m.r===R.round&&m.ph===R.phase)check(R.phase==='show'?2:1)},
 add(m){const q=String(m.q).slice(0,140);if(!R.extra.includes(q)){R.extra.push(q);R.sits.splice(Math.max(0,R.sits.length-1),0,q)}},
-bye(m,p){if(p&&p.id!==R.host){R.pile.push(...p.hand);R.P=R.P.filter(x=>x!==p)}}
+bye(m,p){if(p&&p.id!==R.host){R.deck.push(...p.hand);R.P=R.P.filter(x=>x!==p)}}
 };
 const obey=m=>{
  seen[m.from]=Date.now();const p=byId(m.from),back=!!p?.away;if(back)p.away=false;
@@ -394,13 +398,13 @@ name:()=>({dark:1,bare:1,view:plain(`<div class="ask"><h1>Your name?</h1><form i
 enter:()=>({shut:1,over:`<div class="body"><div class="big"><h1 tabindex="-1">${L.full?'The room is full':L.lost?'No game here':'Finding the game'}</h1></div><p>${L.full?'Ten friends play already.':L.lost?`No phone answers for the code ${esc(L.code)}. Check the code, and keep the first phone open.`:'One moment.'}</p></div>${L.lost?cue('typed','Type the code again'):cue('home','Cancel')}`}),
 lobby:()=>host()?{dark:1,view:plain(`<div class="body room"><div class="qr">${qr()}</div><h1 tabindex="-1" aria-label="Room code ${R.code}">${R.code}</h1><p class="who">${R.P.length>1?names(R.P.filter(p=>p.id!==L.me))+(R.P.length>2?' are in':' is in'):'Friends scan this, or type the code'}</p></div><button type="button" class="side" data-do="share">Send the link</button>`,R.P.length>2?cue('begin',`Start with ${R.P.length} players`):`<p class="cue" style="background:none;color:inherit">${R.P.length===2?'One more friend to start':'Two more friends to start'}</p>`)}
  :{shut:1,over:`<div class="body"><p>${mine()?'You are in,':'Hello,'}</p><div class="big"><h1 tabindex="-1">${esc(mine()?.n||L.name||'friend')}</h1></div><p>${esc(byId(R.host)?.n||'The host')} starts the game. ${R.P.length} players are in.</p></div>`},
-scene:()=>({dark:1,view:plain(`<div class="body"><div class="big"><h1 tabindex="-1">${esc(sit().q)}</h1></div></div>`,cue('heard','Show my dialogues'))}),
-hand(){const h=mine().hand,m=moods(h);return{seg:h.length,view:`<div class="under">Release to play</div><div class="pager" tabindex="0" aria-label="Your dialogues">${h.map((d,i)=>frame(d,m[i],(R.round===1&&i===0?'<p class="more">Swipe sideways for more</p>':'')+cue('play','Swipe up to play','up'),i)).join('')}</div>`}},
+scene:()=>({dark:1,note:!R.total?'':R.total>R.round?`Scene ${R.round} of ${R.total}`:'The last scene',view:plain(`<div class="body"><div class="big"><h1 tabindex="-1">${esc(sit().q)}</h1></div></div>`,cue('heard','Show my dialogues'))}),
+hand(){const h=mine().hand,m=moods(h);return{seg:h.length,view:`<div class="under">Release to play</div><div class="pager" tabindex="0" aria-label="Your dialogues">${h.map((d,i)=>frame(d,m[i],(R.round===1&&i===0&&h.length>1?'<p class="more">Swipe sideways for more</p>':h.length===1?'<p class="more">Your last card. No choice!</p>':'')+cue('play','Swipe up to play','up'),i)).join('')}</div>`}},
 show(){const p=R.plays.map((x,i)=>[x,i]).filter(([x])=>x.id!==L.me);return{seg:p.length,view:`<div class="under">Release to vote</div><div class="pager" tabindex="0" aria-label="All dialogues">${p.map(([x,i],k)=>frame(x.d,x.m,(R.round===1&&k===0?'<p class="more">Swipe sideways to see them all</p>':'')+cue('love','Swipe up for your favourite','up'),i)).join('')}</div>`}},
-wait(){const w=waiting().filter(p=>p.id!==L.me);return{shut:1,over:`<div class="body"><p>${R.phase==='pick'?'Your dialogue is':'Your vote is'}</p><div class="big"><h1 tabindex="-1">Locked in</h1></div><p>${w.length?'Waiting for '+names(w):'Here we go...'}</p></div><button type="button" class="cue" id="skip" data-do="skip" ${wait0&&Date.now()-wait0>18000&&w.length?'':'hidden'}>Go on without them</button>`}},
+wait(){const w=waiting().filter(p=>p.id!==L.me),out=R.phase==='pick'&&!mine()?.hand.length&&!R.plays.some(x=>x.id===L.me)&&L.sent!=='play'+R.round;return{shut:1,over:`<div class="body"><p>${out?'You have':R.phase==='pick'?'Your dialogue is':'Your vote is'}</p><div class="big"><h1 tabindex="-1">${out?'No cards. You still vote.':'Locked in'}</h1></div><p>${w.length?'Waiting for '+names(w):'Here we go...'}</p></div><button type="button" class="cue" id="skip" data-do="skip" ${wait0&&Date.now()-wait0>18000&&w.length?'':'hidden'}>Go on without them</button>`}},
 won(){const top=R.plays.filter(x=>R.win.includes(x.id)),one=top.length===1;
- if(!top.length)return{dark:1,view:plain(`<div class="body"><div class="big"><h1 tabindex="-1">No votes, no hit!</h1></div></div>`,cue('next','Next scene'))};
- const m=top[0].m,p=byId(top[0].id),me=one&&top[0].id===L.me,over=R.P.some(q=>q.hits>=R.goal);return{view:plain(`${art(m)}<div class="body"><p class="name">${me?'You win the scene!':one?esc(p?.n||'A friend')+' wins the scene!':'A tie! '+list(top.map(x=>esc(byId(x.id)?.n||'A friend')))}</p><div class="big">${top.slice(0,3).map(x=>`<h1 tabindex="-1">${D[x.d].q}</h1>`).join('')}</div><p class="film">${votes(top[0].v)}${one?'':' each'}</p><p class="act">${me?'Stand up and act it. ':one&&p&&!p.bot?esc(p.n)+' acts it now. ':'Somebody, act it. '}${ACT[R.act]}</p></div>`,cue('next',over?'Who is the superhit?':'Next scene'),'',`--c0:${TONE[m][0]}`)}},
+ if(!top.length)return{dark:1,view:plain(`<div class="body"><div class="big"><h1 tabindex="-1">No votes, no hit!</h1></div></div>`,cue('next',cardsLeft()?'Next scene':'Who is the superhit?'))};
+ const m=top[0].m,p=byId(top[0].id),me=one&&top[0].id===L.me,over=!cardsLeft();return{view:plain(`${art(m)}<div class="body"><p class="name">${me?'You win the scene!':one?esc(p?.n||'A friend')+' wins the scene!':'A tie! '+list(top.map(x=>esc(byId(x.id)?.n||'A friend')))}</p><div class="big">${top.slice(0,3).map(x=>`<h1 tabindex="-1">${D[x.d].q}</h1>`).join('')}</div><p class="film">${votes(top[0].v)}${one?'':' each'}</p><p class="act">${me?'Stand up and act it. ':one&&p&&!p.bot?esc(p.n)+' acts it now. ':'Somebody, act it. '}${ACT[R.act]}</p></div>`,cue('next',over?'Who is the superhit?':'Next scene'),'',`--c0:${TONE[m][0]}`)}},
 end(){const r=[...R.P].sort((a,b)=>b.hits-a.hits),top=r.filter(p=>p.hits===r[0].hits),me=top.length===1&&top[0].id===L.me;return{dark:1,view:plain(`<div class="body"><div class="big" style="height:34%"><h1 tabindex="-1">${me?'You are':names(top)+(top.length>1?' are':' is')} the superhit!</h1></div>${rank(r)}</div>`,cue('again','Play again'))}}
 };
 /* the opening frame plays one joke after the other: the scene, a beat, then the dialogue */
@@ -417,7 +421,7 @@ setInterval(()=>{if(L.screen==='home'&&document.visibilityState==='visible'&&!$(
 /* what this phone shows now */
 const where=()=>{
  if(L.screen!=='room')return L.screen;if(!R)return'enter';
- if(R.phase==='pick')return!mine()?'lobby':R.plays.some(x=>x.id===L.me)||L.sent==='play'+R.round?'wait':L.read===R.round?'hand':'scene';
+ if(R.phase==='pick')return!mine()?'lobby':R.plays.some(x=>x.id===L.me)||L.sent==='play'+R.round||!mine().hand.length?'wait':L.read===R.round?'hand':'scene';
  if(R.phase==='show')return!mine()?'lobby':R.votes[L.me]!==undefined||L.sent==='vote'+R.round||!R.plays.some(x=>x.id!==L.me)?'wait':'show';
  return R.phase};
 const rank=r=>`<ul class="rank">${r.map(p=>`<li><span>${esc(p.n)}</span><span>${p.hits}</span><i style="--p:${p.hits/Math.max(1,r[0].hits)}"></i></li>`).join('')}</ul>`;
@@ -439,7 +443,7 @@ const buzz=p=>navigator.vibrate?.(p);
 
 let clearing=0,shownKey='';
 const render=()=>{
- const w=where(),key=[w,R?.round,w==='lobby'||w==='wait'||w==='end'?JSON.stringify([R.P.map(p=>[p.n,p.away,p.hits]),R.plays.length,Object.keys(R.votes).length,R.host,R.goal]):'',w==='hand'?mine().hand.join():'',w==='name'||w==='enter'?L.code+L.lost+L.full:''].join('|');
+ const w=where(),key=[w,R?.round,w==='lobby'||w==='wait'||w==='end'?JSON.stringify([R.P.map(p=>[p.n,p.away,p.hits]),R.plays.length,Object.keys(R.votes).length,R.host]):'',w==='hand'?mine().hand.join():'',w==='name'||w==='enter'?L.code+L.lost+L.full:''].join('|');
  keep();if(key===shownKey)return;const before=shownKey.split('|')[0];shownKey=key;
  if(w==='wait'&&before!=='wait')wait0=Date.now();if(w!=='wait')wait0=0;
  const v=V[w](),app=$('app');clearTimeout(clearing);
@@ -447,7 +451,7 @@ const render=()=>{
  else $('view').innerHTML=v.view;
  if(w==='home'&&!before)setTimeout(()=>{if(where()==='home')app.classList.remove('shut')},260);else app.classList.toggle('shut',!!v.shut);
  $('hud').className=v.dark?'dark':'';
- $('hud').innerHTML=v.shut||v.bare?'':`<div class="seg">${'<i></i>'.repeat(v.seg||0)}</div><button type="button" id="dots" data-do="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="4" cy="12" r="2.6"/><circle cx="12" cy="12" r="2.6"/><circle cx="20" cy="12" r="2.6"/></svg></button>`;
+ $('hud').innerHTML=v.shut||v.bare?'':`${v.note?`<b class="note">${v.note}</b>`:`<div class="seg">${'<i></i>'.repeat(v.seg||0)}</div>`}<button type="button" id="dots" data-do="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="4" cy="12" r="2.6"/><circle cx="12" cy="12" r="2.6"/><circle cx="20" cy="12" r="2.6"/></svg></button>`;
  fitAll();if(w==='home'){paint('#ffcf1a');joke()}else if(pager())here();else paint(v.shut?'#6d0819':getComputedStyle($('view').querySelector('.fr')).backgroundColor);
  if(before!==w){(v.shut?$('over'):$('view')).querySelector('h1,.pager')?.focus({preventScroll:true});
   if(w==='won'&&R.win.length){rain();buzz([0,60,40,120]);if(host()||R.win.includes(L.me))sting()}
@@ -499,29 +503,12 @@ const sting=()=>{
   o.type='sawtooth';o.frequency.value=hz*k;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09/k,t+.02);g.gain.exponentialRampToValueAtTime(.0008,t+len);
   o.connect(g).connect(audio.destination);o.start(t);o.stop(t+len)}));
 };
-/* simulator */
-const simulate=(n,P,goal)=>{
- let rounds=0,dry=0,ties=0;
- for(let g=0;g<n;g++){
-  const hits=Array(P).fill(0);let r=0;
-  while(r<S.length&&Math.max(...hits)<goal){
-   const v=Array(P).fill(0);r++;
-   v.forEach((x,i)=>{const j=Math.random()*(P-1)|0;v[j>=i?j+1:j]++});
-   const m=Math.max(...v),w=v.flatMap((x,i)=>x===m?[i]:[]);
-   if(w.length>1)ties++;
-   w.forEach(i=>hits[i]++);
-  }
-  rounds+=r;if(Math.max(...hits)<goal)dry++;
- }
- return{rounds:rounds/n,mins:Math.round(rounds/n*(P*12+45)/60),dry:dry/n*100,ties:ties/rounds*100};
-};
-
 /* sheet */
 const row=(a,t,sub='',v='')=>`<button type="button" class="row" data-do="${a}"${v!==''?` data-v="${v}"`:''}><span>${t}${sub?`<small>${sub}</small>`:''}</span></button>`;
 const SHEET={
 start:()=>`${row('solo','Practise alone','With four bots')}${row('open','See all cards','','cards')}${row('mute',L.mute?'Turn the sound on':'Turn the sound off')}${navigator.standalone===false?'<div class="row"><span>Get the full screen<small>Tap Share, then Add to Home Screen</small></span></div>':''}`,
-menu(){const p=mine();return`${where()==='hand'&&!p.swap&&R.deck.length+R.pile.length>4?row('swap','Change my five dialogues','One time in each game'):''}${R.round?row('open','Scores','','scores'):''}${R.net?row('open','Add a friend','They can join now','invite'):''}${row('open','Add a scene of your own','','add')}${row('open','See all cards','','cards')}${host()?row('goal',`First to ${R.goal} hits`,'Tap to change'):''}${row('mute',L.mute?'Turn the sound on':'Turn the sound off')}${row('leave','Leave the game')}`},
-scores:()=>`<h2>First to ${R.goal} hits</h2>${rank([...R.P].sort((a,b)=>b.hits-a.hits))}${R.phase==='won'?`<h2 style="margin-top:26px">Who said what</h2>${R.plays.map(x=>`<div class="row"><span>${D[x.d].q}<small>${esc(byId(x.id)?.n||'A friend')}, ${votes(x.v)}</small></span></div>`).join('')}`:''}`,
+menu(){const p=mine();return`${where()==='hand'&&!p.swap&&R.deck.length>=p.hand.length?row('swap','Change my dialogues','One time in each game. The old ones are burned.'):''}${R.round?row('open','Scores','','scores'):''}${R.net?row('open','Add a friend','They can join now','invite'):''}${row('open','Add a scene of your own','','add')}${row('open','See all cards','','cards')}${row('mute',L.mute?'Turn the sound on':'Turn the sound off')}${row('leave','Leave the game')}`},
+scores:()=>`<h2>${!R.total?'Scores':R.total>R.round?R.total-R.round===1?'One more scene':R.total-R.round+' more scenes':'The last scene'}</h2>${rank([...R.P].sort((a,b)=>b.hits-a.hits))}${R.phase==='won'?`<h2 style="margin-top:26px">Who said what</h2>${R.plays.map(x=>`<div class="row"><span>${D[x.d].q}<small>${esc(byId(x.id)?.n||'A friend')}, ${votes(x.v)}</small></span></div>`).join('')}`:''}`,
 invite:()=>`<h2>Join with ${R.code}</h2><div class="qr" style="margin:0 auto 14px">${qr()}</div><button type="button" class="solid" style="width:100%" data-do="share">Send the link</button>`,
 add:()=>`<h2>Your own scene</h2><p>Write an inside joke about somebody here. It comes soon.</p><form id="addF"><input type="text" id="addQ" name="situation" maxlength="140" aria-label="Your scene" placeholder="The host forgets..." autocomplete="off" enterkeyhint="done"><button type="submit">Add</button></form>`,
 cards:()=>`<div class="tabs">${[['sits','Scenes'],['lines','Dialogues'],['sim','Length']].map(([v,t])=>`<button type="button" data-do="pile" data-v="${v}" aria-pressed="${L.show===v}">${t}</button>`).join('')}</div>${CARDS[L.show]()}`
@@ -529,7 +516,7 @@ cards:()=>`<div class="tabs">${[['sits','Scenes'],['lines','Dialogues'],['sim','
 const CARDS={
 sits:()=>S.map(s=>`<div class="row"><span>${esc(s.q)}</span></div>`).join(''),
 lines:()=>D.map(d=>`<div class="row"><span>${d.q}<small>${d.f}, ${d.y}</small></span></div>`).join(''),
-sim(){const r=simulate(400,L.simP,L.simG);return`<p>Bots play 400 games. This shows the length of your game, with 70 seconds for each scene.</p><label for="simP">Friends: ${L.simP}<input type="range" id="simP" min="3" max="10" value="${L.simP}"></label><label for="simG">Hits to win: ${L.simG}<input type="range" id="simG" min="3" max="7" value="${L.simG}"></label><div class="kpi"><div><b>${Math.round(r.rounds*70/60)}</b>minutes</div><div><b>${r.rounds.toFixed(0)}</b>scenes</div><div><b>${r.ties.toFixed(0)}%</b>of scenes are a tie</div><div><b>${r.dry.toFixed(0)}%</b>of games use all situations</div></div>`}
+sim:()=>`<p>The game ends when the cards end. This is the length, with 70 seconds for each scene.</p>${[3,4,5,6,7,8,9,10].map(n=>{const k=Math.floor(D.length/n);return`<div class="row"><span>${n} friends</span><span>${k} scenes, ${Math.round(k*70/60)} min</span></div>`}).join('')}`
 };
 let shown='';
 const open=v=>{shown=v;$('sheet').innerHTML=SHEET[v]();if(!$('sheet').open)$('sheet').showModal()};
@@ -540,12 +527,12 @@ const A={
 home(){L.code='';L.lost=false;L.sent='';links.forEach(l=>l.ws.close());links=[];R=null;want=null;L.screen='home';if(location.hash)history.replaceState(null,'',location.pathname+location.search);render()},
 typed(){whole();links.forEach(l=>l.ws.close());links=[];L.code='';L.lost=false;L.screen='code';render();$('codeI').focus()},
 make(){whole();L.code='';L.screen='name';render();$('nameI').focus()},
-solo(){shut();whole();R={epoch:1,seq:0,host:L.me,code:'',net:false,phase:'lobby',goal:5,round:0,P:[],sits:[],extra:[],deck:[],pile:[],s:0,plays:[],votes:{},win:[],act:0};obey({k:'join',from:L.me,n:'You'});BOTS.forEach((n,i)=>R.P.push({id:'bot'+i,n,hits:0,hand:[],swap:false,away:false,bot:true}));L.screen='room';newGame();commit()},
+solo(){shut();whole();R={epoch:1,seq:0,host:L.me,code:'',net:false,phase:'lobby',round:0,P:[],sits:[],extra:[],deck:[],burnt:[],s:0,plays:[],votes:{},win:[],act:0};obey({k:'join',from:L.me,n:'You'});BOTS.forEach((n,i)=>R.P.push({id:'bot'+i,n,hits:0,hand:[],swap:false,away:false,bot:true}));L.screen='room';newGame();commit()},
 named(n){
  whole();L.name=n;L.lost=false;
  if(L.code){L.screen='enter';const code=L.code;connect(code);render();awake();return}
  const code=Array.from(crypto.getRandomValues(new Uint8Array(4)),b=>CODE[b%20]).join('');
- R={epoch:1,seq:0,host:L.me,code,net:true,phase:'lobby',goal:5,round:0,P:[],sits:[],extra:[],deck:[],pile:[],s:0,plays:[],votes:{},win:[],act:0};L.screen='room';L.read=0;L.sent='';
+ R={epoch:1,seq:0,host:L.me,code,net:true,phase:'lobby',round:0,P:[],sits:[],extra:[],deck:[],burnt:[],s:0,plays:[],votes:{},win:[],act:0};L.screen='room';L.read=0;L.sent='';
  connect(code).then(()=>obey({k:'join',from:L.me,n}));render();awake()},
 share(){const url=link2();if(navigator.share)navigator.share({title:'Scene Kya Hai?',text:'Play with us. Code: '+R.code,url}).catch(()=>{});else navigator.clipboard.writeText(url).then(()=>{$('net').hidden=false;$('net').textContent='Link copied';setTimeout(tellNet,1600)},()=>{})},
 begin(){if(R.P.length>2){newGame();check();commit()}},
@@ -557,13 +544,12 @@ next(){const r=R.round;ask({k:'next',r},x=>x.round!==r||x.phase!=='won')},
 again(){ask({k:'again'},x=>x.phase!=='end')},
 menu(){open(L.screen==='home'?'start':'menu')},open(v){open(v);if(v==='add')$('addQ').focus()},
 pile(v){L.show=v;open('cards')},
-goal(){R.goal={3:5,5:7,7:3}[R.goal];commit();open('menu')},
 swap(){const h=mine().hand.join();shut();ask({k:'swap'},x=>x.phase!=='pick'||mine().hand.join()!==h)},
 mute(){L.mute=!L.mute;keep();A.menu()},
 leave(){
  shut();const next=R.P.find(p=>p.id!==L.me&&!p.bot&&!p.away);
  if(R.net&&!host())send({k:'bye'});
- if(R.net&&host()&&next){R.pile.push(...(mine()?.hand||[]));R.P=R.P.filter(p=>p.id!==L.me);R.host=next.id;R.epoch++;cast()}
+ if(R.net&&host()&&next){R.deck.push(...(mine()?.hand||[]));R.P=R.P.filter(p=>p.id!==L.me);R.host=next.id;R.epoch++;cast()}
  const wait=out;wait.then(()=>setTimeout(A.home,120))}
 };
 const TAP={scene:'heard',won:'next'};
@@ -582,7 +568,6 @@ document.addEventListener('submit',e=>{
  if(e.target.id==='nameF')A.named($('nameI').value.trim());
  if(e.target.id==='addF'){const q=$('addQ').value.trim();if(q)ask({k:'add',q},x=>x.extra.includes(q));shut()}
 });
-document.addEventListener('change',e=>{if(e.target.id==='simP'||e.target.id==='simG'){L[e.target.id]=+e.target.value;open('cards')}});
 document.addEventListener('keydown',e=>{
  if($('sheet').open||e.target.matches('input'))return;
  if(pager()&&e.key==='ArrowRight')turn(page()+1);if(pager()&&e.key==='ArrowLeft')turn(page()-1);
