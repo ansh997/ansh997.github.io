@@ -1,5 +1,5 @@
 /* Scene Kya Hai: the newest page when there is a network, the saved page when there is none. */
-const STORE = 'scene-kya-hai-2';
+const STORE = 'scene-kya-hai-3';
 const FILES = ['./', './qr.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const keep = (request, response) => {
   const copy = response.clone();
@@ -14,6 +14,6 @@ self.addEventListener('fetch', event => {
   if (/^fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) {
     event.respondWith(caches.match(request).then(hit => hit || fetch(request).then(response => keep(request, response))));
   } else if (url.origin === self.location.origin && url.pathname.startsWith('/scene-kya-hai/')) {
-    event.respondWith(fetch(request).then(response => keep(request, response), () => caches.match(request, { ignoreSearch: true })));
+    event.respondWith(fetch(request.url, { cache: 'no-cache' }).then(response => keep(request, response), () => caches.match(request, { ignoreSearch: true })));
   }
 });
