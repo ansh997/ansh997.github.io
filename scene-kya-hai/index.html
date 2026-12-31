@@ -131,86 +131,173 @@ input[type=range]{width:100%;height:2.75rem;accent-color:var(--velvet)}.kpi{disp
 <script src="qr.js"></script>
 <script>
 {
-const S=[
-['The restaurant bill arrives, and half the table is in the washroom.','crowd money angry'],
-['Your manager sends "quick call?" at 6:55 pm on Friday.','wait leave angry sad'],
-['Mummy finds the electricity bill after your all-night AC.','family money sad fail'],
-['The cab driver asks, "Where do you go?" Then he cancels.','leave angry fail sad'],
-['A friend says "five minutes away" from his shower.','wait promise angry'],
-['Your crush answers your long message with a thumbs up.','love sad fail'],
-['A wedding aunty asks when your turn is.','wait love family calm'],
-['You join the gym on 1 January.','promise fail boast'],
-['The last samosa goes to the person who is "on a diet".','angry promise sad'],
-['Your code works on the first try.','boast praise calm'],
-['The Goa trip gets cancelled for the ninth time.','fail sad promise wait'],
-['You park the car in one attempt, and the whole society watches.','boast crowd praise'],
-['You enter the party in a new jacket, and nobody looks up.','boast party sad love'],
-['An alien lands on your terrace and asks for chai.','calm praise crowd love'],
-['Your dog gets more followers than you.','sad boast family'],
-['You are at the wrong wedding, and this is your second plate.','party leave crowd calm'],
-['A ghost complains that your flat is too noisy.','angry leave party calm'],
-['The wedding drone falls into the paneer.','fail party sad calm'],
-['The DJ plays your school prayer at 1 am.','party family angry sad'],
-['Your smart speaker reads your salary to all guests.','money sad crowd fail'],
-['You beat a six-year-old at Ludo, and you do a victory dance.','boast praise party family'],
-['You win a lifetime supply of karela.','boast sad money praise'],
-['The lift stops. Inside are you, your boss, your ex and one biryani.','love wait crowd calm'],
-['A thief looks at your room and leaves you 100 rupees.','money sad praise fail'],
-['At 11:59 pm, the DJ\'s laptop starts a system update.','wait party angry fail']
-].map(([q,t],i)=>({q,t:t.split(' '),k:i<13?'Common':'Uncommon'}));
+/* A scene always ends with the person who speaks. A dialogue is the reply.
+   Reply types: N refuse, X excuse, B beg, S boast, T threat, D despair, C console, R tease, H praise, W wait, Q question, L love.
+   Scene: text | replies that click | replies that do not work here. All other replies work.
+   Dialogue: line | film | year | its reply types, the strongest first | a backdrop, when the reply type has no good one. */
+const S=`Mummy asks, "Why is the electricity bill 9,000 rupees?" You say:|XBCS|LT
+Your boss calls at 6:55 pm on Friday: "Quick call?" You say:|NBXD|LH
+The cab driver says, "I will cancel." You tell him:|BTDN|HX
+Your friend says, "Five minutes away." You hear his shower. You say:|RQTC|X
+Your crush replies "K" to your long message. You reply:|DBLC|H
+A wedding aunty asks, "Beta, when is your turn?" You say:|WNXS|H
+On 1 January, the gym trainer says, "Fifty push-ups!" You say:|NBXD|L
+You catch your friend on a diet with the last samosa. He says:|XBSC|TQ
+Your code runs on the first try. You tell your team:|SHCQ|NBD
+The Goa trip is cancelled for the ninth time. You tell the group:|DTWC|LH
+You park in one attempt. The whole society watches. You say:|SQHC|DBN
+Nobody notices your new jacket at the party. You say:|QSDT|H
+An alien lands on your terrace. You tell him:|QCLN|D
+Your dog has more followers than you. Your dog tells you:|SCRH|DB
+You eat at a stranger's wedding. The bride's father asks, "Who are you?" You say:|XSQB|D
+A ghost complains that your flat is too noisy. You tell the ghost:|NTCW|H
+The wedding drone falls into the paneer. The pilot says:|XCBD|T
+The DJ plays your school prayer at 1 am. You shout:|TQRD|L
+Your smart speaker reads your salary to all the guests. You say:|XCDB|L
+You beat a six-year-old at Ludo. You tell him:|SRCT|DNB
+The lift stops. Inside are you, your ex and one biryani. You say:|QWLB|H
+A thief looks at your flat and gives you 100 rupees. You tell him:|SDBC|
+At 11:59 pm, the DJ's laptop starts an update. The DJ says:|WCXD|L
+Your ex gets married. The DJ gives you the mic. You say:|LDBT|X
+Your landlord says, "More rent from January." You say:|TNBD|LH
+The bill comes. All your friends go to the washroom. You say:|QTDB|H
+Papa asks, "What is your plan for 2027?" You say:|WSXC|LT
+The interviewer asks, "Why should we hire you?" You say:|SXBC|N
+A traffic policeman stops you with no helmet. You say:|XBSW|D
+Your flatmate asks, "Who finished my biryani?" You say:|XNCB|H
+At 2 am, your friend says, "I want to call my ex." You say:|NCRT|H
+You type "Hi jaan" to your boss by mistake. Your boss replies:|TQLR|DB
+Your barber says, "Oops." You say:|TQDB|H
+Mummy joins your video call with your crush. Mummy says:|QHRT|LD
+You send your resignation to the whole office by mistake. You say:|XSCB|L
+Your neighbour opens the door. He has your food parcel and a full mouth. He says:|XCSB|TD
+The pandit asks the groom, "Are you ready?" The groom says:|NBWS|T
+Your friend sings at karaoke. Dogs start to cry. You tell him:|RHNC|X
+Your watch says, "You walked 40 steps today." You tell the watch:|XTNC|H
+A cockroach starts to fly. The bravest man in the room says:|BNSD|L
+Your New Year resolution dies on 2 January. You say:|DCXW|LH
+Your crush says, "You are like a brother to me." You say:|DTBL|H
+At 3 am, your neighbour shouts, "Stop the music!" You say:|NTSX|L
+The group photo is perfect, but your eyes are closed. You say:|DTWX|N
+The astrologer looks at your hand and starts to cry. He says:|DRCQ|S`.split('\n').map(l=>{const[q,y,n]=l.split('|');return{q,y,n}});
 
-const D=`Kitne aadmi the?|Sholay|1975|crowd money angry
-Mere paas maa hai.|Deewaar|1975|family boast money
-Don ko pakadna mushkil hi nahin, namumkin hai.|Don|1978|boast leave
-Mogambo khush hua.|Mr. India|1987|praise boast
-Rishte mein toh hum tumhare baap lagte hain.|Shahenshah|1988|boast angry family
-Tareekh pe tareekh, tareekh pe tareekh!|Damini|1993|wait angry promise
-Mere Karan Arjun aayenge.|Karan Arjun|1995|wait family promise
-Haar kar jeetne wale ko baazigar kehte hain.|Baazigar|1993|fail calm boast
-Bade bade deshon mein aisi chhoti chhoti baatein hoti rehti hain.|Dilwale Dulhania Le Jayenge|1995|calm fail
-Rahul... naam toh suna hi hoga.|Dil To Pagal Hai|1997|boast love
-Picture abhi baaki hai, mere dost.|Om Shanti Om|2007|wait party calm
-Thappad se darr nahi lagta sahab, pyaar se lagta hai.|Dabangg|2010|love sad
-Ek baar jo maine commitment kar di...|Wanted|2009|promise boast
-Pushpa, I hate tears.|Amar Prem|1972|sad calm love
-Prem naam hai mera, Prem Chopra.|Bobby|1973|boast love
-Hum jahan khade ho jaate hain, line wahin se shuru hoti hai.|Kaalia|1981|boast crowd
-Vijay Deenanath Chauhan, poora naam.|Agneepath|1990|boast angry
-Aap purush nahi, mahapurush hain.|Andaz Apna Apna|1994|praise money calm
-Uska toh na, bad luck hi kharab hai.|Rangeela|1995|fail sad
-Dosti ka ek usool hai, madam: no sorry, no thank you.|Maine Pyar Kiya|1989|calm promise money
-Tu mujhe nahin maar sakti, tu meri maa hai.|Mother India|1957|family sad fail
-I can talk English, I can walk English.|Namak Halaal|1982|boast party fail
-Main apni favourite hoon.|Jab We Met|2007|boast love
-Aal izz well!|3 Idiots|2009|calm fail
-Koi dhandha chhota nahi hota.|Raees|2017|money boast calm
-Insaan ka emotion uska motion ke saath juda hua hai.|Piku|2015|sad family fail
-Pehle laat, phir baat, uske baad mulaqat.|Tiranga|1993|angry crowd
-Kaun kambakht bardaasht karne ko peeta hai?|Devdas|2002|party sad love
-Yeh Baburao ka style hai!|Hera Pheri|2000|boast party
-21 din mein paisa double!|Phir Hera Pheri|2006|money promise
-Control, Uday, control!|Welcome|2007|angry calm
-Mujhe ghar jaana hai.|Raazi|2018|leave sad
-Sunai de raha hai, behra nahi hoon main.|Animal|2023|angry family
-Mereko sab aata hai, main expert hoon.|Chup Chup Ke|2006|boast fail
-Beta, tumse na ho payega.|Gangs of Wasseypur|2012|fail promise
-Don't underestimate the power of a common man.|Chennai Express|2013|boast crowd
-Jal lijiye, aap thak gaye honge.|Vivah|2006|calm love wait
-Tussi jaa rahe ho? Tussi na jao.|Kuch Kuch Hota Hai|1998|leave love sad
-Saala yeh dukh kaahe khatam nahi hota?|Masaan|2015|sad fail wait
-Tension lene ka nahi, sirf dene ka.|Munna Bhai M.B.B.S.|2003|calm angry
-Parampara. Pratishtha. Anushasan.|Mohabbatein|2000|family promise boast
-Meri shaktiyon ka galat istemaal kiya gaya, maa.|Krrish|2006|family sad fail
-Keh diya na, bas, keh diya.|Kabhi Khushi Kabhie Gham|2001|angry family
-Yeh police station hai, tumhare baap ka ghar nahin.|Zanjeer|1973|angry leave crowd
-Kutte, kameene, main tera khoon pee jaaunga!|Yaadon Ki Baaraat|1973|angry sad
-Aapke paon dekhe, bahut haseen hain.|Pakeezah|1972|love praise
-Aata majhi satakli!|Singham|2011|angry fail
-How's the josh?|Uri: The Surgical Strike|2019|party crowd boast
-Sattar minute hain tumhare paas.|Chak De! India|2007|wait promise crowd
-Mumbai ka king kaun?|Satya|1998|boast crowd party
-Mera toh itna life kharab ho gaya.|Queen|2013|sad fail love
-Main udna chahta hoon, daudna chahta hoon, girna bhi chahta hoon.|Yeh Jawaani Hai Deewani|2013|leave party promise`.split('\n').map(l=>{const [q,f,y,t]=l.split('|');return{q,f,y,t:t.split(' ')}});
+const D=`Kitne aadmi the?|Sholay|1975|QTR
+Mere paas maa hai.|Deewaar|1975|SXB|family
+Don ko pakadna mushkil hi nahin, namumkin hai.|Don|1978|SNX
+Mogambo khush hua.|Mr. India|1987|HSR
+Rishte mein toh hum tumhare baap lagte hain.|Shahenshah|1988|STR
+Tareekh pe tareekh, tareekh pe tareekh!|Damini|1993|TDW|wait
+Mere Karan Arjun aayenge.|Karan Arjun|1995|WBT|family
+Haar kar jeetne wale ko baazigar kehte hain.|Baazigar|1993|XSC
+Bade bade deshon mein aisi chhoti chhoti baatein hoti rehti hain.|Dilwale Dulhania Le Jayenge|1995|CXR
+Rahul... naam toh suna hi hoga.|Dil To Pagal Hai|1997|SLX
+Picture abhi baaki hai, mere dost.|Om Shanti Om|2007|WCS|party
+Thappad se darr nahi lagta sahab, pyaar se lagta hai.|Dabangg|2010|LDB
+Ek baar jo maine commitment kar di...|Wanted|2009|SXW|promise
+Pushpa, I hate tears.|Amar Prem|1972|CRN|sad
+Prem naam hai mera, Prem Chopra.|Bobby|1973|SLQ|love
+Hum jahan khade ho jaate hain, line wahin se shuru hoti hai.|Kaalia|1981|SRN
+Vijay Deenanath Chauhan, poora naam.|Agneepath|1990|STX
+Uska toh na, bad luck hi kharab hai.|Rangeela|1995|DRC
+Dosti ka ek usool hai, madam: no sorry, no thank you.|Maine Pyar Kiya|1989|XCN|love
+Tu mujhe nahin maar sakti, tu meri maa hai.|Mother India|1957|BNX|family
+I can talk English, I can walk English.|Namak Halaal|1982|SXR|party
+Main apni favourite hoon.|Jab We Met|2007|SXL|love
+Aal izz well!|3 Idiots|2009|CXW
+Koi dhandha chhota nahi hota.|Raees|2017|XCS|money
+Insaan ka emotion uska motion ke saath juda hua hai.|Piku|2015|CXD
+Pehle laat, phir baat, uske baad mulaqat.|Tiranga|1993|TRS
+Kaun kambakht bardaasht karne ko peeta hai?|Devdas|2002|DXB|party
+Yeh Baburao ka style hai!|Hera Pheri|2000|SXR|party
+21 din mein paisa double!|Phir Hera Pheri|2006|WSX|money
+Control, Uday, control!|Welcome|2007|CRT|angry
+Mujhe ghar jaana hai.|Raazi|2018|NBD
+Sunai de raha hai, behra nahi hoon main.|Animal|2023|TNR
+Mereko sab aata hai, main expert hoon.|Chup Chup Ke|2006|SXR
+Beta, tumse na ho payega.|Gangs of Wasseypur|2012|RCN|sad
+Don't underestimate the power of a common man.|Chennai Express|2013|STX
+Jal lijiye, aap thak gaye honge.|Vivah|2006|CLH|love
+Tussi jaa rahe ho? Tussi na jao.|Kuch Kuch Hota Hai|1998|BLD|leave
+Saala yeh dukh kaahe khatam nahi hota?|Masaan|2015|DTB
+Tension lene ka nahi, sirf dene ka.|Munna Bhai M.B.B.S.|2003|CSX
+Parampara. Pratishtha. Anushasan.|Mohabbatein|2000|NTX|family
+Meri shaktiyon ka galat istemaal kiya gaya, maa.|Krrish|2006|XDB|family
+Keh diya na, bas, keh diya.|Kabhi Khushi Kabhie Gham|2001|NTX|family
+Yeh police station hai, tumhare baap ka ghar nahin.|Zanjeer|1973|TNR
+Kutte, kameene, main tera khoon pee jaaunga!|Yaadon Ki Baaraat|1973|TRD
+Aata majhi satakli!|Singham|2011|TDN
+How's the josh?|Uri: The Surgical Strike|2019|QHS|party
+Sattar minute hain tumhare paas.|Chak De! India|2007|WTC
+Mumbai ka king kaun?|Satya|1998|SQH
+Mera toh itna life kharab ho gaya.|Queen|2013|DBX
+Itna sannata kyun hai, bhai?|Sholay|1975|QRD|wait
+Yeh haath mujhe de de, Thakur!|Sholay|1975|TBL
+Jo darr gaya, samjho mar gaya.|Sholay|1975|RTS
+Tera kya hoga, Kaalia?|Sholay|1975|QTR
+Bahut yaarana lagta hai.|Sholay|1975|QRL|love
+Basanti, in kutton ke saamne mat naachna!|Sholay|1975|NBT|party
+Main aaj bhi pheke hue paise nahin uthata.|Deewaar|1975|SNX|money
+Jao, pehle us aadmi ka sign leke aao.|Deewaar|1975|XNT
+Aaj khush toh bahut hoge tum.|Deewaar|1975|RBD|sad
+Don't angry me!|Rowdy Rathore|2012|TNR
+Zindagi badi honi chahiye, lambi nahin.|Anand|1971|CXS
+Utha le re baba, utha le!|Phir Hera Pheri|2006|DBR
+Zor zor se bolke sabko scheme bata de!|Phir Hera Pheri|2006|RTD|money
+Khopdi tod saale ka!|Phir Hera Pheri|2006|TRN
+Apne baap ko mat sikha!|Phir Hera Pheri|2006|RSN|family
+Bhagwan ka diya hua sab kuch hai.|Welcome|2007|SCX|money
+Seh lenge thoda.|Welcome|2007|CDX
+Abhi hum zinda hain!|Welcome|2007|SWX|party
+Chhoti bachchi ho kya?|Heropanti|2014|RQT
+Sabko aati nahi, meri jaati nahi.|Heropanti|2014|SXR
+Kuch kuch hota hai, Rahul. Tum nahi samjhoge.|Kuch Kuch Hota Hai|1998|LXD
+Ja, Simran, ja. Jee le apni zindagi.|Dilwale Dulhania Le Jayenge|1995|HCR|leave
+Palat... palat... palat...|Dilwale Dulhania Le Jayenge|1995|LWB
+Kaun hain yeh log? Kahan se aate hain yeh log?|Jolly LLB|2013|QRD
+Jaadu ki jhappi de daal.|Munna Bhai M.B.B.S.|2003|LCB
+Get well soon, mamu!|Lage Raho Munna Bhai|2006|RCH
+Jahanpanah, tussi great ho! Tohfa kabool karo.|3 Idiots|2009|HRB
+Kehna kya chahte ho?|3 Idiots|2009|QRN
+Kaabil bano, bachcha, kaabil.|3 Idiots|2009|CRS
+Ek chutki sindoor ki keemat tum kya jaano, Ramesh babu?|Om Shanti Om|2007|RDX|family
+Main dil mein aata hoon, samajh mein nahin.|Kick|2014|SLX|love
+Mujh par ek ehsaan karna, ki mujh par koi ehsaan na karna.|Bodyguard|2011|NSB
+Baap ka, dada ka, bhai ka, sabka badla lega re tera Faizal!|Gangs of Wasseypur 2|2012|TSW|family
+Hum cake khaane ke liye kahin bhi jaa sakte hain.|Dil Chahta Hai|2001|XSC|party
+Moochhein hon toh Natthulal jaisi hon, warna na hon.|Sharaabi|1984|HRC
+Yeh dhai kilo ka haath jab kisi pe padta hai na, toh aadmi uthta nahin, uth jaata hai.|Damini|1993|TSR
+Yeh mazdoor ka haath hai, Katya!|Ghatak|1996|STX
+Jinke apne ghar sheeshe ke hon, woh doosron par patthar nahin phenka karte.|Waqt|1965|RXT
+Yeh bachchon ke khelne ki cheez nahin.|Waqt|1965|NRT
+Aisa toh aadmi life mein do hi time bhaagta hai.|Amar Akbar Anthony|1977|NRX|leave
+Thoda khao, thoda phenko!|Jaane Bhi Do Yaaro|1983|CXH|party
+Beta Duryodhan, yeh kya ho raha hai?|Jaane Bhi Do Yaaro|1983|QRD
+Shaant, gadadhari Bheem, shaant!|Jaane Bhi Do Yaaro|1983|CRN
+Kaun hai yeh, jisne dobara mudke mujhe nahin dekha?|Kabhi Khushi Kabhie Gham|2001|QSL|love
+Tell me how it was!|Kabhi Khushi Kabhie Gham|2001|QSR
+Wrong number!|PK|2014|NXR
+O Stree, kal aana.|Stree|2018|WNB
+Yeh dil maange more!|Shershaah|2021|HWS|love
+Bete ko haath lagane se pehle, baap se baat kar.|Jawan|2023|TSN|family
+Kursi ki peti baandh lo, mausam bigadne wala hai.|Pathaan|2023|TWS|wait
+Restart!|12th Fail|2023|WCX
+Teen guna lagaan dena padega!|Lagaan|2001|TNR|money
+Pachaas tola, pachaas tola!|Vaastav|1999|SHX|money
+Dua mein yaad rakhna.|Once Upon a Time in Mumbaai|2010|CNL|leave
+Entertainment, entertainment, entertainment!|The Dirty Picture|2011|XSH|party
+Samajhta nahin hai, yaar!|Raja Babu|1994|DRX
+Main ek chhota sa, nanha sa, pyaara sa bachcha hoon.|ChaalBaaz|1989|BXL|family
+Mard ko dard nahin hota.|Mard|1985|SXC
+Main hoon na.|Main Hoon Na|2004|CSL|love
+Tell me something I don't know!|Simmba|2018|RSQ
+Apna time aayega.|Gully Boy|2019|WCX
+Hum thode bewafa kya hue, aap toh badchalan ho gaye.|Tanu Weds Manu Returns|2015|XRL|love
+Mhaari chhoriyaan chhoron se kam hain ke?|Dangal|2016|SQT|family
+Swagat nahi karoge hamara?|Dabangg|2010|SQL|party
+Our business is our business, none of your business!|Race 3|2018|NXT|money
+Agar maa ka doodh piya hai, toh saamne aa!|Laawaris|1981|TSR
+Har team mein bas ek hi gunda ho sakta hai, aur is team ka gunda main hoon.|Chak De! India|2007|STX
+Nalayak, adharmi, durachari, bhrashtachari, bol sorry!|Jaane Bhi Do Yaaro|1983|TRD`.split('\n').map(l=>{const[q,f,y,r,m]=l.split('|');return{q,f,y,r,m}});
 
 const ACT=['Say it in slow motion.','Say it as a crying mother in court.','Say it as a cricket commentator.','Whisper it like a secret agent.','Say it as the voice of a GPS.','Say it as a villain with a cold.','Say it while you walk away from an explosion.','Say it as a news anchor with breaking news.','Say it as a principal at school assembly.','Say it in the rain, to your lost twin.','Say it as a wedding DJ.','Say it as a customer care recording.'];
 const BOTS=['Pinky','Bunty','Sweety','Chintu'];
@@ -219,7 +306,7 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const any=a=>a[Math.random()*a.length|0];
 const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[b[i],b[j]]=[b[j],b[i]]}return b};
-const fit=(s,d)=>s.t.reduce((a,t,i)=>a+(D[d].t.includes(t)?3-i*.5:0),0);
+const fit=(s,d)=>{const r=D[d].r,i=[...r].findIndex(x=>s.y.includes(x)),off=s.n.includes(r[0]);return i<0?(off?0:1):3-i*.5-(off?1.5:0)};
 const best=(list,s,noise)=>list.map(d=>[fit(s,d)+Math.random()*noise,d]).sort((a,b)=>b[0]-a[0])[0][1];
 
 
@@ -231,49 +318,57 @@ const rid=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>b.toString
 
 /* R is the room. One phone, the host, changes it and sends it to all phones. L is only this phone. */
 let R=null;
-const L={me:rid(),name:'',code:'',screen:'home',read:0,sent:'',mute:false,show:'sits',...JSON.parse((self.origin!=='null'&&navigator.cookieEnabled?sessionStorage.getItem('scene'):null)||'{}')};
-const keep=()=>{if(self.origin!=='null'&&navigator.cookieEnabled)sessionStorage.setItem('scene',JSON.stringify({me:L.me,name:L.name,code:L.code,read:L.read,mute:L.mute,R:R&&R.host===L.me?R:null}))};
+const L={me:rid(),name:'',code:'',screen:'home',read:0,sent:'',mute:false,show:'sits',...JSON.parse((self.origin!=='null'&&navigator.cookieEnabled?sessionStorage.getItem('scene3'):null)||'{}')};
+const keep=()=>{if(self.origin!=='null'&&navigator.cookieEnabled)sessionStorage.setItem('scene3',JSON.stringify({me:L.me,name:L.name,code:L.code,read:L.read,mute:L.mute,R:R&&R.host===L.me?R:null}))};
 const host=()=>R&&R.host===L.me;
 const mine=()=>R&&R.P.find(p=>p.id===L.me);
 const byId=id=>R.P.find(p=>p.id===id);
-const sit=()=>typeof R.s==='number'?S[R.s]:{q:R.s,t:[]};
+const sit=()=>typeof R.s==='number'?S[R.s]:{q:R.s,y:'',n:''};
 
 /* rules: only the host runs these */
-/* The cards. One game uses each line one time: R.deck is not dealt yet, R.burnt is used and never comes back.
-   The memory of the room (R.seen, R.last, R.heat, R.sits) stays for the next game and ends with the room. */
-const memory=()=>{R.seen??=[];R.last??={};R.heat??={};R.clock??=0;R.burnt??=[]};
+/* The cards. One game takes a deck from the box: the same number of lines for each friend, the oldest lines first.
+   R.deck is not dealt yet. R.burnt is used and never comes back in this game. The game ends when the deck and the hands are empty.
+   The memory of the room (R.seen, R.last, R.heat, R.when, R.sits) stays for the next game and ends with the room. */
+const LONG=12;
+const memory=()=>{R.seen??=[];R.last??={};R.heat??={};R.clock??=0;R.burnt??=[];R.when??={}};
+const clicks=d=>fit(sit(),d)>2;
 const sceneNo=q=>typeof q==='number'?q:S.length+R.extra.indexOf(q);
-const saw=(q,d)=>R.seen.includes(sceneNo(q)*52+d);
+const saw=(q,d)=>R.seen.includes(sceneNo(q)*1000+d);
 const known=d=>saw(R.s,d);
 const pick=(from,weight)=>{const w=from.map(weight);let x=Math.random()*w.reduce((a,b)=>a+b,0);const i=w.findIndex(v=>(x-=v)<0);return from[i<0?from.length-1:i]};
-const rested=d=>Math.min(30,Math.max(1,R.clock-(R.last[d]??-30)));
+/* lines that are still in the box: the ones that nobody saw come first, then the oldest */
+const box=()=>{const out=new Set([...R.deck,...R.burnt,...R.P.flatMap(p=>p.hand),...R.plays.map(x=>x.d)]);return shuffle(D.keys()).filter(d=>!out.has(d)).sort((a,b)=>(R.last[a]??0)-(R.last[b]??0))};
+/* a new card must click with the scene. It must be new with this scene, and a different kind of reply is better. */
 const drawCard=p=>{
- const fresh=R.deck.filter(d=>!known(d)),from=fresh.length?fresh:R.deck,fits=p.hand.some(d=>fit(sit(),d)>0&&!known(d))?[]:from.filter(d=>fit(sit(),d)>0);
- const d=pick(fits.length?fits:from,rested);R.deck.splice(R.deck.indexOf(d),1);p.hand.unshift(d)};
+ const some=(a,t)=>{const b=a.filter(t);return b.length?b:a},from=some(some(some(R.deck,d=>fit(sit(),d)>0),clicks),d=>!known(d));
+ const d=pick(from,d=>fit(sit(),d)*(p.hand.some(h=>D[h].r[0]===D[d].r[0])?.3:1));R.deck.splice(R.deck.indexOf(d),1);p.hand.unshift(d)};
 const put=(p,d)=>{p.hand=p.hand.filter(x=>x!==d);R.plays.push({id:p.id,d,v:0})};
 const active=()=>R.P.filter(p=>!p.away);
 /* everybody gets the same number of cards. When the deck is too small for all, nobody draws. */
 const dealAll=()=>{for(let k=0;k<5;k++){const need=shuffle(active().filter(p=>p.hand.length<5));if(!need.length||R.deck.length<need.length)return;need.forEach(drawCard)}};
-/* a late friend gets as many cards as the others hold */
-const dealLate=p=>{const n=Math.min(5,...active().filter(x=>x!==p).map(x=>x.hand.length));while(p.hand.length<n&&R.deck.length)drawCard(p)};
+/* a late friend gets as many cards as the others, from the box */
+const dealLate=p=>{const o=active().filter(x=>x!==p),n=Math.max(...o.map(x=>x.hand.length));R.deck.push(...box().slice(0,n+Math.floor(R.deck.length/o.length)));while(p.hand.length<n&&R.deck.length)drawCard(p)};
+/* a friend who leaves takes his part of the deck with him, so the others still finish all cards */
+const goes=p=>{const a=active();if(a.includes(p))R.deck=shuffle(R.deck).slice(Math.floor(R.deck.length/a.length));R.P=R.P.filter(x=>x!==p)};
 const cardsLeft=()=>{const a=active();return a.filter(p=>p.hand.length).length>1||(a.length>1&&R.deck.length>=a.length)};
-/* scenes that split the votes have a better chance to come early in the next bag */
-const fillBag=()=>{const w=shuffle([...S.keys(),...(R.clock>20?R.extra:[])]).filter(q=>q!==R.s),order=[];while(w.length){const q=pick(w,x=>.3+(R.heat[sceneNo(x)]??.5));order.push(q);w.splice(w.indexOf(q),1)}R.sits=[...order.reverse(),...R.sits]};
-/* the next scene is the first one in the bag that makes no old joke with the cards in the hands */
-const nextScene=()=>{if(!R.sits.length)fillBag();const held=R.P.flatMap(p=>p.hand),old=R.sits.map(q=>held.filter(d=>saw(q,d)).length);return R.sits.splice(old.lastIndexOf(Math.min(...old)),1)[0]};
-const newGame=()=>{memory();R.deck=shuffle(D.keys());R.burnt=[];R.plays=[];R.round=0;R.P.forEach(p=>{p.hits=0;p.hand=[];p.swap=false});newRound()};
+/* the bag of scenes. Scenes that split the votes come earlier, and a scene waits at least 20 rounds before it returns. */
+const fillBag=()=>{const w=shuffle([...S.keys(),...(R.clock>20?R.extra:[])]).filter(q=>!R.sits.includes(q)&&R.clock-(R.when[sceneNo(q)]??-20)>=20),order=[];while(w.length){const q=pick(w,x=>.3+(R.heat[sceneNo(x)]??.5));order.push(q);w.splice(w.indexOf(q),1)}R.sits=[...order.reverse(),...R.sits]};
+/* the hands choose the next scene. A card that does not work costs most, then an old joke, then a card that only works. */
+const cost=q=>typeof q==='number'?R.P.reduce((a,p)=>a+p.hand.reduce((b,d)=>b+(fit(S[q],d)>0?0:9)+(saw(q,d)?5:0)+(fit(S[q],d)>2?0:1),0)**1.5,0):-1;
+const nextScene=()=>{if(R.sits.length<15)fillBag();const c=R.sits.map(cost),q=R.sits.splice(c.lastIndexOf(Math.min(...c)),1)[0];R.when[sceneNo(q)]=R.clock;return q};
+const newGame=()=>{memory();R.deck=[];R.burnt=[];R.plays=[];R.round=0;R.P.forEach(p=>{p.hits=0;p.hand=[];p.swap=false});const n=active().length;R.deck=box().slice(0,n*Math.min(LONG,Math.floor(D.length/n)));newRound()};
 const newRound=()=>{
  memory();R.burnt.push(...R.plays.map(x=>x.d));R.plays=[];R.votes={};R.win=[];
  if(!cardsLeft()){R.phase='end';return}
  R.s=nextScene();R.round++;R.clock++;R.phase='pick';dealAll();
  R.total=R.round-1+Math.max(...active().map(p=>p.hand.length))+Math.floor(R.deck.length/active().length);
- R.P.filter(p=>p.bot&&p.hand.length).forEach(p=>put(p,best(p.hand,sit(),4)));
+ R.P.filter(p=>p.bot&&p.hand.length).forEach(p=>put(p,best(p.hand,sit(),1.5)));
 };
 const split=()=>{const n=Object.values(R.votes).length,most=Math.log2(Math.min(n,R.plays.length));return most>0?R.plays.reduce((a,x)=>a-(x.v?x.v/n*Math.log2(x.v/n):0),0)/most:.5};
 const waiting=()=>R.P.filter(p=>!p.bot&&!p.away&&(R.phase==='pick'?p.hand.length&&!R.plays.some(x=>x.id===p.id):R.votes[p.id]===undefined&&R.plays.some(x=>x.id!==p.id)));
 const check=force=>{
  if(R.phase==='pick'&&R.plays.length&&(force||!waiting().length)){
-  R.plays=shuffle(R.plays);const m=moods(R.plays.map(x=>x.d));R.plays.forEach((x,i)=>{x.m=m[i]});memory();R.plays.forEach(x=>{R.last[x.d]=R.clock;if(!known(x.d))R.seen.push(sceneNo(R.s)*52+x.d)});R.phase='show';
+  R.plays=shuffle(R.plays);const m=moods(R.plays.map(x=>x.d));R.plays.forEach((x,i)=>{x.m=m[i]});memory();R.plays.forEach(x=>{R.last[x.d]=R.clock;if(!known(x.d))R.seen.push(sceneNo(R.s)*1000+x.d)});R.phase='show';
   R.P.filter(p=>p.bot).forEach(p=>{R.votes[p.id]=any(R.plays.map((x,i)=>i).filter(i=>R.plays[i].id!==p.id))});
  }
  if(R.phase==='show'&&(force===2||!waiting().length)){
@@ -286,12 +381,12 @@ const DO={
 join(m,p){if(p){p.n=m.n||p.n;p.away=false;return}if(R.P.length>9)return;const q={id:m.from,n:m.n||ROLE.find(r=>!R.P.some(x=>x.n===r)),hits:0,hand:[],swap:false,away:false,bot:false};R.P.push(q);if(R.phase!=='lobby'&&R.phase!=='end')dealLate(q)},
 play(m,p){if(p&&R.phase==='pick'&&m.r===R.round&&p.hand.includes(m.d)&&!R.plays.some(x=>x.id===p.id))put(p,m.d)},
 vote(m,p){if(p&&R.phase==='show'&&m.r===R.round&&R.plays[m.i]&&R.plays[m.i].id!==p.id)R.votes[p.id]=m.i},
-swap(m,p){if(p&&!p.swap&&R.phase==='pick'&&p.hand.length&&R.deck.length>=p.hand.length&&!R.plays.some(x=>x.id===p.id)){const n=p.hand.length;R.burnt.push(...p.hand);p.hand=[];for(let k=0;k<n;k++)drawCard(p);p.swap=true}},
+swap(m,p){const n=p?.hand.length,fresh=n?box().slice(0,n):[];if(n&&!p.swap&&R.phase==='pick'&&fresh.length===n&&!R.plays.some(x=>x.id===p.id)){R.burnt.push(...p.hand);p.hand.forEach(d=>{R.last[d]=R.clock});p.hand=[];R.deck.push(...fresh);for(let k=0;k<n;k++)drawCard(p);p.swap=true}},
 next(m){if(R.phase==='won'&&m.r===R.round&&Date.now()-R.at>1500)newRound()},
 again(){if(R.phase==='end')newGame()},
 skip(m){if(m.r===R.round&&m.ph===R.phase)check(R.phase==='show'?2:1)},
-add(m){const q=String(m.q).slice(0,140);if(!R.extra.includes(q)){R.extra.push(q);R.sits.splice(Math.max(0,R.sits.length-1),0,q)}},
-bye(m,p){if(p&&p.id!==R.host){R.deck.push(...p.hand);R.P=R.P.filter(x=>x!==p)}}
+add(m){const t=String(m.q).trim().slice(0,125),q=/[:?]$/.test(t)?t:t+(/[.!]$/.test(t)?'':'.')+' You say:';if(!R.extra.includes(q)){R.extra.push(q);R.sits.splice(Math.max(0,R.sits.length-1),0,q)}},
+bye(m,p){if(p&&p.id!==R.host)goes(p)}
 };
 const obey=m=>{
  seen[m.from]=Date.now();const p=byId(m.from),back=!!p?.away;if(back)p.away=false;
@@ -322,7 +417,7 @@ const link=(url,code)=>{
  w.onclose=()=>{l.up=false;tellNet();links=links.filter(x=>x!==l);if(L.code===code)setTimeout(()=>{if(L.code===code)links.push(link(url,code))},1500)};
  return l};
 const connect=async code=>{
- L.code=code;keep();const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode('scene-kya-hai/'+code)));topic='scene-kya-hai/2/'+Array.from(hash.slice(0,10),b=>b.toString(16).padStart(2,'0')).join('');
+ L.code=code;keep();const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode('scene-kya-hai/'+code)));topic='scene-kya-hai/3/'+Array.from(hash.slice(0,10),b=>b.toString(16).padStart(2,'0')).join('');
  const raw=await crypto.subtle.importKey('raw',enc.encode(code),'PBKDF2',false,['deriveKey']);key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:enc.encode('scene-kya-hai'),iterations:100000},raw,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
  links=RELAYS.map(u=>link(u,code));heardHost=Date.now();setTimeout(tellNet,4000)};
 const send=m=>{
@@ -364,8 +459,9 @@ let wait0=0;
 
 /* backdrops: the mood of the dialogue decides the picture */
 const TONE={angry:['#c81e34','#a81228','#ee5a36'],boast:['#5a22a3','#4a1889','#8248d6'],love:['#c92369','#a91454','#f0609a'],sad:['#1c4db3','#153f96','#4a82ee'],wait:['#0b7264','#085a4f','#18a493'],family:['#c2410c','#a03207','#f28a2a'],money:['#17713a','#0f5a2c','#e9b824'],party:['#33208a','#28176f','#6a4be0'],calm:['#086f93','#065a78','#27a6cd'],leave:['#7a1b4b','#61123a','#f0932b']};
+const LOOK={N:'leave',X:'calm',B:'sad',S:'boast',T:'angry',D:'sad',C:'calm',R:'angry',H:'party',W:'wait',Q:'wait',L:'love'};
 const SAME={crowd:'angry',praise:'boast',fail:'sad',promise:'wait'};
-const moods=ds=>{const used=[];return ds.map(d=>{const all=D[d].t.map(t=>SAME[t]||t),m=all.find(x=>!used.includes(x))||all[0];used.push(m);return m})};
+const moods=ds=>{const used=[];return ds.map(d=>{const all=[D[d].m,...[...D[d].r].map(r=>LOOK[r])].filter(Boolean).map(t=>SAME[t]||t),m=all.find(x=>!used.includes(x))||all[0];used.push(m);return m})};
 const ring=(n,f)=>Array.from({length:n},(_,i)=>f(i,i*2*Math.PI/n)).join('');
 const at=(x,y,s='')=>`style="transform-origin:${x}px ${y}px;${s}"`;
 const star=(x,y,n,R,r)=>ring(n*2,(i,a)=>{const q=i%2?r:R;return`${i?'L':'M'}${(x+q*Math.sin(a)).toFixed(1)} ${(y-q*Math.cos(a)).toFixed(1)}`})+'Z';
@@ -408,7 +504,7 @@ won(){const top=R.plays.filter(x=>R.win.includes(x.id)),one=top.length===1;
 end(){const r=[...R.P].sort((a,b)=>b.hits-a.hits),top=r.filter(p=>p.hits===r[0].hits),me=top.length===1&&top[0].id===L.me;return{dark:1,view:plain(`<div class="body"><div class="big" style="height:34%"><h1 tabindex="-1">${me?'You are':names(top)+(top.length>1?' are':' is')} the superhit!</h1></div>${rank(r)}</div>`,cue('again','Play again'))}}
 };
 /* the opening frame plays one joke after the other: the scene, a beat, then the dialogue */
-const JOKES=[[0,0],[13,36],[5,50],[23,24],[11,15],[4,5],[22,48]];
+const JOKES=[[25,0],[16,8],[36,30],[27,21],[32,17],[15,95],[22,10],[13,33]];
 let turnNo=0,lastJoke=0;
 const joke=()=>{
  const o=$('view').querySelector('.open');if(!o)return;
@@ -507,16 +603,16 @@ const sting=()=>{
 const row=(a,t,sub='',v='')=>`<button type="button" class="row" data-do="${a}"${v!==''?` data-v="${v}"`:''}><span>${t}${sub?`<small>${sub}</small>`:''}</span></button>`;
 const SHEET={
 start:()=>`${row('solo','Practise alone','With four bots')}${row('open','See all cards','','cards')}${row('mute',L.mute?'Turn the sound on':'Turn the sound off')}${navigator.standalone===false?'<div class="row"><span>Get the full screen<small>Tap Share, then Add to Home Screen</small></span></div>':''}`,
-menu(){const p=mine();return`${where()==='hand'&&!p.swap&&R.deck.length>=p.hand.length?row('swap','Change my dialogues','One time in each game. The old ones are burned.'):''}${R.round?row('open','Scores','','scores'):''}${R.net?row('open','Add a friend','They can join now','invite'):''}${row('open','Add a scene of your own','','add')}${row('open','See all cards','','cards')}${row('mute',L.mute?'Turn the sound on':'Turn the sound off')}${row('leave','Leave the game')}`},
+menu(){const p=mine();return`${where()==='hand'&&!p.swap&&box().length>=p.hand.length?row('swap','Change my dialogues','One time in each game. The old ones are burned.'):''}${R.round?row('open','Scores','','scores'):''}${R.net?row('open','Add a friend','They can join now','invite'):''}${row('open','Add a scene of your own','','add')}${row('open','See all cards','','cards')}${row('mute',L.mute?'Turn the sound on':'Turn the sound off')}${row('leave','Leave the game')}`},
 scores:()=>`<h2>${!R.total?'Scores':R.total>R.round?R.total-R.round===1?'One more scene':R.total-R.round+' more scenes':'The last scene'}</h2>${rank([...R.P].sort((a,b)=>b.hits-a.hits))}${R.phase==='won'?`<h2 style="margin-top:26px">Who said what</h2>${R.plays.map(x=>`<div class="row"><span>${D[x.d].q}<small>${esc(byId(x.id)?.n||'A friend')}, ${votes(x.v)}</small></span></div>`).join('')}`:''}`,
 invite:()=>`<h2>Join with ${R.code}</h2><div class="qr" style="margin:0 auto 14px">${qr()}</div><button type="button" class="solid" style="width:100%" data-do="share">Send the link</button>`,
-add:()=>`<h2>Your own scene</h2><p>Write an inside joke about somebody here. It comes soon.</p><form id="addF"><input type="text" id="addQ" name="situation" maxlength="140" aria-label="Your scene" placeholder="The host forgets..." autocomplete="off" enterkeyhint="done"><button type="submit">Add</button></form>`,
+add:()=>`<h2>Your own scene</h2><p>Write an inside joke about somebody here. It comes soon.</p><form id="addF"><input type="text" id="addQ" name="situation" maxlength="120" aria-label="Your scene" placeholder="The host forgets..." autocomplete="off" enterkeyhint="done"><button type="submit">Add</button></form>`,
 cards:()=>`<div class="tabs">${[['sits','Scenes'],['lines','Dialogues'],['sim','Length']].map(([v,t])=>`<button type="button" data-do="pile" data-v="${v}" aria-pressed="${L.show===v}">${t}</button>`).join('')}</div>${CARDS[L.show]()}`
 };
 const CARDS={
 sits:()=>S.map(s=>`<div class="row"><span>${esc(s.q)}</span></div>`).join(''),
 lines:()=>D.map(d=>`<div class="row"><span>${d.q}<small>${d.f}, ${d.y}</small></span></div>`).join(''),
-sim:()=>`<p>The game ends when the cards end. This is the length, with 70 seconds for each scene.</p>${[3,4,5,6,7,8,9,10].map(n=>{const k=Math.floor(D.length/n);return`<div class="row"><span>${n} friends</span><span>${k} scenes, ${Math.round(k*70/60)} min</span></div>`}).join('')}`
+sim:()=>`<p>One game takes up to 12 dialogues for each friend from a box of ${D.length}. The next game takes new ones. The game ends when these cards end.</p>${[3,4,5,6,7,8,9,10].map(n=>{const k=Math.min(LONG,Math.floor(D.length/n));return`<div class="row"><span>${n} friends</span><span>${k} scenes, ${Math.round(k*70/60)} min</span></div>`}).join('')}`
 };
 let shown='';
 const open=v=>{shown=v;$('sheet').innerHTML=SHEET[v]();if(!$('sheet').open)$('sheet').showModal()};
@@ -549,7 +645,7 @@ mute(){L.mute=!L.mute;keep();A.menu()},
 leave(){
  shut();const next=R.P.find(p=>p.id!==L.me&&!p.bot&&!p.away);
  if(R.net&&!host())send({k:'bye'});
- if(R.net&&host()&&next){R.deck.push(...(mine()?.hand||[]));R.P=R.P.filter(p=>p.id!==L.me);R.host=next.id;R.epoch++;cast()}
+ if(R.net&&host()&&next){if(mine())goes(mine());R.host=next.id;R.epoch++;cast()}
  const wait=out;wait.then(()=>setTimeout(A.home,120))}
 };
 const TAP={scene:'heard',won:'next'};
@@ -566,7 +662,7 @@ document.addEventListener('submit',e=>{
  e.preventDefault();
  if(e.target.id==='codeF'){const c=$('codeI').value.toUpperCase().replace(/[^A-Z]/g,'');if(c.length===4){L.code=c;L.screen='name';render();$('nameI').focus()}else $('codeI').focus()}
  if(e.target.id==='nameF')A.named($('nameI').value.trim());
- if(e.target.id==='addF'){const q=$('addQ').value.trim();if(q)ask({k:'add',q},x=>x.extra.includes(q));shut()}
+ if(e.target.id==='addF'){const q=$('addQ').value.trim();if(q)ask({k:'add',q},x=>x.extra.some(e=>e.startsWith(q.slice(0,120))));shut()}
 });
 document.addEventListener('keydown',e=>{
  if($('sheet').open||e.target.matches('input'))return;
