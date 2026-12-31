@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scene Kya Hai</title>
+<meta name="theme-color" content="#32061a">
+<meta name="description" content="A Bollywood party game. Answer a silly situation with a famous film dialogue, then vote for the funniest answer.">
+<link rel="canonical" href="https://ansh997.github.io/scene-kya-hai/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Scene Kya Hai?">
+<meta property="og:description" content="Answer a silly situation with a famous film dialogue, then vote for the funniest answer.">
+<meta property="og:url" content="https://ansh997.github.io/scene-kya-hai/">
+<meta property="og:image" content="https://ansh997.github.io/scene-kya-hai/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Shrikhand&display=swap">
+<style>
+:root{--red:#c8143f;--deep:#a80d33;--ink:#32061a;--sun:#ffc526;--teal:#0a7f80;--paper:#fff0bd;--white:#fffaf0}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color-scheme:light;color:var(--white);font:17px/1.5 Mukta,"Noto Sans",system-ui,sans-serif;overflow-x:clip;background:var(--red) repeating-conic-gradient(from 0deg at 50% 210px,var(--red) 0 8deg,var(--deep) 8deg 16deg) no-repeat;min-height:100vh}
+h1,h2,h3{font-family:Shrikhand,"Mukta",serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,12vw,72px);color:var(--sun)}h2{font-size:clamp(30px,8vw,42px)}h3{font-size:22px}
+p{margin:0}h2:focus{outline:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--white);outline-offset:3px}
+.wrap{width:min(100%,620px);margin:auto;padding:18px 16px 40px;display:grid;gap:18px}
+.go,.alt{min-height:52px;padding:10px 20px;border-radius:10px;font-weight:800;font-size:18px;width:100%}
+.go{background:var(--sun);color:var(--ink);border:0;box-shadow:0 5px 0 #b67a00}.go:active{transform:translateY(4px);box-shadow:0 1px 0 #b67a00}
+.go:disabled{background:#e2a7a9;box-shadow:0 5px 0 #8b3a4c;cursor:default}
+.alt{background:none;border:2px solid var(--white)}
+.sheet{background:var(--white);color:var(--ink);border-radius:14px;padding:18px 16px;display:grid;gap:14px}.sheet :focus-visible{outline-color:var(--teal)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+nav{background:var(--ink);display:flex;justify-content:center;gap:4px;padding:4px 8px}
+nav button{background:none;border:0;border-bottom:4px solid transparent;min-height:46px;padding:4px 18px;font-weight:600}
+nav [aria-current=true]{border-color:var(--sun);color:var(--sun)}
+</style>
+<nav aria-label="Views">
+<button data-do="tab" data-v="play">Play</button><button data-do="tab" data-v="sim">Simulate</button><button data-do="tab" data-v="cards">Cards</button>
+</nav>
+
+<style>
+.clap{background:var(--ink);border-radius:4px 4px 12px 12px;position:relative;margin-top:46px;padding:36px 16px 16px;display:grid;gap:12px;color:var(--white)}
+.clap::before,.clap::after{content:"";position:absolute;left:0;right:0;height:24px;background:repeating-linear-gradient(-60deg,#fffaf0 0 24px,#19020c 24px 48px);border-radius:4px}
+.clap::after{top:0}.clap::before{top:-25px;transform-origin:0 100%;transform:rotate(-5deg);animation:clap .5s cubic-bezier(.3,0,.4,1)}
+@keyframes clap{0%{transform:rotate(-9deg)}55%{transform:rotate(0)}100%{transform:rotate(-5deg)}}
+.clap p{font-weight:800;font-size:clamp(21px,5.8vw,27px);line-height:1.25;text-wrap:pretty}
+.clap dl{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0;border-top:1px solid #8a5468;padding-top:8px;font-size:15px}
+.clap dl div{display:flex;gap:6px}.clap dt{color:#e9b9c6}.clap dd{margin:0;font-weight:600}
+.tk{display:grid;grid-template-columns:minmax(0,1fr) 52px;width:100%;padding:0;border:0;border-radius:6px;background:var(--paper);color:var(--ink);text-align:start;-webkit-mask:radial-gradient(circle 8px at calc(100% - 52px) 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 8px at calc(100% - 52px) 100%,#0000 97%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 8px at calc(100% - 52px) 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 8px at calc(100% - 52px) 100%,#0000 97%,#000) bottom/100% 51% no-repeat;transition:transform .15s}
+.tk span{padding:12px 10px 12px 16px;display:grid;gap:3px;align-content:center;font-size:15px;line-height:1.3}
+.tk b{font:400 20px/1.2 Shrikhand,Mukta,serif}
+.tk i{font:800 16px/1 Mukta,sans-serif;writing-mode:vertical-rl;display:grid;place-items:center;border-inline-start:0;border-left:2px dashed #b98a3a;color:#7a1230}
+.tk[aria-pressed=true]{background:var(--sun);transform:translateX(8px)}.tk[aria-pressed=true] i{background:var(--teal);color:#fff;border-color:var(--sun)}
+.hero{padding-bottom:0;gap:14px}.hero>p{font-size:18px}
+#cast{display:block;width:100%;margin-top:-4px}
+.link{background:none;border:0;text-decoration:underline;text-underline-offset:4px;min-height:44px;justify-self:start;font-weight:600;padding:0}
+.seg{border:0;padding:0;margin:0;display:grid;gap:8px}.seg legend{font-weight:800;padding:0;margin-bottom:6px}
+.seg>div{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.seg button{min-height:48px;border-radius:8px;border:2px solid var(--ink);background:none;font-weight:600;line-height:1.2;padding:6px}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--sun)}
+.nm{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;margin-bottom:8px}.nm svg{width:44px;border-radius:50%}
+input[type=text]{width:100%;min-height:46px;border:2px solid var(--ink);border-radius:8px;padding:6px 12px;background:#fff;color:var(--ink)}
+.x{min-height:44px;border:0;background:none;font-size:24px;line-height:1}
+</style>
+<div id="play">
+<section id="home">
+<div class="wrap hero">
+<h1>Scene Kya Hai?</h1>
+<p>Answer a silly situation with a famous film dialogue. Everybody votes, and no answer is wrong.</p>
+<div id="match"></div>
+<button class="link" data-do="match">Show another match</button>
+<svg id="cast" viewBox="0 0 360 96" aria-hidden="true"></svg>
+</div>
+<div style="background:var(--white)"><div class="wrap" style="color:var(--ink);padding-block:22px">
+<fieldset class="seg"><legend>How do you play?</legend><div><button data-do="mode" data-v="bots">With four bots</button><button data-do="mode" data-v="party">Pass the phone</button></div></fieldset>
+<div id="names"></div>
+<fieldset class="seg"><legend>Hits to win</legend><div><button data-do="goal" data-v="3">3</button><button data-do="goal" data-v="5">5</button><button data-do="goal" data-v="7">7</button></div></fieldset>
+<button class="go" data-do="start">Start the game</button>
+</div></div>
+</section>
+
+<style>
+.score{display:flex;flex-wrap:wrap;gap:6px}
+.score div{display:flex;align-items:center;gap:6px;background:var(--ink);border-radius:22px;padding:3px 12px 3px 3px;font-size:15px;font-weight:600;max-width:100%}
+.score svg{width:32px;border-radius:50%;flex:none}.score span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:88px}.score b{color:var(--sun);font-size:17px}
+.big{justify-items:center;text-align:center}.big svg{width:min(56vw,220px);border-radius:50%;border:6px solid var(--sun)}
+.act{background:var(--teal);border-radius:12px;padding:16px;display:grid;gap:4px}.act b{font:400 24px/1.2 Shrikhand,Mukta,serif}
+.hand{display:grid;gap:10px}
+.rest{display:grid;gap:8px;list-style:none;margin:0;padding:0}.rest li{border-top:1px solid #ef8ba4;padding-top:8px}.rest b{display:block}
+.rank{display:grid;gap:12px}.rank>div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;align-items:center}.rank svg{width:44px;border-radius:50%;grid-row:span 2}
+.rank p{display:flex;justify-content:space-between;gap:10px;font-weight:600}.bar{height:14px;background:#0002;border-radius:3px}.bar i{display:block;height:100%;background:var(--sun);border-radius:3px;min-width:3px}
+.faces{display:flex;justify-content:center;align-items:center;gap:8px;width:100%}.big .faces svg{width:auto;flex:0 1 200px}
+.cnt{display:grid;grid-template-columns:56px 1fr 56px;align-items:center;text-align:center;font-weight:800;margin-top:6px}.cnt button{min-height:48px;border-radius:8px;border:2px solid var(--white);background:none;font-size:26px;line-height:1}.cnt button:last-child{background:var(--sun);color:var(--ink);border-color:var(--sun)}.cnt button:disabled{opacity:.45}
+.own{opacity:.75}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+</style>
+<section id="game" class="wrap" hidden></section>
+</div>
+
+<style>
+.wide{width:min(100%,980px)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.kpi b{display:block;font:400 44px/1 Shrikhand,Mukta,serif;color:var(--red)}
+.br b{white-space:nowrap;flex:none}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px}
+.two>div{display:grid;gap:10px;align-content:start}
+.br p{display:flex;justify-content:space-between;gap:12px;line-height:1.3;margin-bottom:4px}.sheet .bar i{background:var(--red)}.br.weak .bar i{background:var(--teal)}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.ctl label{font-weight:600;display:grid;gap:6px}
+input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+.ls{list-style:none;margin:0;padding:0}.ls li{padding:9px 0;border-top:1px solid #32061a33;line-height:1.35;display:flex;justify-content:space-between;gap:10px;align-items:center}.ls small{font-size:14px;color:#6b3145;display:block}
+.add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.add .go{width:auto}
+</style>
+<section id="sim" class="wrap wide" hidden>
+<h2>Simulate the game</h2>
+<p>Bots play 400 games at once. All votes are random, because no answer is right. The result shows the game length.</p>
+<div class="sheet">
+<div class="ctl"><label for="simP"><span>Players: <output id="simPo"></output></span><input type="range" id="simP" min="3" max="10"></label><label for="simG"><span>Hits to win: <output id="simGo"></output></span><input type="range" id="simG" min="3" max="7"></label></div>
+<div class="kpi" id="kpi"></div>
+</div>
+<div class="sheet two" id="simOut"></div>
+<p>The time uses 12 seconds for each player, plus 45 seconds for the votes and the acting.</p>
+<button class="alt" data-do="rerun">Run 400 new games</button>
+</section>
+
+<section id="cards" class="wrap wide" hidden>
+<h2>All cards</h2>
+<div class="sheet"><h3>Add your own situation</h3><p>Inside jokes about your guests work best. The next game uses your cards early.</p>
+<form class="add" id="addF"><input type="text" id="addQ" maxlength="140" aria-label="Your situation" placeholder="The host forgets his own Wi-Fi password." autocomplete="off"><button class="go">Add</button></form>
+<ul class="ls" id="mine"></ul></div>
+<div class="sheet two"><div><h3>13 common situations</h3><ul class="ls" id="c1"></ul></div><div><h3>12 uncommon situations</h3><ul class="ls" id="c2"></ul></div></div>
+<div class="sheet"><h3>52 dialogues from 52 films</h3><ul class="ls" id="c3" style="columns:280px;column-gap:28px"></ul></div>
+</section>
+
+<script>
+{
+const S=[
+['The restaurant bill arrives, and half the table is in the washroom.','crowd money angry'],
+['Your manager sends "quick call?" at 6:55 pm on Friday.','wait leave angry sad'],
+['Mummy finds the electricity bill after your all-night AC.','family money sad fail'],
+['The cab driver asks, "Where do you go?" Then he cancels.','leave angry fail sad'],
+['A friend says "five minutes away" from his shower.','wait promise angry'],
+['Your crush answers your long message with a thumbs up.','love sad fail'],
+['A wedding aunty asks when your turn is.','wait love family calm'],
+['You join the gym on 1 January.','promise fail boast'],
+['The last samosa goes to the person who is "on a diet".','angry promise sad'],
+['Your code works on the first try.','boast praise calm'],
+['The Goa trip gets cancelled for the ninth time.','fail sad promise wait'],
+['You park the car in one attempt, and the whole society watches.','boast crowd praise'],
+['You enter the party in a new jacket, and nobody looks up.','boast party sad love'],
+['An alien lands on your terrace and asks for chai.','calm praise crowd love'],
+['Your dog gets more followers than you.','sad boast family'],
+['You are at the wrong wedding, and this is your second plate.','party leave crowd calm'],
+['A ghost complains that your flat is too noisy.','angry leave party calm'],
+['The wedding drone falls into the paneer.','fail party sad calm'],
+['The DJ plays your school prayer at 1 am.','party family angry sad'],
+['Your smart speaker reads your salary to all guests.','money sad crowd fail'],
+['You beat a six-year-old at Ludo, and you do a victory dance.','boast praise party family'],
+['You win a lifetime supply of karela.','boast sad money praise'],
+['The lift stops. Inside are you, your boss, your ex and one biryani.','love wait crowd calm'],
+['A thief looks at your room and leaves you 100 rupees.','money sad praise fail'],
+['At 11:59 pm, the DJ\'s laptop starts a system update.','wait party angry fail']
+].map(([q,t],i)=>({q,t:t.split(' '),k:i<13?'Common':'Uncommon'}));
+
+const D=`Kitne aadmi the?|Sholay|1975|crowd money angry
+Mere paas maa hai.|Deewaar|1975|family boast money
+Don ko pakadna mushkil hi nahin, namumkin hai.|Don|1978|boast leave
+Mogambo khush hua.|Mr. India|1987|praise boast
+Rishte mein toh hum tumhare baap lagte hain.|Shahenshah|1988|boast angry family
+Tareekh pe tareekh, tareekh pe tareekh!|Damini|1993|wait angry promise
+Mere Karan Arjun aayenge.|Karan Arjun|1995|wait family promise
+Haar kar jeetne wale ko baazigar kehte hain.|Baazigar|1993|fail calm boast
+Bade bade deshon mein aisi chhoti chhoti baatein hoti rehti hain.|Dilwale Dulhania Le Jayenge|1995|calm fail
+Rahul... naam toh suna hi hoga.|Dil To Pagal Hai|1997|boast love
+Picture abhi baaki hai, mere dost.|Om Shanti Om|2007|wait party calm
+Thappad se darr nahi lagta sahab, pyaar se lagta hai.|Dabangg|2010|love sad
+Ek baar jo maine commitment kar di...|Wanted|2009|promise boast
+Pushpa, I hate tears.|Amar Prem|1972|sad calm love
+Prem naam hai mera, Prem Chopra.|Bobby|1973|boast love
+Hum jahan khade ho jaate hain, line wahin se shuru hoti hai.|Kaalia|1981|boast crowd
+Vijay Deenanath Chauhan, poora naam.|Agneepath|1990|boast angry
+Aap purush nahi, mahapurush hain.|Andaz Apna Apna|1994|praise money calm
+Uska toh na, bad luck hi kharab hai.|Rangeela|1995|fail sad
+Dosti ka ek usool hai, madam: no sorry, no thank you.|Maine Pyar Kiya|1989|calm promise money
+Tu mujhe nahin maar sakti, tu meri maa hai.|Mother India|1957|family sad fail
+I can talk English, I can walk English.|Namak Halaal|1982|boast party fail
+Main apni favourite hoon.|Jab We Met|2007|boast love
+Aal izz well!|3 Idiots|2009|calm fail
+Koi dhandha chhota nahi hota.|Raees|2017|money boast calm
+Insaan ka emotion uska motion ke saath juda hua hai.|Piku|2015|sad family fail
+Pehle laat, phir baat, uske baad mulaqat.|Tiranga|1993|angry crowd
+Kaun kambakht bardaasht karne ko peeta hai?|Devdas|2002|party sad love
+Yeh Baburao ka style hai!|Hera Pheri|2000|boast party
+21 din mein paisa double!|Phir Hera Pheri|2006|money promise
+Control, Uday, control!|Welcome|2007|angry calm
+Mujhe ghar jaana hai.|Raazi|2018|leave sad
+Sunai de raha hai, behra nahi hoon main.|Animal|2023|angry family
+Mereko sab aata hai, main expert hoon.|Chup Chup Ke|2006|boast fail
+Beta, tumse na ho payega.|Gangs of Wasseypur|2012|fail promise
+Don't underestimate the power of a common man.|Chennai Express|2013|boast crowd
+Jal lijiye, aap thak gaye honge.|Vivah|2006|calm love wait
+Tussi jaa rahe ho? Tussi na jao.|Kuch Kuch Hota Hai|1998|leave love sad
+Saala yeh dukh kaahe khatam nahi hota?|Masaan|2015|sad fail wait
+Tension lene ka nahi, sirf dene ka.|Munna Bhai M.B.B.S.|2003|calm angry
+Parampara. Pratishtha. Anushasan.|Mohabbatein|2000|family promise boast
+Meri shaktiyon ka galat istemaal kiya gaya, maa.|Krrish|2006|family sad fail
+Keh diya na, bas, keh diya.|Kabhi Khushi Kabhie Gham|2001|angry family
+Yeh police station hai, tumhare baap ka ghar nahin.|Zanjeer|1973|angry leave crowd
+Kutte, kameene, main tera khoon pee jaaunga!|Yaadon Ki Baaraat|1973|angry sad
+Aapke paon dekhe, bahut haseen hain.|Pakeezah|1972|love praise
+Aata majhi satakli!|Singham|2011|angry fail
+How's the josh?|Uri: The Surgical Strike|2019|party crowd boast
+Sattar minute hain tumhare paas.|Chak De! India|2007|wait promise crowd
+Mumbai ka king kaun?|Satya|1998|boast crowd party
+Mera toh itna life kharab ho gaya.|Queen|2013|sad fail love
+Main udna chahta hoon, daudna chahta hoon, girna bhi chahta hoon.|Yeh Jawaani Hai Deewani|2013|leave party promise`.split('\n').map(l=>{const [q,f,y,t]=l.split('|');return{q,f,y,t:t.split(' ')}});
+
+const ACT=['Say it in slow motion.','Say it as a crying mother in court.','Say it as a cricket commentator.','Whisper it like a secret agent.','Say it as the voice of a GPS.','Say it as a villain with a cold.','Say it while you walk away from an explosion.','Say it as a news anchor with breaking news.','Say it as a principal at school assembly.','Say it in the rain, to your lost twin.','Say it as a wedding DJ.','Say it as a customer care recording.'];
+const MATCH=[[13,36],[0,0],[22,48],[5,50],[17,18],[4,5],[11,15],[23,24],[9,22],[15,9]];
+const BOTS=['Pinky','Bunty','Sweety','Chintu'];
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const any=a=>a[Math.random()*a.length|0];
+const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[b[i],b[j]]=[b[j],b[i]]}return b};
+const fit=(s,d)=>s.t.reduce((a,t,i)=>a+(D[d].t.includes(t)?3-i*.5:0),0);
+const best=(list,s,noise)=>list.map(d=>[fit(s,d)+Math.random()*noise,d]).sort((a,b)=>b[0]-a[0])[0][1];
+
+let G={view:'play',phase:'home',mode:'bots',goal:5,names:['','','',''],extra:[],m:0,simP:6,simG:5,tally:{}};
+
+/* painted cast */
+const HAIR=[
+['','M22 35C18 14 33 6 47 9C62 7 63 24 58 35C56 27 50 22 41 23C32 22 26 27 22 35Z'],
+['M18 66C12 30 20 8 40 8S68 30 62 66Z','M23 36C25 20 37 17 41 17S55 21 57 36C52 28 46 25 38 21C33 25 27 28 23 36Z'],
+['','M24 32C22 18 32 12 42 13C54 13 60 21 56 34C54 28 49 26 33 24C28 26 26 27 24 32Z'],
+['M31 9a9 8 0 1 1 18 0a9 8 0 1 1-18 0Z','M23 38C20 17 30 13 40 13S60 17 57 38C53 27 46 22 40 22S27 27 23 38Z'],
+['','M12 25C24 19 56 19 68 25C58 31 22 31 12 25ZM25 23C25 6 33 5 40 9C47 5 55 6 55 23Z'],
+['M20 30a7 7 0 0 1 4-13a8 8 0 0 1 12-7a8 8 0 0 1 14 2a8 8 0 0 1 9 10a7 7 0 0 1 0 12Z','M23 33a6 6 0 0 1 8-9a7 7 0 0 1 12-2a7 7 0 0 1 14 9Z']];
+const EXTRA=[
+'<path d="M25 33h13v5q-6 6-12 0ZM42 33h13l-1 5q-6 6-12 0ZM37 34h6v2h-6Z" fill="#19020c"/><path d="M34 49q7 5 13-1" stroke="#7a1230" stroke-width="2.4" fill="none"/>',
+'<path d="M28 36q5-5 9 0q-5 3-9 0ZM43 36q5-5 9 0q-5 3-9 0Z" fill="#19020c"/><path d="M34 49q6-3 12 0q-6 6-12 0Z" fill="#d81e4a"/><circle cx="23" cy="48" r="4" fill="#ffc526"/><circle cx="57" cy="48" r="4" fill="#ffc526"/>',
+'<path d="M27 31l10 3M53 31l-10 3" stroke="#19020c" stroke-width="3"/><circle cx="33" cy="37" r="2.4"/><circle cx="47" cy="37" r="2.4"/><path d="M26 50C31 43 37 44 40 46C43 44 49 43 54 50C48 52 43 50 40 49C37 50 32 52 26 50Z" fill="#19020c"/>',
+'<g fill="none" stroke="#19020c" stroke-width="2.2"><circle cx="33" cy="37" r="6"/><circle cx="47" cy="37" r="6"/><path d="M39 37h2M35 50q5 3 10 0"/></g><circle cx="33" cy="37" r="1.8"/><circle cx="47" cy="37" r="1.8"/>',
+'<path d="M28 35h9M43 35h9" stroke="#19020c" stroke-width="3"/><circle cx="33" cy="39" r="2.2"/><circle cx="47" cy="39" r="2.2"/><path d="M33 48h14" stroke="#19020c" stroke-width="3.6"/>',
+'<circle cx="33" cy="36" r="4" fill="#fffaf0"/><circle cx="47" cy="36" r="4" fill="#fffaf0"/><circle cx="34" cy="37" r="2"/><circle cx="46" cy="37" r="2"/><path d="M31 46q9 12 18 0Z" fill="#fffaf0" stroke="#7a1230" stroke-width="1.6"/>'];
+const SKIN=['#c98a5b','#dba276','#a86a3f','#c08050','#b57848','#d1935f'],COAT=['#19020c','#0a7f80','#5a1236','#f3f0e6','#7a5a1c','#e2542b'],HC=['#19020c','#2b0a10','#19020c','#b9b4b0','#3b1a10','#2b0a10'],BACK=['#ffc526','#f58aa4','#0a7f80','#f58a1f','#fff0bd'];
+const faceG=i=>{const k=i%6,[b,f]=HAIR[k];return`<path d="${b}" fill="${HC[k]}"/><path d="M8 82C10 65 25 61 40 61S70 65 72 82Z" fill="${COAT[k]}"/><path d="M33 52h14v10q-7 7-14 0Z" fill="${SKIN[k]}"/><ellipse cx="40" cy="38" rx="17" ry="20" fill="${SKIN[k]}"/><path d="M41 18A17 20 0 0 1 41 58Q50 38 41 18Z" fill="#3a0618" opacity=".22"/><path d="${f}" fill="${HC[k]}"/>${EXTRA[k]}`};
+const face=i=>`<svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" fill="${BACK[i%5]}"/>${faceG(i)}</svg>`;
+$('cast').innerHTML=[[2,-6,8],[5,232,8],[1,56,2],[3,172,2],[0,108,-8]].map(([k,x,y])=>`<g transform="translate(${x} ${y}) scale(1.62 1.3)">${faceG(k)}</g>`).join('');
+
+/* card markup */
+const ticket=(d,sel)=>{const c=D[d],w=`<span><b>${c.q}</b>${c.f}</span><i>${c.y}</i>`;return sel?`<button class="tk" data-do="sel" data-v="${d}" aria-pressed="${G.sel===d}">${w}</button>`:`<div class="tk">${w}</div>`};
+const clap=(s,extra='')=>`<div class="clap"><p>${esc(s.q)}</p>${extra}</div>`;
+const slate=()=>clap(G.s,`<dl><div><dt>Scene</dt><dd>${G.round}</dd></div><div><dt>Goal</dt><dd>${G.goal} hits</dd></div></dl>`);
+const score=()=>`<div class="score">${G.P.map((p,i)=>`<div>${face(i)}<span>${esc(p.n)}</span><b>${p.hits}</b></div>`).join('')}</div>`;
+const quit='<button class="link" data-do="quit">End the game</button>';
+const you=()=>G.mode==='bots';
+
+/* rules */
+const drawCard=()=>{if(!G.deck.length){G.deck=shuffle(G.pile);G.pile=[]}return G.deck.pop()};
+const fill=()=>G.P.forEach(p=>{while(p.hand.length<5)p.hand.push(drawCard())});
+const newRound=()=>{
+ if(!G.sits.length){G.phase='end';G.prev='';return}
+ G.s=G.sits.pop();G.plays=[];G.sel=null;G.win=[];fill();
+ const order=G.P.map((p,i)=>(i+G.round-1)%G.P.length);
+ order.forEach(i=>{if(G.P[i].bot)put(i,best(G.P[i].hand,G.s,4))});
+ G.queue=order.filter(i=>!G.P[i].bot);
+ step();
+};
+const put=(i,d)=>{G.P[i].hand=G.P[i].hand.filter(x=>x!==d);G.plays.push({p:i,d,v:0})};
+const step=()=>{
+ G.sel=null;
+ if(G.queue.length){G.turn=G.queue[0];G.phase=you()?'pick':'pass';return}
+ G.plays=shuffle(G.plays);G.phase='vote';
+};
+const count=()=>{
+ G.plays.sort((a,b)=>b.v-a.v);
+ G.win=G.plays.filter(x=>x.v===G.plays[0].v).map(x=>x.p);
+ G.win.forEach(i=>G.P[i].hits++);
+ G.plays.forEach(x=>{G.tally[x.d]=(G.tally[x.d]||0)+x.v});
+ G.act=any(ACT);G.phase='won';
+};
+const vt=n=>n+(n===1?' vote':' votes');
+const list=a=>a.length<3?a.join(' and '):a.slice(0,-1).join(', ')+' and '+a.at(-1);
+const paintVotes=()=>{
+ const n=G.plays.reduce((a,x)=>a+x.v,0),full=n>=G.P.length;
+ G.plays.forEach((x,i)=>{$('v'+i).textContent=vt(x.v)});
+ $('sum').textContent=`${n} of ${G.P.length} votes entered`;$('ok').disabled=!n;
+ document.querySelectorAll('[data-do=more]').forEach(b=>b.disabled=full);
+};
+
+/* game screens */
+const V={
+pass(){const p=G.P[G.turn];return`<div class="wrap big" style="padding-inline:0">${face(G.turn)}<h2 tabindex="-1">Give the phone to ${esc(p.n)}</h2><p>Other players, please look away.</p><button class="go" data-do="iam">I am ${esc(p.n)}</button></div>${score()}${quit}`},
+pick(){const p=G.P[G.turn],can=!p.swap&&G.deck.length+G.pile.length>=5;return`${slate()}<h2 tabindex="-1">Pick your dialogue</h2><div class="hand">${p.hand.map(d=>ticket(d,1)).join('')}</div><button class="go" id="ok" data-do="play" disabled>Play this dialogue</button>${can?'<button class="alt" data-do="swap">Change all five dialogues (one time)</button>':''}${score()}${quit}`},
+vote(){const solo=you();return`${slate()}<h2 tabindex="-1">Time to vote</h2><p>${solo?'Vote for the dialogue that you like most. The bots vote too.':'Read each dialogue aloud. Each player raises a hand for one dialogue, but not for their own.'}</p><div class="hand">${G.plays.map((x,i)=>solo?(x.p===0?`<div class="own">${ticket(x.d)}<p>This is your dialogue.</p></div>`:ticket(x.d,1)):`<div>${ticket(x.d)}<div class="cnt"><button data-do="less" data-v="${i}" aria-label="Remove one vote">−</button><span id="v${i}">${vt(x.v)}</span><button data-do="more" data-v="${i}" aria-label="Add one vote">+</button></div></div>`).join('')}</div>${solo?'<button class="go" id="ok" data-do="vote" disabled>Vote for this dialogue</button>':`<p id="sum" style="font-weight:600;text-align:center" aria-live="polite">0 of ${G.P.length} votes entered</p><button class="go" id="ok" data-do="count" disabled>Show the winner</button>`}${score()}${quit}`},
+won(){const w=G.win,one=w.length===1,p=G.P[w[0]],me=one&&you()&&w[0]===0,over=G.P.some(q=>q.hits>=G.goal),top=G.plays.filter(x=>w.includes(x.p));return`<div class="wrap big" style="padding:0"><div class="faces">${w.slice(0,4).map(face).join('')}</div><h2 tabindex="-1">${me?'You get one hit!':one?esc(p.n)+' gets one hit!':list(w.map(i=>esc(G.P[i].n)))+' get one hit each!'}</h2><p>${vt(top[0].v)}${one?'':' each, so it is a tie'}</p></div><p style="font-weight:600">${esc(G.s.q)}</p><div class="hand">${top.map(x=>ticket(x.d)).join('')}</div><div class="act"><span>${me?'Act your dialogue now':!one?'The winners act together now':p.bot?esc(p.n)+' is a bot, so you act it':esc(p.n)+' acts it now'}</span><b>${G.act}</b></div><button class="go" data-do="next">${over?'See the final result':'Next scene'}</button>${score()}<ul class="rest">${G.plays.filter(x=>!w.includes(x.p)).map(x=>`<li><b>${D[x.d].q}</b>${esc(G.P[x.p].n)}, ${vt(x.v)}</li>`).join('')}</ul>${quit}`},
+end(){const r=G.P.map((p,i)=>({...p,i})).sort((a,b)=>b.hits-a.hits),top=r.filter(p=>p.hits===r[0].hits),t=!r[0].hits?'No hits yet':top.length>1?list(top.map(p=>esc(p.n)))+' share the superhit':(you()&&!top[0].bot?'You have':esc(top[0].n)+' has')+' the superhit!';return`<div class="wrap big" style="padding:0">${face(r[0].i)}<h2 tabindex="-1">${t}</h2><p>${G.round} ${G.round===1?'scene':'scenes'} played.</p></div><div class="rank">${r.map(p=>`<div>${face(p.i)}<p><span>${esc(p.n)}</span><span>${p.hits} ${p.hits===1?'hit':'hits'}</span></p><div class="bar"><i style="width:${p.hits/Math.max(1,r[0].hits)*100}%"></i></div></div>`).join('')}</div>${G.prev?'<button class="go" data-do="back">Back to the game</button>':''}<div class="row"><button class="${G.prev?'alt':'go'}" data-do="start">Play again</button><button class="alt" data-do="home">Change players</button></div>`}
+};
+
+/* home, cards */
+const drawHome=()=>{
+ const [s,d]=MATCH[G.m%MATCH.length];
+ $('match').innerHTML=clap(S[s])+'<div style="height:10px"></div>'+ticket(d);
+ document.querySelectorAll('[data-do=mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===G.mode));
+ document.querySelectorAll('[data-do=goal]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===G.goal));
+ $('names').innerHTML=you()?'<p>You play against Pinky, Bunty, Sweety and Chintu.</p>':`<p style="font-weight:800;margin-bottom:8px">Players (3 to 10)</p>${G.names.map((n,i)=>`<div class="nm">${face(i)}<input type="text" id="n${i}" data-n="${i}" maxlength="14" value="${esc(n)}" placeholder="Player ${i+1}" aria-label="Name of player ${i+1}" autocomplete="off">${G.names.length>3?`<button class="x" data-do="del" data-v="${i}" aria-label="Remove player ${i+1}">×</button>`:''}</div>`).join('')}${G.names.length<10?'<button class="link" data-do="add">Add a player</button>':''}`;
+};
+const li=(a,b='')=>`<li style="break-inside:avoid"><span>${a}${b?`<small>${b}</small>`:''}</span></li>`;
+const drawCards=()=>{
+ $('mine').innerHTML=G.extra.map((q,i)=>`<li><span>${esc(q)}</span><button class="x" data-do="delS" data-v="${i}" aria-label="Remove this situation">×</button></li>`).join('');
+ $('c1').innerHTML=S.slice(0,13).map(s=>li(esc(s.q))).join('');
+ $('c2').innerHTML=S.slice(13).map(s=>li(esc(s.q))).join('');
+ $('c3').innerHTML=D.map(d=>li(d.q,d.f+', '+d.y)).join('');
+};
+
+/* simulator */
+const simulate=(n,P,goal)=>{
+ let rounds=0,dry=0,ties=0;
+ for(let g=0;g<n;g++){
+  const hits=Array(P).fill(0);let r=0;
+  while(r<S.length&&Math.max(...hits)<goal){
+   const v=Array(P).fill(0);r++;
+   v.forEach((x,i)=>{const j=Math.random()*(P-1)|0;v[j>=i?j+1:j]++});
+   const m=Math.max(...v),w=v.flatMap((x,i)=>x===m?[i]:[]);
+   if(w.length>1)ties++;
+   w.forEach(i=>hits[i]++);
+  }
+  rounds+=r;if(Math.max(...hits)<goal)dry++;
+ }
+ return{rounds:rounds/n,mins:Math.round(rounds/n*(P*12+45)/60),dry:dry/n*100,ties:ties/rounds*100};
+};
+const bars=(rows,c)=>{const mx=Math.max(...rows.map(r=>r[1]));return rows.map(([t,n,u])=>`<div class="br ${c}"><p><span>${t}</span><b>${u}</b></p><div class="bar"><i style="width:${n/mx*100}%"></i></div></div>`).join('')};
+const drawSim=()=>{
+ $('simP').value=G.simP;$('simG').value=G.simG;$('simPo').textContent=G.simP;$('simGo').textContent=G.simG;
+ const r=simulate(400,G.simP,G.simG),mine=Object.entries(G.tally).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,8);
+ $('kpi').innerHTML=`<div><b>${r.rounds.toFixed(0)}</b>scenes in one game</div><div><b>${r.mins}</b>minutes in one game</div><div><b>${r.ties.toFixed(0)}%</b>of scenes end in a tie</div><div><b>${r.dry.toFixed(0)}%</b>of games use all 25 situations first</div>`;
+ $('simOut').innerHTML=`<div><h3>Game length with ${G.simP} players</h3>${bars([3,4,5,6,7].map(g=>{const m=simulate(400,G.simP,g).mins;return[g+' hits to win',m,m+' min']}),'')}</div><div><h3>Top dialogues in your games</h3>${mine.length?bars(mine.map(([d,n])=>[D[d].q,n,vt(n)]),'weak'):'<p>Play one scene. The votes from your games show here.</p>'}</div>`;
+};
+
+const draw=(top=true)=>{
+ ['play','sim','cards'].forEach(v=>$(v).hidden=v!==G.view);
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===G.view));
+ const home=G.phase==='home';$('home').hidden=!home;$('game').hidden=home;
+ if(G.view==='sim')drawSim();
+ if(G.view==='cards')drawCards();
+ if(G.view==='play'&&home)drawHome();
+ if(G.view==='play'&&!home)$('game').innerHTML=V[G.phase]();
+ if(top){scrollTo(0,0);if(G.view==='play'&&!home)$('game').querySelector('h2').focus({preventScroll:true})}
+};
+
+const A={
+tab(v){G.view=v;draw()},
+mode(v){G.mode=v;draw(false)},
+goal(v){G.goal=+v;draw(false)},
+match(){G.m++;draw(false)},
+add(){G.names.push('');draw(false);$('n'+(G.names.length-1)).focus()},
+del(v){G.names.splice(+v,1);draw(false)},
+start(){
+ G.P=(you()?['You',...BOTS]:G.names.map((n,i)=>n.trim()||'Player '+(i+1))).map((n,i)=>({n,bot:you()&&i>0,hits:0,hand:[],swap:false}));
+ const base=shuffle(S),mine=G.extra.map(q=>({q,t:[],k:'Yours'}));
+ G.sits=[...base.slice(6),...shuffle([...mine,...base.slice(0,6)])];
+ G.deck=shuffle(D.keys());G.pile=[];G.round=1;G.prev='';newRound();draw()},
+iam(){G.phase='pick';draw()},
+sel(v){G.sel=+v;document.querySelectorAll('.tk[data-do]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===G.sel));$('ok').disabled=false},
+play(){put(G.turn,G.sel);G.queue.shift();step();draw()},
+swap(){const p=G.P[G.turn],old=p.hand;p.hand=[1,2,3,4,5].map(drawCard);G.pile.push(...old);p.swap=true;G.sel=null;draw()},
+vote(){G.plays.find(x=>x.d===G.sel).v++;G.P.forEach((p,i)=>{if(p.bot)any(G.plays.filter(x=>x.p!==i)).v++});count();draw()},
+more(v){G.plays[+v].v++;paintVotes()},
+less(v){const x=G.plays[+v];x.v=Math.max(0,x.v-1);paintVotes()},
+count(){count();draw()},
+next(){
+ if(G.P.some(p=>p.hits>=G.goal)){G.phase='end';G.prev='';draw();return}
+ G.pile.push(...G.plays.map(x=>x.d));
+ if(G.sits.length)G.round++;
+ newRound();draw()},
+quit(){G.prev=G.phase;G.phase='end';draw()},
+back(){G.phase=G.prev;G.prev='';draw()},
+home(){G.phase='home';draw()},
+rerun(){draw(false)},
+delS(v){G.extra.splice(+v,1);draw(false)}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b&&!b.disabled)A[b.dataset.do](b.dataset.v)});
+document.addEventListener('input',e=>{
+ if(e.target.dataset.n)G.names[+e.target.dataset.n]=e.target.value;
+ if(e.target.id==='simP'||e.target.id==='simG'){G[e.target.id]=+e.target.value;drawSim()}
+});
+$('addF').addEventListener('submit',e=>{e.preventDefault();const q=$('addQ').value.trim();if(!q)return;G.extra.unshift(q);$('addQ').value='';draw(false);$('addQ').focus()});
+
+const boot=d=>{const o=d&&d.G;if(o)G=o.tally?o:{...G,mode:o.mode,goal:o.goal,names:o.names,extra:o.extra};draw(false)};
+window.claude?.hot?.snapshot?.(()=>({G}));
+if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
